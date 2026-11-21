@@ -55,17 +55,41 @@ Las instrucciones nombran las herramientas MCP por su nombre corto (`list_events
 ### Notion por API (una vez)
 
 1. En Notion: Ajustes → Integraciones → crear una integración interna y compartir con ella el data source de los apuntes y la página «Da eliminare».
-2. Guardar el token en el Administrador de credenciales de Windows con el nombre de `CREDENZIALE_NOTION` (por defecto `Eco:notion-token`). En un terminal, dentro de `scripts/`:
+2. Guardar el token en el llavero del sistema con el nombre de `CREDENZIALE_NOTION` (por defecto `Eco:notion-token`).
+
+   **Windows** (Administrador de credenciales) y **Linux** (`secret-tool`), en un terminal dentro de `scripts/`:
 
    ```bash
    python -c "import getpass,credenziali as c; c.scrivi(c.NOME_NOTION, getpass.getpass('Token de Notion: '))"
+   ```
+
+   **macOS** (Llavero; pide el token sin mostrarlo):
+
+   ```bash
+   security add-generic-password -U -a Studium -s "Eco:notion-token" -w
    ```
 
 El token nunca se escribe en un archivo ni pasa por la conversación. Sin él, los apuntes se publican igual, pero los audios quedan pendientes y se reintentan en la siguiente ejecución.
 
 ## Herramientas en el ordenador
 
-Git Bash, Python 3 con `markitdown[docx,pptx,xlsx]`, `pdfplumber`, `pypdf`, `python-docx`, `python-pptx`; ffmpeg; poppler; tesseract (los idiomas de OCR van en `scripts/tessdata`). Opcionales: qpdf, pandoc, LibreOffice. Para comprobarlo sin instalar nada:
+Funciona en **Windows** (con Git Bash) y en **macOS**; en Linux, con instalación manual. Hace falta: Python 3 con `markitdown[docx,pptx,xlsx,pdf]`, `pdfplumber`, `pypdf`, `python-docx`, `python-pptx`; ffmpeg; poppler; tesseract (los idiomas de OCR van en `scripts/tessdata`). Opcionales: qpdf, pandoc, LibreOffice.
+
+«configura Studium» detecta el sistema, pregunta en cuál trabajar, lee la lista de bóvedas de Obsidian (`obsidian.json`) para elegir una, enseña lo que falta y, **solo si dices que sí**, lo instala:
+
+| Sistema | Programas | Paquetes de Python | `obsidian.json` |
+|---|---|---|---|
+| Windows | `winget` | `pip --user` | `%APPDATA%\obsidian\obsidian.json` |
+| macOS | Homebrew (`brew`; si no está, lo instalas tú desde brew.sh) | entorno propio en `~/.studium/venv` | `~/Library/Application Support/obsidian/obsidian.json` |
+| Linux | enseña los comandos `sudo apt …`; los lanzas tú | entorno propio en `~/.studium/venv` | `~/.config/obsidian/obsidian.json` |
+
+La rama de macOS está escrita y simulada, pero **no se ha probado en un Mac real**. Para ver qué falta sin instalar nada:
+
+```bash
+bash scripts/installa_dipendenze.sh
+```
+
+Y para comprobar todo (vault, herramientas, OCR, token, conversión):
 
 ```bash
 bash scripts/verifica_ambiente.sh --solo-verifica
@@ -77,6 +101,9 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 |---|---|
 | `env.sh` | Encuentra el vault y carga los valores de `Parametri.md` |
 | `verifica_ambiente.sh` | Comprueba vault, herramientas, OCR, token de Notion y conversión |
+| `sistema.py` | Sistema operativo y lista de bóvedas de Obsidian; guarda la bóveda elegida |
+| `installa_dipendenze.sh` | Lista lo que falta y, con `--installa`, lo instala (winget / Homebrew / pip) |
+| `dipendenze.sh` | Tabla de comandos de instalación por sistema (la cargan los otros scripts) |
 | `convertir_carpeta.py`, `cache_md.py`, `abbina_recursos.py`, `cerca_pdf.py` | MarkItDown: conversión, caché y búsqueda de materiales |
 | `nota_a_notion.py` | Nota de Obsidian → Markdown de Notion (recuadros, tablas, archivos) |
 | `sube_notion.sh`, `inserisci_notion.py` | Subida de archivos por el conector y por la API |
@@ -87,7 +114,7 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 
 ## Reglas que el plugin respeta
 
-- No instala ni descarga nada por su cuenta.
+- No instala ni descarga nada sin tu permiso: «configura Studium» enseña la lista de lo que falta y solo instala si dices que sí.
 - No borra archivos del usuario sin copia verificada; las notas existentes no se sobrescriben.
 - En Notion no toca `Estado` (el estado de estudio es del usuario). El calendario es de solo lectura.
 - El material de los profesores no se envía a servicios externos: en la web solo se buscan referencias.

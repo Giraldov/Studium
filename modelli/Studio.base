@@ -1,6 +1,8 @@
 filters:
   and:
     - file.inFolder("4 - Studio")
+    - not:
+        - file.inFolder("4 - Studio/_Sofia")
     - file.ext == "md"
     - note.tipo != "indice"
 properties:

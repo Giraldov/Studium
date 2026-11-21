@@ -39,23 +39,23 @@ done
 case "$LAVORO/" in "$V"/*) ko "cartella di lavoro dentro il vault" "LAVORO deve stare fuori dal vault";; esac
 [ -f "$B/metadata.db" ] && ok "Biblioteca (Calibre): $B" || op "Biblioteca: $B senza metadata.db" "facoltativa: correggi BIBLIOTECA in Parametri.md"
 
-echo "== Strumenti =="
-$PY -c "" 2>/dev/null && ok "python ($PY: $($PY -c 'import sys;print(sys.version.split()[0])'))" || ko python "winget install Python.Python.3.12"
+echo "== Strumenti (sistema: $SISTEMA) =="
+$PY -c "" 2>/dev/null && ok "python ($PY: $($PY -c 'import sys;print(sys.version.split()[0])'))" || ko python "$(studium_rimedio python)"
 for m in markitdown pdfplumber pypdf docx pptx; do
-  $PY -B -c "import $m" 2>/dev/null && ok "python: $m" || ko "python: $m" "$PY -m pip install --user \"markitdown[docx,pptx,xlsx]\" pdfplumber pypdf python-docx python-pptx"
+  $PY -B -c "import $m" 2>/dev/null && ok "python: $m" || ko "python: $m" "$(studium_rimedio pip)"
 done
 chk(){ command -v "$1" >/dev/null 2>&1 && ok "$1" || ko "$1" "$2"; }
 chf(){ command -v "$1" >/dev/null 2>&1 && ok "$1" || op "$1" "$2"; }
-chk ffmpeg    "winget install Gyan.FFmpeg"
-chk ffprobe   "winget install Gyan.FFmpeg"
-chk curl      "incluso in Git for Windows"
-chk pdftotext "winget install oschwartz10612.Poppler (poi riaprire il terminale)"
-chk pdftoppm  "winget install oschwartz10612.Poppler"
-chk pdfinfo   "winget install oschwartz10612.Poppler"
-chk tesseract "winget install UB-Mannheim.TesseractOCR"
-chf qpdf      "facoltativo (PDF protetti): winget install QPDF.QPDF"
-chf pandoc    "facoltativo (.epub): winget install JohnMacFarlane.Pandoc"
-if command -v soffice >/dev/null 2>&1 || command -v libreoffice >/dev/null 2>&1; then ok "libreoffice"; else op "libreoffice" "facoltativo (.doc/.ppt vecchi): winget install TheDocumentFoundation.LibreOffice"; fi
+chk ffmpeg    "$(studium_rimedio ffmpeg)"
+chk ffprobe   "$(studium_rimedio ffmpeg)"
+chk curl      "$(studium_rimedio curl)"
+chk pdftotext "$(studium_rimedio poppler)"
+chk pdftoppm  "$(studium_rimedio poppler)"
+chk pdfinfo   "$(studium_rimedio poppler)"
+chk tesseract "$(studium_rimedio tesseract)"
+chf qpdf      "facoltativo (PDF protetti): $(studium_rimedio qpdf)"
+chf pandoc    "facoltativo (.epub): $(studium_rimedio pandoc)"
+if command -v soffice >/dev/null 2>&1 || command -v libreoffice >/dev/null 2>&1 || [ -d "/Applications/LibreOffice.app" ]; then ok "libreoffice"; else op "libreoffice" "facoltativo (.doc/.ppt vecchi): $(studium_rimedio libreoffice)"; fi
 
 echo "== Lingue OCR ($TD) =="
 if command -v tesseract >/dev/null 2>&1; then
@@ -76,13 +76,13 @@ fi
 
 echo "== Notion per API (audio e file grandi) =="
 if $PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as c;sys.exit(0 if c.esiste(c.NOME_NOTION) else 1)" "$MW" 2>/dev/null; then
-  ok "credenziale «$CREDENZIALE_NOTION» nel Gestore credenziali (non letta)"
+  ok "credenziale «$CREDENZIALE_NOTION» nel $STUDIUM_PORTACHIAVI (non letta)"
   if [ "$RAPIDA" -eq 0 ]; then
     r="$($PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as c;s,d=c.prova_notion();print(s, d or '')" "$MW" 2>/dev/null)"
     case "$r" in ok*) ok "token valido (integrazione: ${r#ok })";; rifiutato*) ko "token rifiutato da Notion (${r#rifiutato })" "rigenera il token dell'integrazione e salvalo di nuovo (README.md § Notion per API)";; *) ko "token non verificato ($r)" "controlla la rete e riprova";; esac
   fi
 else
-  ko "credenziale «$CREDENZIALE_NOTION»" "salvala nel Gestore credenziali di Windows (README.md § Notion per API); il token non si scrive mai in un file"
+  ko "credenziale «$CREDENZIALE_NOTION»" "salvala nel $STUDIUM_PORTACHIAVI (README.md § Notion per API); il token non si scrive mai in un file"
 fi
 
 if [ "$RAPIDA" -eq 0 ]; then

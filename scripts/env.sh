@@ -3,13 +3,16 @@
 # Qui non c'è nessun dato personale: i valori vengono da `3 - Estructura/Parametri.md` del vault
 # (righe della tabella con il nome della variabile nella seconda colonna).
 # Il vault si trova così: $STUDIUM_VAULT, poi risalendo dalla cartella corrente, poi ~/.studium/vault.
-_studium_src="${BASH_SOURCE[0]//\\//}"   # la radice può arrivare con le barre di Windows (C:\…)
+# Funziona con bash (Git Bash su Windows, bash su macOS e Linux) e con zsh (la shell di serie di macOS).
+if [ -n "${ZSH_VERSION:-}" ]; then eval '_studium_src="${(%):-%x}"'
+else _studium_src="${BASH_SOURCE[0]//\\//}"; fi   # la radice può arrivare con le barre di Windows (C:\…)
 _studium_qui="$(cd "$(dirname "$_studium_src")" && pwd)"
 M="$_studium_qui"                        # script del plugin
 RADICE="$(dirname "$_studium_qui")"      # radice del plugin
 ISTR="$RADICE/istruzioni"                # istruzioni: ariel/, sofia/
 MODELLI="$RADICE/modelli"
 TD="$M/tessdata"                         # lingue OCR
+. "$M/dipendenze.sh"                     # $SISTEMA (windows | macos | linux) e comandi di installazione
 
 _studium_trova() {
   local d="$1"
@@ -85,9 +88,12 @@ if command -v cygpath >/dev/null 2>&1; then
 else
   VW="$V"; AW="$A"; BW="$B"; LW="$L"; INBOXW="$INBOX"; MW="$M"; LSW="$LS"; export TESSDATA_PREFIX="$TD"
 fi
-# Python: python3 se funziona davvero (su Windows può essere solo l'alias dello Store), altrimenti python
-if python3 -c "" >/dev/null 2>&1; then PY=python3; else PY=python; fi
+# Python: l'ambiente di Studium se c'è (macOS e Linux: ~/.studium/venv); poi python3 se funziona davvero
+# (su Windows può essere solo l'alias dello Store), altrimenti python
+if [ -x "$STUDIUM_VENV/bin/python" ]; then PY="$STUDIUM_VENV/bin/python"
+elif python3 -c "" >/dev/null 2>&1; then PY=python3; else PY=python; fi
 export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1
 export V A B L LS TD M MW RADICE ISTR MODELLI VW AW BW LW LSW PY INBOX INBOXW LAVORO PARAM UTENTE FUSO \
   MATERIE_LINGUA MATERIE_PRIVATE CALENDARIO_ID CALENDARIO_NOME INIZIO_SEMESTRE NOTION_DS NOTION_DA_ELIMINARE \
-  LINGUA_MATERIALE LINGUA_UTENTE SEMESTRE_NODO PASSI_DISATTIVATI CREDENZIALE_NOTION MCP_CALENDARIO MCP_NOTION
+  LINGUA_MATERIALE LINGUA_UTENTE SEMESTRE_NODO PASSI_DISATTIVATI CREDENZIALE_NOTION MCP_CALENDARIO MCP_NOTION \
+  SISTEMA SISTEMA_RILEVATO

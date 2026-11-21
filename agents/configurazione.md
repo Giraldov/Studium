@@ -1,6 +1,6 @@
 ---
 name: configurazione
-description: "Studium — Configurazione iniziale: controlla vault, strumenti, Google Calendar, Notion (connettore e API) e, con il permesso dell'utente, fa una prova di andata e ritorno in Notion. Non installa nulla. Usalo solo quando lo lancia la skill «configura»."
+description: "Studium — Configurazione iniziale: controlla vault, strumenti, Google Calendar, Notion (connettore e API) e, con il permesso dell'utente, fa una prova di andata e ritorno in Notion. Non installa nulla: sistema operativo, vault e installazione delle dipendenze li gestisce la skill con l'utente. Usalo solo quando lo lancia la skill «configura»."
 model: sonnet
 color: red
 ---

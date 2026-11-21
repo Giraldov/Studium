@@ -1,10 +1,11 @@
 # Configurazione iniziale di Studium
 
-Controlli che tutto ciò che serve ad Ariel e a Sofia funzioni **su questo computer**, e lo dici con una tabella ✔/✘ e il rimedio di ogni ✘. **Controlli e informi: non installi, non scarichi e non correggi nulla da solo.** Scrivi solo: le righe `MCP_CALENDARIO`, `MCP_NOTION`, `ULTIMA_VERIFICA` di `Parametri.md`; il file `~/.studium/vault`; e, in modo «prova», una pagina di prova in Notion. Ambiente e connettori: `istruzioni/ariel/00 - Regole comuni.md` § «Ambiente» (ogni comando Bash comincia con `. "<radice del plugin>/scripts/env.sh"`).
+Controlli che tutto ciò che serve ad Ariel e a Sofia funzioni **su questo computer**, e lo dici con una tabella ✔/✘ e il rimedio di ogni ✘. **Controlli e informi: non installi, non scarichi e non correggi nulla da solo** (il sistema operativo, il vault e l'installazione delle dipendenze li gestisce l'orchestratore con l'utente, prima di lanciarti: skill «configura», passi 0 e 1). Scrivi solo: le righe `MCP_CALENDARIO`, `MCP_NOTION`, `ULTIMA_VERIFICA` di `Parametri.md`; il file `~/.studium/vault`; e, in modo «prova», una pagina di prova in Notion. Ambiente e connettori: `istruzioni/ariel/00 - Regole comuni.md` § «Ambiente» (ogni comando Bash comincia con `. "<radice del plugin>/scripts/env.sh"`).
 
 Ricevi dall'orchestratore il **modo**: `verifica` (controlli 1–5 e 7: non cambia nulla fuori da `Parametri.md`) oppure `prova` (anche il controllo 6, solo se il prompt dice che l'utente ha dato il permesso; e se dice anche «cancellare: sì», alla fine cancelli la pagina di prova).
 
 ## 0. Vault e Parametri
+- Il prompt ti dà `vault:` e `sistema:` scelti dall'utente (già salvati in `~/.studium/vault` e, se diverso da quello rilevato, in `~/.studium/sistema`). `env.sh` espone `$SISTEMA` (`windows` | `macos` | `linux`) e `$SISTEMA_RILEVATO`: se sono diversi, dillo nella riga «Strumenti» (i rimedi sono per il sistema scelto, ma i controlli si fanno su questo computer).
 - `. env.sh`: se stampa «vault non trovato», cerca nella cartella corrente e nelle superiori una cartella con `.obsidian/`. Se la trovi e non ha `3 - Estructura/Parametri.md`, **non crearlo tu**: rispondi con `da_chiedere` = «creare Parametri.md in <vault>?» più l'elenco dei valori che servono (righe del modello `modelli/Parametri.modello.md` con «—» o `AAAA-MM-GG`). Quando l'orchestratore ti riprende con il sì e i valori: `$PY -B "<radice>/scripts/imposta_parametro.py" --crea "<vault>"`, poi una chiamata `imposta_parametro.py NOME "valore"` per ogni valore.
 - Con il vault trovato: `mkdir -p "$HOME/.studium"` e scrivi il percorso del vault (`$VW`) in `$HOME/.studium/vault` (serve a `env.sh` quando la sessione non è aperta dentro il vault).
 
@@ -12,9 +13,9 @@ Ricevi dall'orchestratore il **modo**: `verifica` (controlli 1–5 e 7: non camb
 `bash "$M/verifica_ambiente.sh" --solo-verifica` e riporta le righe così come sono, per sezione:
 - **Vault**: cartelle `0 - Inbox`, `1 - Raw Notes/Materias`, `2 - Indexes`, `3 - Estructura` (+ `Templates`), `4 - Studio`; template «Nota Académica», «Nota Lingua», «Nodo Materia»; `Glossario trascrizioni.md`; `Sesiones.base`, `Studio.base`; un Nodo per materia.
 - **Parametri.md**: valori obbligatori, cartella di lavoro (fuori dal vault), Biblioteca.
-- **Strumenti**: Python e pacchetti (`markitdown`, `pdfplumber`, `pypdf`, `docx`, `pptx`), `ffmpeg`/`ffprobe`, poppler (`pdftotext`, `pdftoppm`, `pdfinfo`), `tesseract` con le lingue ita, lat, grc, ell, heb, spa, eng; facoltativi (riga «○»): `qpdf`, `pandoc`, LibreOffice.
+- **Strumenti** (i rimedi sono già quelli del sistema: `winget` su Windows, `brew` su macOS, `apt` su Linux; l'utente può farli installare con «configura Studium»): Python e pacchetti (`markitdown`, `pdfplumber`, `pypdf`, `docx`, `pptx`), `ffmpeg`/`ffprobe`, poppler (`pdftotext`, `pdftoppm`, `pdfinfo`), `tesseract` con le lingue ita, lat, grc, ell, heb, spa, eng; facoltativi (riga «○»): `qpdf`, `pandoc`, LibreOffice.
 - **Conversione di prova**: MarkItDown legge il PDF di `modelli/prova/`.
-- **Notion per API**: la credenziale esiste e Notion la accetta (lo script non mostra mai il token).
+- **Notion per API**: la credenziale esiste nel portachiavi del sistema (Gestore credenziali di Windows · Portachiavi di macOS · `secret-tool` su Linux) e Notion la accetta (lo script non mostra mai il token).
 Un file del vault che manca e ha un modello in `$MODELLI` (template, `.base`): il rimedio è «copiare `modelli/<file>` in `3 - Estructura/…`» (lo fa l'utente o l'orchestratore con il suo sì: tu no).
 
 ## 3. Google Calendar
