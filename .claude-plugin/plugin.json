@@ -1,0 +1,9 @@
+{
+  "name": "studium",
+  "version": "1.0.0",
+  "description": "Plugin di apprendimento per un vault di Obsidian: Ariel trasforma registrazioni, trascrizioni e materiali di lezione in appunti verificati e li pubblica in Notion; Sofia prepara lo studio (spiegazioni, flashcard, quiz, piani, lingue antiche, mazzi Anki). Con connettori Google Calendar e Notion, MarkItDown e un agente di configurazione iniziale.",
+  "author": {
+    "name": "José"
+  },
+  "keywords": ["obsidian", "notion", "google-calendar", "markitdown", "studio", "appunti", "anki"]
+}

@@ -1,0 +1,80 @@
+filters:
+  and:
+    - file.inFolder("4 - Studio")
+    - file.ext == "md"
+    - note.tipo != "indice"
+properties:
+  file.name:
+    displayName: File
+  note.materia:
+    displayName: Materia
+  note.tipo:
+    displayName: Tipo
+  note.stato:
+    displayName: Stato
+  note.scadenza:
+    displayName: Scadenza
+  note.creato:
+    displayName: Creato
+  note.generato_da:
+    displayName: Generato da
+views:
+  - type: table
+    name: Per materia
+    groupBy:
+      property: note.materia
+      direction: ASC
+    order:
+      - file.name
+      - note.tipo
+      - note.stato
+      - note.scadenza
+      - note.creato
+    sort:
+      - property: note.tipo
+        direction: ASC
+  - type: table
+    name: In scadenza
+    filters:
+      and:
+        - note.scadenza
+        - note.stato != "superato"
+    order:
+      - file.name
+      - note.materia
+      - note.tipo
+      - note.stato
+      - note.scadenza
+    sort:
+      - property: note.scadenza
+        direction: ASC
+  - type: table
+    name: Da studiare
+    filters:
+      or:
+        - note.stato == "da studiare"
+        - note.stato == "da ripassare"
+        - note.stato == "da leggere"
+    order:
+      - file.name
+      - note.materia
+      - note.tipo
+      - note.stato
+      - note.creato
+    sort:
+      - property: note.creato
+        direction: ASC
+  - type: table
+    name: Materia
+    filters:
+      and:
+        - file.inFolder(this.file.folder)
+    order:
+      - file.name
+      - note.tipo
+      - note.stato
+      - note.scadenza
+      - note.creato
+    sort:
+      - property: note.tipo
+        direction: ASC

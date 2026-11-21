@@ -1,0 +1,72 @@
+filters:
+  and:
+    - or:
+        - file.inFolder("1 - Raw Notes/Materias")
+        - file.inFolder("2 - Indexes")
+    - file.hasProperty("Sesion")
+properties:
+  file.name:
+    displayName: Nota
+  note.Date:
+    displayName: Data
+  note.Materia:
+    displayName: Materia
+  note.Estado:
+    displayName: Estado
+  note.Grabacion:
+    displayName: Registrazione
+  note.Notion:
+    displayName: Notion
+views:
+  - type: table
+    name: Tutte le sessioni
+    order:
+      - file.name
+      - note.Date
+      - note.Materia
+      - note.Estado
+      - note.Grabacion
+      - note.Notion
+    sort:
+      - property: note.Date
+        direction: DESC
+  - type: table
+    name: Da revisare
+    filters:
+      and:
+        - 'Estado.contains("borrador")'
+    order:
+      - file.name
+      - note.Date
+      - note.Materia
+      - note.Estado
+    sort:
+      - property: note.Date
+        direction: ASC
+  - type: table
+    name: Per materia
+    groupBy:
+      property: note.Materia
+      direction: ASC
+    order:
+      - file.name
+      - note.Date
+      - note.Estado
+      - note.Grabacion
+    sort:
+      - property: note.Sesion
+        direction: ASC
+  - type: table
+    name: Materia
+    filters:
+      and:
+        - file.folder == this.file.folder
+    order:
+      - file.name
+      - note.Date
+      - note.Estado
+      - note.Grabacion
+      - note.Notion
+    sort:
+      - property: note.Sesion
+        direction: ASC
