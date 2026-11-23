@@ -102,7 +102,7 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 | `env.sh` | Encuentra el vault y carga los valores de `Parametri.md` |
 | `verifica_ambiente.sh` | Comprueba vault, herramientas, OCR, token de Notion y conversión |
 | `sistema.py` | Sistema operativo y lista de bóvedas de Obsidian; guarda la bóveda elegida |
-| `installa_dipendenze.sh` | Lista lo que falta y, con `--installa`, lo instala (winget / Homebrew / pip) |
+| `installa_dipendenze.sh` | Lista lo que falta y, con `--installa`, lo instala (winget / Homebrew / pip); con `--aggiorna` lista lo que tiene versión nueva y, con `--aggiorna --installa`, lo actualiza |
 | `dipendenze.sh` | Tabla de comandos de instalación por sistema (la cargan los otros scripts) |
 | `convertir_carpeta.py`, `cache_md.py`, `abbina_recursos.py`, `cerca_pdf.py` | MarkItDown: conversión, caché y búsqueda de materiales |
 | `nota_a_notion.py` | Nota de Obsidian → Markdown de Notion (recuadros, tablas, archivos) |
