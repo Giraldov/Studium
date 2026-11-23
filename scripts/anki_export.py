@@ -10,8 +10,15 @@ voci.json — un oggetto (o, come nella prima versione, solo la lista delle voci
      "etichetta": "lambdin",                           tag delle note (etichetta::lezione_NN)
      "voci": [{"lezione": 1, "paragrafo": "§17", "pagina": "39", "gruppo": "sostantivi", "ebraico": "…",
                "traslitterazione": "…", "italiano": "…", "note": "…", "dubbio": false}]}
+     "domande": [...],                                 facoltativo: carte di domanda d'esame (vedi sotto)
+     "mazzo_domande": "Ebraico · Esonero Lambdin 1-10"} nome del mazzo delle domande (un sottomazzo per tipo)
 Il campo `ebraico` è la forma originale anche per greco e latino. Due carte per voce: originale → italiano e italiano →
-originale. Solo libreria standard. GUID stabili (etichetta + lezione + parola): reimportare aggiorna le note invece di
+originale. Con lo stesso `mazzo`/`etichetta` di un mazzo già importato, le voci aggiornano quelle esistenti.
+
+Domande d'esame (una carta per domanda; sottomazzo = `tipo`; etichetta per lezione):
+    {"lezione": 8, "paragrafo": "§42", "pagina": "74", "tipo": "Analisi",
+     "domanda": "Analizza la forma", "ebraico": "…" (facoltativo, in grande sotto la domanda),
+     "risposta": "…" (può contenere ebraico), "note": "…", "dubbio": false} Solo libreria standard. GUID stabili (etichetta + lezione + parola): reimportare aggiorna le note invece di
 duplicarle. Il `.apkg` non si apre in Obsidian: accanto va sempre la nota `.md` sorella (Sofia.md, regola 14).
 """
 import hashlib
@@ -95,6 +102,13 @@ T_IT_HE_Q = (TESTA + '\n<div class="domanda">{{Italiano}}</div>'
              '\n{{#Gruppo}}<div class="gruppo">{{Gruppo}}</div>{{/Gruppo}}')
 T_IT_HE_A = (T_IT_HE_Q + '\n<hr id="answer">\n<div class="heb piccolo">{{Ebraico}}</div>'
              '\n<div class="tr">{{Traslitterazione}}</div>\n' + NOTE + '\n' + RIF)
+
+
+MODELLO_D = "Studium · domanda d'esame"
+CAMPI_D = ["Domanda", "Ebraico", "Risposta", "Note", "Tipo", "Lezione", "Riferimento"]
+T_D_Q = ('<div class="chip">Lezione {{Lezione}} · {{Tipo}}</div>\n<div class="domanda">{{Domanda}}</div>'
+         '\n{{#Ebraico}}<div class="heb">{{Ebraico}}</div>{{/Ebraico}}')
+T_D_A = T_D_Q + '\n<hr id="answer">\n<div class="it">{{Risposta}}</div>\n' + NOTE + '\n' + RIF
 
 
 def _id(*parti):
@@ -184,8 +198,9 @@ CREATE INDEX ix_notes_csum on notes (csum);
 """
 
 
-def costruisci(voci, uscita):
+def costruisci(voci, uscita, domande=(), mazzo_domande=None):
     ora = int(time.time())
+    domande = list(domande or [])
     radice_id = _id("deck", MAZZO)
     decks = {"1": deck_json(1, "Default", ora)}
     decks[str(radice_id)] = deck_json(radice_id, MAZZO, ora, DESCRIZIONE)
@@ -212,6 +227,29 @@ def costruisci(voci, uscita):
         "req": [[0, "any", [0]], [1, "any", [2]]], "tags": [], "vers": [],
     }
 
+    modelli = {str(MODEL_ID): modello}
+    tipi = {}
+    if domande:
+        mazzo_d = mazzo_domande or (MAZZO + " · domande")
+        mid_d = _id("modello", MODELLO_D)
+        rad_d = _id("deck", mazzo_d)
+        decks[str(rad_d)] = deck_json(rad_d, mazzo_d, ora, "Domande d'esame generate da Sofia: da controllare sulla fonte.")
+        for d in domande:
+            tp = d.get("tipo", "Varie").strip() or "Varie"
+            if tp not in tipi:
+                nome = f"{mazzo_d}::{tp}"
+                tipi[tp] = _id("deck", nome)
+                decks[str(tipi[tp])] = deck_json(tipi[tp], nome, ora)
+        modelli[str(mid_d)] = {
+            "id": mid_d, "name": MODELLO_D, "type": 0, "mod": ora, "usn": -1, "sortf": 0, "did": rad_d,
+            "tmpls": [{"name": "Domanda → risposta", "ord": 0, "qfmt": T_D_Q, "afmt": T_D_A, "did": None,
+                       "bqfmt": "", "bafmt": ""}],
+            "flds": [{"name": c, "ord": i, "sticky": False, "rtl": RTL and c == "Ebraico", "font": "Times New Roman",
+                      "size": 20, "media": []} for i, c in enumerate(CAMPI_D)],
+            "css": CSS if RTL else CSS + CSS_LTR, "latexPre": "", "latexPost": "", "latexsvg": False,
+            "req": [[0, "any", [0]]], "tags": [], "vers": [],
+        }
+
     tmp = tempfile.mkdtemp()
     db = os.path.join(tmp, "collection.anki2")
     con = sqlite3.connect(db)
@@ -219,7 +257,7 @@ def costruisci(voci, uscita):
     conf = dict(CONF, curModel=str(MODEL_ID))
     con.execute("INSERT INTO col VALUES (1,?,?,?,11,0,0,0,?,?,?,?,?)",
                 (ora - ora % 86400, ora * 1000, ora * 1000, json.dumps(conf),
-                 json.dumps({str(MODEL_ID): modello}), json.dumps(decks), json.dumps(DCONF), "{}"))
+                 json.dumps(modelli), json.dumps(decks), json.dumps(DCONF), "{}"))
 
     visti = set()
     for pos, v in enumerate(voci, start=1):
@@ -249,6 +287,30 @@ def costruisci(voci, uscita):
         for ordn in (0, 1):
             con.execute("INSERT INTO cards VALUES (?,?,?,?,?,-1,0,0,?,0,0,0,0,0,0,0,0,'')",
                         (nid * 10 + ordn, nid, lezioni[n], ordn, ora, pos))
+    base = len(voci)
+    visti_d = set()
+    for pos, d in enumerate(domande, start=1):
+        n = int(d["lezione"])
+        tp = d.get("tipo", "Varie").strip() or "Varie"
+        dom, ebr, ris = d["domanda"].strip(), d.get("ebraico", "").strip(), d["risposta"].strip()
+        chiave = (n, tp, dom, ebr)
+        if chiave in visti_d:
+            raise SystemExit(f"domanda doppia: {chiave}")
+        visti_d.add(chiave)
+        note = d.get("note", "").strip()
+        if d.get("dubbio"):
+            note = (note + " — " if note else "") + AVVISO
+        rif = f"{RIFERIMENTO}{d.get('paragrafo', '')}" + (f", p. {d['pagina']}" if d.get("pagina") else "")
+        campi = [_corsivo(_ebraico_html(dom)), html.escape(ebr, quote=False), _corsivo(_ebraico_html(ris)),
+                 _corsivo(_ebraico_html(note)), html.escape(tp, quote=False), str(n), rif.strip(", ")]
+        nid = ora * 1000 + base + pos
+        etich = "".join(c for c in tp.lower() if c.isalnum())
+        tags = f" esonero esonero::lezione_{n:02d} esonero::{etich} " + ("da_controllare " if d.get("dubbio") else "")
+        con.execute("INSERT INTO notes VALUES (?,?,?,?,-1,?,?,?,?,0,'')",
+                    (nid, _guid(SPAZIO_GUID, "domanda", n, tp, dom, ebr), mid_d, ora, " " + " ".join(tags.split()) + " ",
+                     "\x1f".join(campi), dom, _csum(dom)))
+        con.execute("INSERT INTO cards VALUES (?,?,?,?,?,-1,0,0,?,0,0,0,0,0,0,0,0,'')",
+                    (nid * 10, nid, tipi[tp], 0, ora, base + pos))
     con.commit()
     con.close()
 
@@ -257,7 +319,8 @@ def costruisci(voci, uscita):
         z.writestr("media", "{}")
     os.remove(db)
     os.rmdir(tmp)
-    return len(voci), {n: sum(1 for v in voci if int(v["lezione"]) == n) for n in sorted(lezioni)}
+    per_tipo = {tp: sum(1 for d in domande if (d.get("tipo", "Varie").strip() or "Varie") == tp) for tp in tipi}
+    return len(voci), {n: sum(1 for v in voci if int(v["lezione"]) == n) for n in sorted(lezioni)}, per_tipo
 
 
 if __name__ == "__main__":
@@ -274,6 +337,11 @@ if __name__ == "__main__":
             RIFERIMENTO = dati.get("riferimento", "")
             AVVISO = "⚠ da controllare sulla fonte"
         RTL = (dati.get("lingua") or "ebraico").lower().startswith("ebr")
-        dati = dati["voci"]
-    tot, per = costruisci(dati, sys.argv[2])
-    print("note:", tot, "· carte:", tot * 2, "· per lezione:", per)
+        domande, mazzo_d = dati.get("domande") or [], dati.get("mazzo_domande")
+        dati = dati.get("voci") or []
+    else:
+        domande, mazzo_d = [], None
+    tot, per, per_tipo = costruisci(dati, sys.argv[2], domande, mazzo_d)
+    print("voci:", tot, "· carte:", tot * 2, "· per lezione:", per)
+    if domande:
+        print("domande:", len(domande), "· carte:", len(domande), "· per tipo:", per_tipo)
