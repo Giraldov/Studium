@@ -1,13 +1,13 @@
 # Studium — Manual de instalación, configuración y uso
 
-Versión del plugin: **1.3.0-beta.2** (beta) · Fecha del manual: 24/11/2026
+Versión del plugin: **1.3.0** · Fecha del manual: 24/11/2026
 
 ---
 
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
-- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.0-beta.2. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
-- **Estado de distribución**: Studium está en **beta privada**. El repositorio `Giraldov/Studium` de GitHub es privado y solo pueden instalarlo las personas invitadas como colaboradoras. No publiques el enlace al repositorio como descarga abierta ni digas que es de libre descarga. Donde la web deba explicar cómo conseguirlo, usa el marcador **[CÓMO PEDIR ACCESO A LA BETA]** y pregunta al autor el texto definitivo.
+- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.0. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
+- **Estado de distribución**: Studium se distribuye **por invitación**. El repositorio `Giraldov/Studium` de GitHub es privado y solo pueden instalarlo las personas invitadas como colaboradoras. No publiques el enlace al repositorio como descarga abierta ni digas que es de libre descarga. Donde la web deba explicar cómo conseguirlo, usa el marcador **[CÓMO CONSEGUIR STUDIUM]** y pregunta al autor el texto definitivo.
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
 - **Eco**: la página de Eco ya enlaza a `giraldov.org/studium`. La sección «Studium y Eco» de este manual sirve para esa relación; el formato técnico del archivo que comparten está en `docs/Eco.md` (para desarrolladores, no hace falta publicarlo).
@@ -48,7 +48,7 @@ Herramientas del ordenador (las instala «configura Studium» si le dices que s�
 
 ## 3. Instalación
 
-Studium se instala desde su repositorio de GitHub. Durante la beta, el repositorio es privado: necesitas que te hayan dado acceso y tener la sesión de GitHub iniciada en el ordenador (por ejemplo con `gh auth login`).
+Studium se instala desde su repositorio de GitHub, que es privado: necesitas que te hayan dado acceso y tener la sesión de GitHub iniciada en el ordenador (por ejemplo con `gh auth login`).
 
 En una terminal:
 
@@ -207,7 +207,7 @@ Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grab
 - El **token de Notion** se guarda en el llavero del sistema y nunca pasa por la conversación.
 - El **material de los profesores** no se envía a servicios externos: en la web solo se buscan referencias (documentos oficiales, textos bíblicos, diccionarios) para verificar citas.
 - Tus datos personales están en un solo archivo de tu bóveda (`3 - Estructura/Parametri.md`); el plugin no contiene ninguno.
-- **Licencia**: Studium es software propietario. Durante la beta, quien tenga acceso puede usarlo para su estudio personal, sin compartirlo ni redistribuirlo. Los apuntes generados con inteligencia artificial pueden contener errores: revísalos y respeta las normas de tu centro y de cada docente sobre el uso de IA.
+- **Licencia**: Studium es software propietario. Quien tenga acceso puede usarlo para su estudio personal, sin compartirlo ni redistribuirlo. Los apuntes generados con inteligencia artificial pueden contener errores: revísalos y respeta las normas de tu centro y de cada docente sobre el uso de IA.
 
 ## 10. Problemas frecuentes
 
@@ -228,7 +228,7 @@ Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grab
 - **Materias privadas**: `MATERIE_PRIVATE` lista las materias que nunca se publican.
 - **Biblioteca personal**: si tienes un catálogo de Calibre, indícalo en `BIBLIOTECA` y Ariel y Sofía consultarán tus libros como fuente.
 
-## 12. Limitaciones de la beta
+## 12. Limitaciones conocidas
 
 - Probado a fondo en Windows; la parte de macOS está escrita pero aún no se ha probado en un Mac real.
 - Los nombres de carpetas y de algunos archivos de la estructura son fijos (en italiano y en español), sea cual sea el idioma elegido.

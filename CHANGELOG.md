@@ -2,11 +2,13 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
-## Próxima versión (sin publicar)
+## 1.3.0 — 2026-11-24
+
+Primera versión estable de la serie 1.3: reúne la 1.3.0-beta.1 y la 1.3.0-beta.2 (idioma de trabajo configurable, registro para Eco, calendario con el conector de claude.ai y los pendientes resueltos) y añade:
 
 - Icono del plugin (`.claude-plugin/icon.png`, 1024 px) con el símbolo de Studium del sitio de Giraldov (provisional en la web); fuente vectorial en `assets/studium.svg`.
 - Manual para usuarios en `docs/Manual.md`.
-- Licencia propietaria de prueba (`LICENSE`, borrador pendiente de revisión legal), `THIRD_PARTY_NOTICES.md` con los datos de OCR de Tesseract (Apache 2.0, texto en `licenses/`) y los programas que Studium usa sin incluirlos; `license` en `plugin.json`.
+- Licencia propietaria de uso personal (`LICENSE`, borrador pendiente de revisión legal), `THIRD_PARTY_NOTICES.md` con los datos de OCR de Tesseract (Apache 2.0, texto en `licenses/`) y los programas que Studium usa sin incluirlos; `license` en `plugin.json`.
 
 ## 1.3.0-beta.2 — 2026-11-24 (beta)
 

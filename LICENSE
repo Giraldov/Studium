@@ -1,4 +1,4 @@
-Studium — Licencia de uso de prueba / Trial use license
+Studium — Licencia de uso personal / Personal use license
 Copyright © 2026 Jose Luis Giraldo Vasquez (Giraldov). Todos los derechos reservados. All rights reserved.
 
 [PENDIENTE: revisión legal] Borrador del 24/11/2026, redactado sobre el modelo de la licencia de Eco. Debe revisarlo
@@ -17,8 +17,8 @@ ESPAÑOL
    plantillas, textos, documentación, nombre y logotipo, y los nombres «Ariel» y «Sofía» como partes de Studium),
    pertenece a su autor. Salvo lo que permite expresamente esta licencia, se reservan todos los derechos.
 
-2. Qué se permite. Mientras Studium esté en fase beta, si el autor te ha dado acceso (por ejemplo, invitándote a su
-   repositorio), puedes instalar Studium en tus propios ordenadores y usarlo para tu estudio y uso personal, sin fines
+2. Qué se permite. Si el autor te ha dado acceso (por ejemplo, invitándote a su repositorio), y mientras no rijan
+   otras condiciones aceptadas al obtener Studium, puedes instalar Studium en tus propios ordenadores y usarlo para tu estudio y uso personal, sin fines
    comerciales. Puedes adaptar tu propia copia para tu uso personal (por ejemplo tus parámetros y plantillas), sin
    distribuir esas adaptaciones. Puedes informar al autor de errores y sugerencias; el autor puede usarlos libremente
    para mejorar Studium.
@@ -48,7 +48,7 @@ ESPAÑOL
    pueden contener errores, omisiones o citas inexactas, aunque Studium marque lo dudoso. Revísalos antes de estudiar
    con ellos o de compartirlos; no sustituyen a las clases ni a las indicaciones de los docentes.
 
-7. Sin garantía. Studium es una versión de prueba y puede contener errores o perder datos. Se entrega «TAL CUAL», sin
+7. Sin garantía. Studium puede contener errores o perder datos. Se entrega «TAL CUAL», sin
    garantías de ningún tipo, expresas o implícitas, incluidas las de comerciabilidad, idoneidad para un fin concreto y
    no infracción. Haz copias de seguridad de lo que te importe.
 
@@ -70,8 +70,8 @@ ENGLISH
    documentation, name and logo, and the names "Ariel" and "Sofía" as parts of Studium), belongs to its author. Except
    as expressly permitted by this license, all rights are reserved.
 
-2. What is permitted. While Studium is in beta, if the author has given you access (for example by inviting you to
-   the repository), you may install Studium on your own computers and use it for your studies and personal,
+2. What is permitted. If the author has given you access (for example by inviting you to the repository), and as
+   long as no other terms accepted when obtaining Studium apply, you may install Studium on your own computers and use it for your studies and personal,
    non-commercial use. You may adapt your own copy for your personal use (for example your parameters and templates),
    without distributing those adaptations. You may send the author bug reports and suggestions; the author may use
    them freely to improve Studium.
@@ -101,7 +101,7 @@ ENGLISH
    and may contain errors, omissions or inaccurate quotations, even though Studium flags what is uncertain. Review them
    before studying with them or sharing them; they do not replace classes or teachers' instructions.
 
-7. No warranty. Studium is a test version and may contain bugs or lose data. It is provided "AS IS", without warranty
+7. No warranty. Studium may contain bugs or lose data. It is provided "AS IS", without warranty
    of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement.
    Back up whatever matters to you.
 
