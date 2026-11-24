@@ -24,7 +24,7 @@ Ariel y Sofía se llaman por su nombre. Funcionan completas en **Claude Code** y
 
 ## Instalación
 
-**Versión actual: 1.3.1.** Novedades en [CHANGELOG.md](CHANGELOG.md).
+**Versión actual: 1.3.2.** Novedades en [CHANGELOG.md](CHANGELOG.md).
 
 - **Claude Code, desde GitHub** (recomendado):
 
@@ -180,4 +180,4 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 
 ## Licencia
 
-Studium es software propietario: © 2026 Jose Luis Giraldo Vasquez (Giraldov), todos los derechos reservados. Quien tenga acceso puede usarlo para su estudio personal, sin redistribuirlo; las condiciones completas están en [LICENSE](LICENSE) (borrador pendiente de revisión legal). Los datos de OCR de Tesseract que incluye el plugin son Apache 2.0, y los programas que usa sin incluirlos tienen su propia licencia: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Studium es software propietario: © 2026 Jose Luis Giraldo Vasquez (Giraldov), todos los derechos reservados. Quien tenga acceso puede usarlo para su estudio personal, sin redistribuirlo; las condiciones completas están en [LICENSE](LICENSE). Los datos de OCR de Tesseract que incluye el plugin son Apache 2.0, y los programas que usa sin incluirlos tienen su propia licencia: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

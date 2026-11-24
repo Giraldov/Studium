@@ -2,6 +2,10 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.3.2 — 2026-11-24
+
+- Licencia de uso personal definitiva: revisada, sin la marca de borrador pendiente de revisión legal (`LICENSE`, README).
+
 ## 1.3.1 — 2026-11-24
 
 - **Notion opcional**: «configura Studium» pregunta (junto a los idiomas) si se publican los apuntes en Notion o se trabaja sin Notion, y admite el argumento `notion` para cambiarlo. Sin Notion se guarda `PASSI_DISATTIVATI` = `A6, A7`: Ariel no publica ni sincroniza y la configuración no pide ni comprueba nada de Notion (filas «○ disattivato», que no impiden el «Listo»).

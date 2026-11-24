@@ -1,12 +1,12 @@
 # Studium — Manual de instalación, configuración y uso
 
-Versión del plugin: **1.3.1** · Fecha del manual: 24/11/2026
+Versión del plugin: **1.3.2** · Fecha del manual: 24/11/2026
 
 ---
 
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
-- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.1. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
+- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.2. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
 - **Estado de distribución**: Studium se distribuye **por invitación**. El repositorio `Giraldov/Studium` de GitHub es privado y solo pueden instalarlo las personas invitadas como colaboradoras. No publiques el enlace al repositorio como descarga abierta ni digas que es de libre descarga. Donde la web deba explicar cómo conseguirlo, usa el marcador **[CÓMO CONSEGUIR STUDIUM]** y pregunta al autor el texto definitivo.
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
