@@ -20,7 +20,7 @@ Ariel y Sofía se llaman por su nombre. Funcionan completas en **Claude Code** y
 
 ## Instalación
 
-**Versión actual: 1.3.0-beta.1 (beta).** Es una versión de prueba: puede cambiar antes de la 1.3.0 estable.
+**Versión actual: 1.3.0-beta.2 (beta).** Es una versión de prueba: puede cambiar antes de la 1.3.0 estable.
 
 - **Claude Code, desde GitHub** (recomendado):
 
@@ -68,7 +68,7 @@ Se escribe al ejecutar «configura Studium» y, solo si algo cambió, cuando abr
 ```
 studium/
 ├── .claude-plugin/            plugin.json · marketplace.json
-├── .mcp.json                  conectores: Google Calendar y Notion
+├── .mcp.json                  conector de Notion
 ├── skills/                    ariel · sofia · configura
 ├── agents/                    a1…a7 · s1…s5 · configurazione
 ├── istruzioni/                ariel/ · sofia/ · configurazione/   (copia única de las instrucciones)
@@ -86,12 +86,22 @@ Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/
 
 | Conector | Para qué | Cómo |
 |---|---|---|
-| **Google Calendar** (MCP) | Referencia de fechas, materias y número de cada clase. Solo lectura | El conector de claude.ai o el que declara `.mcp.json` (autorizar con `/mcp`). El ID del calendario va en `Parametri.md` |
+| **Google Calendar** (MCP) | Referencia de fechas, materias y número de cada clase. Solo lectura | El conector de claude.ai (Configuración → Conectores → Google Calendar). El plugin no trae uno propio: el servidor MCP de Google exige un cliente OAuth creado en Google Cloud (ver abajo). El ID del calendario va en `Parametri.md` |
 | **Notion** (MCP) | Crear y actualizar las páginas de los apuntes; archivos de hasta 20 MiB | El conector de claude.ai o el de `.mcp.json`. El data source va en `Parametri.md` |
 | **Notion por API** | Audios originales (sin compresión) y archivos de más de 20 MiB, por partes de 10 MiB | Token de una integración de Notion guardado en el Administrador de credenciales de Windows; solo lo usan los scripts |
 | **MarkItDown** (Microsoft) | Convertir PDF, Word, PowerPoint, etc. en Markdown | Paquete de Python local (`markitdown`); con poppler y tesseract como respaldo para PDF escaneados |
 
-Las instrucciones nombran las herramientas MCP por su nombre corto (`list_events`, `notion-create-pages`…); «configura Studium» anota en `Parametri.md` el nombre exacto que funciona en esta instalación. Si ya tienes los conectores de claude.ai, no hace falta autorizar los del plugin.
+Las instrucciones nombran las herramientas MCP por su nombre corto (`list_events`, `notion-create-pages`…); «configura Studium» anota en `Parametri.md` el nombre exacto que funciona en esta instalación. Si ya tienes el conector de Notion de claude.ai, no hace falta autorizar el del plugin.
+
+### Google Calendar sin claude.ai (avanzado)
+
+El servidor MCP oficial de Google (`https://calendarmcp.googleapis.com/mcp/v1`, en *Developer Preview*) no admite el registro automático de clientes, así que no puede venir en el plugin. Quien no tenga el conector de claude.ai puede añadirlo a mano: proyecto en Google Cloud con Google Calendar API y Calendar MCP API activadas, pantalla de consentimiento (con su cuenta como usuario de prueba), cliente OAuth de tipo «Aplicación web» con «Use this client for an AI-powered agent» y URI de redirección `http://localhost:8080/callback`, y después:
+
+```bash
+claude mcp add --transport http --client-id TU_CLIENT_ID --client-secret --callback-port 8080 google-calendar https://calendarmcp.googleapis.com/mcp/v1
+```
+
+«configura Studium» encuentra la herramienta `list_events` y la anota en `Parametri.md`. Guía de Google: [Configure the Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server).
 
 ### Notion por API (una vez)
 

@@ -2,6 +2,12 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.3.0-beta.2 — 2026-11-24 (beta)
+
+- Quitado el conector de Google Calendar de `.mcp.json`: el servidor MCP de Google (`calendarmcp.googleapis.com`) no admite el registro automático de clientes y fallaba con «Incompatible auth server». El calendario se lee con el conector Google Calendar de claude.ai, como hasta ahora.
+- «configura Studium» indica activar ese conector cuando el calendario no responde.
+- README: sección «Google Calendar sin claude.ai (avanzado)» con los pasos para un cliente OAuth propio.
+
 ## 1.3.0-beta.1 — 2026-11-24 (beta)
 
 ### Idioma de trabajo configurable

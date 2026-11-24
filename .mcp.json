@@ -1,9 +1,5 @@
 {
   "mcpServers": {
-    "google-calendar": {
-      "type": "http",
-      "url": "https://calendarmcp.googleapis.com/mcp/v1"
-    },
     "notion": {
       "type": "http",
       "url": "https://mcp.notion.com/mcp"

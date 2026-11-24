@@ -1,7 +1,7 @@
 {
   "name": "studium",
-  "version": "1.3.0-beta.1",
-  "description": "Plugin di apprendimento per un vault di Obsidian: Ariel trasforma registrazioni, trascrizioni e materiali di lezione in appunti verificati e li pubblica in Notion; Sofia prepara lo studio (spiegazioni, flashcard, quiz, piani, lingue antiche, mazzi Anki). Lingua di lavoro configurabile (italiano, español, English), registro di rilevamento per Eco, connettori Google Calendar e Notion, MarkItDown e un agente di configurazione iniziale.",
+  "version": "1.3.0-beta.2",
+  "description": "Plugin di apprendimento per un vault di Obsidian: Ariel trasforma registrazioni, trascrizioni e materiali di lezione in appunti verificati e li pubblica in Notion; Sofia prepara lo studio (spiegazioni, flashcard, quiz, piani, lingue antiche, mazzi Anki). Lingua di lavoro configurabile (italiano, español, English), registro di rilevamento per Eco, connettore di Notion (Google Calendar con il connettore di claude.ai), MarkItDown e un agente di configurazione iniziale.",
   "author": {
     "name": "José"
   },
