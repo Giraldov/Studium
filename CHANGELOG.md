@@ -2,6 +2,11 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## Próxima versión (sin publicar)
+
+- Icono del plugin (`.claude-plugin/icon.png`, 1024 px) con el símbolo de Studium del sitio de Giraldov (provisional en la web); fuente vectorial en `assets/studium.svg`.
+- Manual para usuarios en `docs/Manual.md`.
+
 ## 1.3.0-beta.2 — 2026-11-24 (beta)
 
 - Quitado el conector de Google Calendar de `.mcp.json`: el servidor MCP de Google (`calendarmcp.googleapis.com`) no admite el registro automático de clientes y fallaba con «Incompatible auth server». El calendario se lee con el conector Google Calendar de claude.ai, como hasta ahora.

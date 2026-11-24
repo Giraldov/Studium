@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" alt="" width="96" align="right">
+
 # Studium
 
 Plugin de aprendizaje para Claude con dos skills hermanas que trabajan sobre un vault de Obsidian:

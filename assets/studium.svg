@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548.77 548.77" width="1024" height="1024">
+  <!-- Simbolo di Studium (dal sito Giraldov: SimboloProducto.astro, provvisorio). Tinta #1b2430 su papel-oscuro #eceae5. -->
+  <rect width="548.77" height="548.77" fill="#eceae5"/>
+  <g transform="translate(274.385 274.385) scale(0.68) translate(-274.385 -274.385)"><g transform="translate(0 -14.6)" color="#1b2430">
+    <path d="M274.4 421 H158 L102 365 V204 M274.4 421 H390.8 L446.8 365 V204 M274.4 421 V255"
+      fill="none" stroke="currentColor" stroke-width="46" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="274.4" cy="255" r="36" fill="currentColor"/>
+    <circle cx="102" cy="170" r="25.5" fill="none" stroke="currentColor" stroke-width="21"/>
+    <circle cx="446.8" cy="170" r="25.5" fill="none" stroke="currentColor" stroke-width="21"/>
+  </g></g>
+</svg>
