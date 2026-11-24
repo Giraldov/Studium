@@ -8,6 +8,8 @@ Plugin de aprendizaje para Claude con dos skills hermanas que trabajan sobre un 
 
 Obsidian es la fuente única; Notion es la publicación (un solo sentido).
 
+Manual para usuarios (instalación, configuración y uso): [docs/Manual.md](docs/Manual.md).
+
 ## Cómo se usa
 
 | Dices | Hace |
