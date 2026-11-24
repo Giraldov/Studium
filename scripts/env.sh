@@ -51,8 +51,25 @@ if [ -n "$V" ] && [ -f "$PARAM" ]; then
     }' "$PARAM")"
 fi
 UTENTE="${P_UTENTE:-}"
-LINGUA_MATERIALE="${P_LINGUA_MATERIALE:-italiano}"
-LINGUA_UTENTE="${P_LINGUA_UTENTE:-italiano}"
+# Lingue: codice it|es|en (accetta anche i valori antichi «italiano»/«español» e gli alias di modelli/lingue.json).
+# Valore ignoto → it, con avviso. LINGUA_LEZIONI vuoto = come LINGUA_MATERIALE.
+_studium_lingua() {
+  local v; v="$(printf '%s' "$1" | tr 'A-Z' 'a-z' | tr -d ' \t\r')"
+  case "$v" in
+    ""|it|ita|italiano|italian|italiana) printf it;;
+    es|spa|español|espaÑol|espanol|spagnolo|spanish|castellano) printf es;;
+    en|eng|english|inglese|inglés|inglÉs|ingles) printf en;;
+    *) echo "STUDIUM: lingua non riconosciuta «$1» (uso it). Valori: it · es · en." >&2; printf it;;
+  esac
+}
+_studium_lingua_nome() { case "$1" in es) printf 'español';; en) printf 'English';; *) printf 'italiano';; esac; }
+LINGUA_MATERIALE="$(_studium_lingua "${P_LINGUA_MATERIALE:-it}")"
+LINGUA_UTENTE="$(_studium_lingua "${P_LINGUA_UTENTE:-it}")"
+if [ -n "${P_LINGUA_LEZIONI:-}" ]; then LINGUA_LEZIONI="$(_studium_lingua "$P_LINGUA_LEZIONI")"; else LINGUA_LEZIONI="$LINGUA_MATERIALE"; fi
+LINGUA_MATERIALE_NOME="$(_studium_lingua_nome "$LINGUA_MATERIALE")"
+LINGUA_UTENTE_NOME="$(_studium_lingua_nome "$LINGUA_UTENTE")"
+LINGUA_LEZIONI_NOME="$(_studium_lingua_nome "$LINGUA_LEZIONI")"
+case "$LINGUA_LEZIONI" in es) OCR_LEZIONI=spa;; en) OCR_LEZIONI=eng;; *) OCR_LEZIONI=ita;; esac
 FUSO="${P_FUSO:-Europe/Rome}"
 CALENDARIO_NOME="${P_CALENDARIO_NOME:-}"
 CALENDARIO_ID="${P_CALENDARIO_ID:-}"
@@ -95,5 +112,5 @@ elif python3 -c "" >/dev/null 2>&1; then PY=python3; else PY=python; fi
 export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1
 export V A B L LS TD M MW RADICE ISTR MODELLI VW AW BW LW LSW PY INBOX INBOXW LAVORO PARAM UTENTE FUSO \
   MATERIE_LINGUA MATERIE_PRIVATE CALENDARIO_ID CALENDARIO_NOME INIZIO_SEMESTRE NOTION_DS NOTION_DA_ELIMINARE \
-  LINGUA_MATERIALE LINGUA_UTENTE SEMESTRE_NODO PASSI_DISATTIVATI CREDENZIALE_NOTION MCP_CALENDARIO MCP_NOTION \
+  LINGUA_MATERIALE LINGUA_UTENTE LINGUA_LEZIONI LINGUA_MATERIALE_NOME LINGUA_UTENTE_NOME LINGUA_LEZIONI_NOME OCR_LEZIONI SEMESTRE_NODO PASSI_DISATTIVATI CREDENZIALE_NOTION MCP_CALENDARIO MCP_NOTION ULTIMA_VERIFICA \
   SISTEMA SISTEMA_RILEVATO

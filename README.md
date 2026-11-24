@@ -20,24 +20,65 @@ Ariel y Sofía se llaman por su nombre. Funcionan completas en **Claude Code** y
 
 ## Instalación
 
-- **claude.ai / app de escritorio**: Personalizar → Plugins → Subir plugin → `studium.zip`.
-- **Claude Code, en local**: `claude --plugin-dir <carpeta del plugin>` para probarlo, o añadir la carpeta como marketplace local e instalarlo (`claude plugin marketplace add`, `claude plugin install studium`).
+**Versión actual: 1.3.0-beta.1 (beta).** Es una versión de prueba: puede cambiar antes de la 1.3.0 estable.
+
+- **Claude Code, desde GitHub** (recomendado):
+
+  ```bash
+  claude plugin marketplace add Giraldov/Studium
+  claude plugin install studium@giraldov
+  ```
+
+  o, dentro de una sesión: `/plugin marketplace add Giraldov/Studium` y después `/plugin install studium@giraldov`. El repositorio es **privado**: hace falta tener acceso con la cuenta de GitHub que usa `git` en el ordenador (sesión iniciada con `gh auth login` o credenciales guardadas en git). Para actualizar: `claude plugin marketplace update giraldov` y `claude plugin update studium@giraldov`.
+- **claude.ai / app de escritorio**: Personalizar → Plugins → Subir plugin → `studium.zip` (se genera con `python scripts/pacchetto.py`).
+- **Claude Code, en local**: `claude --plugin-dir <carpeta del plugin>` para probarlo, o añadir la carpeta como marketplace local (`claude plugin marketplace add <carpeta>`) e instalarlo.
+- **No tengas a la vez** la copia subida a claude.ai y la del marketplace de Claude Code: las skills se duplicarían (`ariel`, `sofia`, `configura`). Quédate con una de las dos y desinstala la otra.
 - Después, abre una sesión **dentro del vault** y di «configura Studium».
+
+## Idioma de trabajo
+
+«configura Studium» pregunta en una segunda ventana tres idiomas (italiano, español o English) y los guarda en `Parametri.md`:
+
+| Variable | Qué es | Por defecto |
+|---|---|---|
+| `LINGUA_MATERIALE` | Idioma de los apuntes y del material de estudio que generan Ariel y Sofía | `it` |
+| `LINGUA_UTENTE` | Idioma de la conversación: resúmenes, preguntas, informes | `it` |
+| `LINGUA_LEZIONI` | Idioma de las clases y del material de los profesores (transcripción, OCR, citas literales) | igual que `LINGUA_MATERIALE` |
+
+Para cambiarlos más tarde: «cambia el idioma de Studium». Los valores antiguos `italiano` y `español` siguen funcionando, y los alias habituales (`spanish`, `inglese`…) también.
+
+**Qué cambia con el idioma:** el texto de los apuntes y del material, los subtítulos que escribe Ariel, los títulos de recuadro que se generan («Da verificare» → «Por verificar» → «To be verified»), la línea en cursiva de Sofía, los textos que inserta `nota_a_notion.py`, los mazos de Anki (modelo, campos y tarjetas), el OCR de las clases (`ita`, `spa`, `eng`) y la Biblia de referencia. Si `LINGUA_LEZIONI` es distinta de `LINGUA_MATERIALE`, las citas literales se dejan en el idioma original entre «» con la traducción al lado.
+
+**Qué queda fijo** (no se traduce, para no romper vaults existentes): los nombres de las carpetas (`0 - Inbox`, `1 - Raw Notes/Materias`, `3 - Estructura`, `4 - Studio` y las subcarpetas de Sofía), los nombres y sufijos de archivo (`CÓDIGO - NN.md`, `- trascrizione.md`), los encabezados estructurales de la nota (`# Dispensas`, `# Notas`, `# Resumen`, `# Fuentes`), las claves y valores del frontmatter (`Estado: borrador`), las propiedades de Notion y las instrucciones internas del plugin (en italiano). Las notas ya escritas no se traducen al cambiar de idioma y las plantillas del vault no se tocan (solo se ofrece crear las que falten, con `lingua.py modello`). Con `it` todo sale idéntico a la versión 1.2.
+
+## Registro para Eco
+
+Studium escribe un archivo `studium.json` que permite a **Eco** (la app de grabación) saber que Studium está instalado, en qué versión, dónde está el vault y dónde dejar los audios. Nunca contiene secretos (ni tokens ni IDs de Notion).
+
+| Sistema | Ruta |
+|---|---|
+| Windows | `%LOCALAPPDATA%\Giraldov\Studium\studium.json` |
+| macOS | `~/Library/Application Support/Giraldov/Studium/studium.json` |
+| Linux | `${XDG_DATA_HOME:-~/.local/share}/giraldov/studium/studium.json` |
+
+Se escribe al ejecutar «configura Studium» y, solo si algo cambió, cuando abren sesión Ariel o Sofía. La variable `STUDIUM_REGISTRO` (ruta completa) sustituye la ruta, útil para pruebas. Formato y cómo detectarlo: [docs/Eco.md](docs/Eco.md).
 
 ## Qué hay en el plugin y qué queda en el vault
 
 ```
 studium/
-├── .claude-plugin/plugin.json
+├── .claude-plugin/            plugin.json · marketplace.json
 ├── .mcp.json                  conectores: Google Calendar y Notion
 ├── skills/                    ariel · sofia · configura
 ├── agents/                    a1…a7 · s1…s5 · configurazione
 ├── istruzioni/                ariel/ · sofia/ · configurazione/   (copia única de las instrucciones)
 ├── scripts/                   env.sh y herramientas (Notion, MarkItDown, OCR, Anki)
-└── modelli/                   Parametri.modello.md, plantillas, .base, material de prueba
+└── modelli/                   Parametri.modello.md, lingue.json (etiquetas por idioma), plantillas, .base, material de prueba
+
+CHANGELOG.md · docs/Eco.md
 ```
 
-En el vault queda **solo lo personal**: `3 - Estructura/Parametri.md` (todos los valores: nombre, idiomas, calendario, Notion, materias, carpetas), las plantillas (`Templates/`), `Glossario trascrizioni.md`, `Sesiones.base`, `Studio.base`, la caché de la Biblioteca y los datos. El plugin no contiene ningún dato del usuario y encuentra el vault buscando `3 - Estructura/Parametri.md` desde la carpeta de la sesión (o en `~/.studium/vault`, que escribe «configura Studium»).
+En el vault queda **solo lo personal**: `3 - Estructura/Parametri.md` (todos los valores: nombre, idiomas de trabajo, calendario, Notion, materias, carpetas), las plantillas (`Templates/`), `Glossario trascrizioni.md`, `Sesiones.base`, `Studio.base`, la caché de la Biblioteca y los datos. El plugin no contiene ningún dato del usuario y encuentra el vault buscando `3 - Estructura/Parametri.md` desde la carpeta de la sesión (o en `~/.studium/vault`, que escribe «configura Studium»).
 
 Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/Materias/<CÓDIGO - Nombre>/` (notas `CÓDIGO - NN.md`, `🎲 Nodo - SIGLA.md`, `Recursos/`), `2 - Indexes`, `3 - Estructura`, `4 - Studio`.
 
@@ -109,8 +150,12 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 | `sube_notion.sh`, `inserisci_notion.py` | Subida de archivos por el conector y por la API |
 | `leggi_notion.py`, `confronta_notion.py` | Lectura de una página y comparación con la nota |
 | `elenco_notion.py`, `stato_note.py`, `segna_pubblicata.py` | Lista de páginas de Notion; qué notas hay que (re)publicar; marca `Publicado` |
-| `imposta_parametro.py` | Escribe un valor en `Parametri.md` |
-| `anki_export.py` | Mazo `.apkg` para Anki/AnkiDroid a partir de un vocabulario |
+| `imposta_parametro.py` | Escribe un valor en `Parametri.md` (si falta la fila, la añade) |
+| `anki_export.py` | Mazo `.apkg` para Anki/AnkiDroid a partir de un vocabulario, en el idioma del material; `--verifica` lo comprueba |
+| `lingua.py` | Idioma de trabajo: normaliza códigos y alias (`it`, `es`, `en`), da las etiquetas de `modelli/lingue.json` y copia plantillas traduciendo encabezados y títulos de recuadro |
+| `registra_installazione.py` | Escribe, muestra o borra `studium.json`, el registro que detecta Eco (ruta y formato en [docs/Eco.md](docs/Eco.md)) |
+| `calendario_json.py` | Convierte las respuestas crudas de `list_events` en el `calendario.json` que usa Ariel (sin transcribir eventos a mano) |
+| `pacchetto.py` | Crea `studium.zip` con los archivos versionados y los nuevos no ignorados (`--out` para elegir destino) |
 
 ## Reglas que el plugin respeta
 

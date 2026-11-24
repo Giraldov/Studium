@@ -8,8 +8,9 @@ Unico posto dei valori personali. Il plugin li legge da qui a ogni comando (`scr
 | Parametro | Variabile | Valore |
 |---|---|---|
 | Utente (nome) | `UTENTE` | — |
-| Lingua del materiale di studio | `LINGUA_MATERIALE` | italiano |
-| Lingua dell'utente (resoconti e domande) | `LINGUA_UTENTE` | italiano |
+| Lingua degli appunti e del materiale di studio (it · es · en) | `LINGUA_MATERIALE` | it |
+| Lingua dell'utente: conversazione, resoconti e domande (it · es · en) | `LINGUA_UTENTE` | it |
+| Lingua delle lezioni e del materiale dei docenti (it · es · en; — = come gli appunti) | `LINGUA_LEZIONI` | — |
 | Fuso orario | `FUSO` | Europe/Rome |
 | Calendario Google delle lezioni (nome) | `CALENDARIO_NOME` | — |
 | ID del calendario | `CALENDARIO_ID` | — |

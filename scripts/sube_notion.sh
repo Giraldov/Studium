@@ -27,7 +27,8 @@ NAME=${4:-$(basename "$F")}
 T=${NOTION_TMP:-${L:-$HOME/_notion}/notion}
 mkdir -p "$T"
 TMP=""
-cleanup() { [ -z "$TMP" ] || rm -f "$TMP"; }
+RISP=""
+cleanup() { [ -z "$TMP" ] || rm -f "$TMP"; [ -z "$RISP" ] || rm -f "$RISP"; }
 trap cleanup EXIT
 case "${F,,}" in
   *.mp3|*.m4a|*.wav|*.ogg|*.aac|*.flac)
@@ -48,5 +49,29 @@ if [ "$DRY" -eq 1 ]; then
   printf 'ruta=%s\nfilename=%s\nbytes=%s\nurl=%s\n' "$CF" "$NAME" "$S" "${URL:-https://api.notion.com/v1/mcp/file_uploads/$ID/send}"
   exit 0
 fi
-curl -sS --retry 3 --retry-delay 5 -X POST "${URL:-https://api.notion.com/v1/mcp/file_uploads/$ID/send}" -H "authorization: Bearer $TOK" \
-  -F "file=@\"$QF\";filename=\"$QN\"" | $PY -c 'import json,sys; d=json.load(sys.stdin); print(d.get("status"), d.get("message") or "", sys.argv[1])' "$NAME"
+# Risposta e codice HTTP: esce con 0 solo se lo stato è «uploaded».
+RISP="$T/notion_resp_$$.txt"
+CODE=$(curl -sS --retry 3 --retry-delay 5 -o "$RISP" -w '%{http_code}' -X POST "${URL:-https://api.notion.com/v1/mcp/file_uploads/$ID/send}" -H "authorization: Bearer $TOK" \
+  -F "file=@\"$QF\";filename=\"$QN\"") || { echo "ERRORE: curl non è riuscito a contattare Notion" >&2; exit 1; }
+if [ "$CODE" = "401" ]; then
+  echo "ERRORE 401: token del file-upload non valido (copiato male?): chiedi un nuovo notion-create-file-upload e riprova" >&2
+  exit 1
+fi
+$PY -c '
+import json, sys
+nome, code = sys.argv[1], sys.argv[2]
+with open(sys.argv[3], encoding="utf-8", errors="replace") as f:
+    testo = f.read()
+try:
+    d = json.loads(testo)
+    if not isinstance(d, dict):
+        raise ValueError
+except ValueError:
+    print("ERRORE: risposta di Notion non JSON (HTTP %s): %s" % (code, " ".join(testo.split())[:200]), file=sys.stderr)
+    sys.exit(1)
+stato = d.get("status")
+print(stato, d.get("message") or "", nome)
+if stato != "uploaded":
+    print("ERRORE: stato %s (HTTP %s), non uploaded" % (stato, code), file=sys.stderr)
+    sys.exit(1)
+' "$NAME" "$CODE" "$RISP"

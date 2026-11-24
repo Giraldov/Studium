@@ -9,8 +9,12 @@ Uso:
 
 MAP.json: {"nome file": "<id file-upload> | notion-file-block://… (riuso di un file già in Notion)" | [id parte 1, id parte 2, …] | "API" (file > 20 MiB: segnaposto per inserisci_notion.py)  |  {"id": "...", "titolo": "..."}  |  {"testo": "riga in corsivo"}}
 I file non presenti nella mappa diventano «*[file non disponibile: X]*».
+--lingua it|es|en: lingua dei testi che inserisce lo script (predefinita: LINGUA_MATERIALE, poi it).
 """
 import re, sys, os, json, argparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lingua  # noqa: E402
 
 CALL = {"info": ("ℹ️", "blue_bg"), "note": ("📝", "gray_bg"), "important": ("❗", "purple_bg"),
         "warning": ("⚠️", "yellow_bg"), "caution": ("⚠️", "orange_bg"), "todo": ("✅", "green_bg"),
@@ -111,7 +115,7 @@ def riquadro(bl, MAP):
     chiudi()
     return res
 
-def conv(nota, MAP):
+def conv(nota, MAP, lang=None):
     _, body = leggi(nota)
     lines = body.split("\n"); out = []; i = 0; prev_table = False
     while i < len(lines):
@@ -126,7 +130,8 @@ def conv(nota, MAP):
             while i < len(lines) and lines[i].startswith(">"):
                 bl.append(re.sub(r"^>\s?", "", lines[i])); i += 1
             # riquadro riservato a Obsidian (es. «Soluzioni per l'autocorrezione … solo in Obsidian»): non si pubblica
-            if re.search(r"solo in Obsidian", title, re.I): continue
+            # (l'etichetta si riconosce in qualsiasi lingua)
+            if any(re.search(re.escape(e), title, re.I) for e in lingua.tutte("solo_obsidian")): continue
             out.append(f'<callout icon="{icon}" color="{col}">')
             out.append(f"**{inline(title)}**" if title else inline(bl.pop(0)) if bl else "")
             if bl:
@@ -143,20 +148,25 @@ def conv(nota, MAP):
         out.append(inline(l) if not l.startswith("<") else l); i += 1
     md = "\n".join(out)
     # trascrizione nelle Fuentes: è solo in Obsidian
-    md = re.sub(r"^- «([^»]+ - trascrizione)»[^\n]*", r"- Trascrizione automatica (in Obsidian: Recursos / \1)", md, flags=re.M)
+    trasc = "- " + lingua.etichetta("trascrizione_automatica", lang, file="\\1")
+    md = re.sub(r"^- «([^»]+ - trascrizione)»[^\n]*", lambda m: trasc.replace("\\1", m.group(1)), md, flags=re.M)
     md = re.sub(r"\n#\s*Resumen\s*\n+(?=#|\Z)", "\n", md)
     md = re.sub(r"\n#\s*Fuentes\s*\n*\Z", "\n", md)
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
     if "## " not in md:
-        md += ('\n# Notas\n\n<callout icon="⏳" color="gray_bg">\n**Appunti in preparazione** — per ora è disponibile '
-               'la registrazione della lezione; gli appunti (dalla trascrizione) verranno aggiunti dopo la revisione.\n</callout>\n')
+        md += ('\n# Notas\n\n<callout icon="⏳" color="gray_bg">\n**' + lingua.etichetta("appunti_in_preparazione_titolo", lang) + '** — '
+               + lingua.etichetta("appunti_in_preparazione_testo", lang) + '\n</callout>\n')
     return md
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("nota"); ap.add_argument("--lista", action="store_true")
-    ap.add_argument("--map"); ap.add_argument("--out")
+    ap.add_argument("--map"); ap.add_argument("--out"); ap.add_argument("--lingua")
     a = ap.parse_args()
+    try:
+        lang = lingua.codice(a.lingua)
+    except ValueError as e:
+        sys.exit(f"ERRORE: {e}")
     if a.lista:
         _, body = leggi(a.nota)
         for nome, anc in incorporati(body):
@@ -165,6 +175,6 @@ if __name__ == "__main__":
             print(f"{nome}\t{anc or ''}\t{mb}\t{p or 'NON TROVATO'}")
         sys.exit()
     MAP = json.load(open(a.map, encoding="utf-8")) if a.map else {}
-    md = conv(a.nota, MAP)
+    md = conv(a.nota, MAP, lang)
     if a.out: open(a.out, "w", encoding="utf-8").write(md); print(a.out, len(md))
     else: sys.stdout.write(md)

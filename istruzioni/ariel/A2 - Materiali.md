@@ -24,7 +24,7 @@ Un `.md` corretto non si tocca.
 | Problema | Metodo |
 |---|---|
 | PDF con testo ma conversione cattiva | `pdftotext -layout`; oppure `pdfplumber` pagina per pagina |
-| PDF scansionato (VACÍO / OCR?) | `pdftoppm -r 300 -png` → `tesseract -l <lingue>` (ita; + lat, grc, heb secondo la materia); un `<!-- pagina N -->` per pagina. ~30 s per pagina: oltre 4 pagine lancialo in background (`nohup … > log 2>&1 &`) e controlla il log, perché una chiamata dura al massimo 3 minuti. Libri lunghi: solo le pagine che servono. L'OCR sbaglia nomi e riferimenti (es. «Frode» per «Erode», «2,18» per «2,13»): affidabilità media al massimo |
+| PDF scansionato (VACÍO / OCR?) | `pdftoppm -r 300 -png` → `tesseract -l <lingue>` (`$OCR_LEZIONI`, la lingua delle lezioni, e non `ita` fisso; + lat, grc, heb, ell secondo la materia); un `<!-- pagina N -->` per pagina. ~30 s per pagina: oltre 4 pagine lancialo in background (`nohup … > log 2>&1 &`) e controlla il log, perché una chiamata dura al massimo 3 minuti. Libri lunghi: solo le pagine che servono. L'OCR sbaglia nomi e riferimenti (es. «Frode» per «Erode», «2,18» per «2,13»): affidabilità media al massimo |
 | PDF protetto | `qpdf --decrypt` (se non chiede password) e poi di nuovo il metodo normale |
 | `.doc`, `.ppt`, `.odt`, `.rtf` o Office che fallisce | `pandoc` / `python-docx` / `python-pptx`; se c'è LibreOffice: `soffice --headless --convert-to docx|pptx|pdf --outdir $L/materiali` → MarkItDown. Senza LibreOffice un `.doc`/`.ppt` vecchio non si converte: § 6 («ábrelo y guárdalo como .docx/.pptx») |
 | `.epub` | `pandoc -t gfm` |
@@ -47,8 +47,8 @@ Ogni `.md` che produci tu va nello stesso posto di quello di MarkItDown (`Recurs
 L'orchestratore può riprenderti (SendMessage) con le richieste di A4: `[{"file" | "libro", "pagine", "motivo"}]`. Le prepari con gli stessi metodi e rispondi con l'elenco dei `.md` pronti.
 
 ## 6. Quando non puoi risolverlo
-Se nessun metodo dà un testo usabile (PDF con password, formato senza convertitore, scansione illeggibile anche a vista, file danneggiato), metti in `da_chiedere` una voce per file con **istruzioni precise** per l'utente, nella sua lingua (`Parametri.md`), e quali lezioni ne dipendono. Esempi (in spagnolo; traducili se serve):
-- «Abre `X.pdf` en Adobe Acrobat Pro → Herramientas → Escanear y OCR → Reconocer texto → En este archivo (idioma: italiano) y guárdalo con el mismo nombre en `Recursos/`.»
+Se nessun metodo dà un testo usabile (PDF con password, formato senza convertitore, scansione illeggibile anche a vista, file danneggiato), metti in `da_chiedere` una voce per file con **istruzioni precise** per l'utente, nella sua lingua (`$LINGUA_UTENTE`), e quali lezioni ne dipendono. Esempi (in spagnolo; scrivili nella lingua dell'utente; nell'OCR l'idioma è quello delle lezioni, `$LINGUA_LEZIONI_NOME`):
+- «Abre `X.pdf` en Adobe Acrobat Pro → Herramientas → Escanear y OCR → Reconocer texto → En este archivo (idioma: <`$LINGUA_LEZIONI_NOME`>) y guárdalo con el mismo nombre en `Recursos/`.»
 - «En Calibre: clic derecho en el libro → Convertir libros → formato de salida EPUB.»
 - «El PDF pide contraseña: guarda una copia sin protección en `Recursos/`.»
 

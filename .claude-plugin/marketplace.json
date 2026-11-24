@@ -1,0 +1,17 @@
+{
+  "name": "giraldov",
+  "owner": {
+    "name": "Giraldov"
+  },
+  "metadata": {
+    "description": "Plugins de Giraldov"
+  },
+  "plugins": [
+    {
+      "name": "studium",
+      "source": "./",
+      "description": "Ariel y Sofía: apuntes de clase y estudio sobre un vault de Obsidian, con idioma de trabajo configurable (it, es, en).",
+      "version": "1.3.0-beta.1"
+    }
+  ]
+}

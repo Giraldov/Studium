@@ -1,24 +1,31 @@
 """Crea un mazzo Anki (.apkg, schema 11, leggibile da AnkiDroid e Anki desktop) da un JSON di vocabolario (Sofia, S5).
 
 Uso (da Git Bash, dopo env.sh):  $PY -B "$M/anki_export.py" voci.json uscita.apkg
+Verifica di un .apkg (senza CLI sqlite3):  $PY -B "$M/anki_export.py" --verifica FILE.apkg
+    -> JSON {"note", "carte", "integrity", "mazzi": {nome: carte}, "modelli": [nomi]}
 
 voci.json — un oggetto (o, come nella prima versione, solo la lista delle voci: vale il mazzo di Lambdin):
     {"mazzo": "Ebraico · Lambdin (italiano)",          nome del mazzo in Anki (un sottomazzo per lezione)
      "descrizione": "…",                               testo del mazzo (HTML semplice)
-     "lingua": "ebraico" | "greco" | "latino",         ebraico = da destra a sinistra
+     "lingua": "ebraico" | "greco" | "latino",         lingua d'origine; ebraico = da destra a sinistra
+     "lingua_materiale": "it" | "es" | "en",           facoltativo: lingua del mazzo (se manca: env LINGUA_MATERIALE, poi it)
      "riferimento": "Lambdin, ",                       prefisso del riferimento sotto la carta
      "etichetta": "lambdin",                           tag delle note (etichetta::lezione_NN)
      "voci": [{"lezione": 1, "paragrafo": "§17", "pagina": "39", "gruppo": "sostantivi", "ebraico": "…",
-               "traslitterazione": "…", "italiano": "…", "note": "…", "dubbio": false}]}
+               "traslitterazione": "…", "traduzione": "…" (o "italiano", nome storico), "note": "…", "dubbio": false}]}
      "domande": [...],                                 facoltativo: carte di domanda d'esame (vedi sotto)
      "mazzo_domande": "Ebraico · Esonero Lambdin 1-10"} nome del mazzo delle domande (un sottomazzo per tipo)
-Il campo `ebraico` è la forma originale anche per greco e latino. Due carte per voce: originale → italiano e italiano →
+Il campo `ebraico` è la forma originale anche per greco e latino. Due carte per voce: originale → traduzione e traduzione →
 originale. Con lo stesso `mazzo`/`etichetta` di un mazzo già importato, le voci aggiornano quelle esistenti.
 
 Domande d'esame (una carta per domanda; sottomazzo = `tipo`; etichetta per lezione):
     {"lezione": 8, "paragrafo": "§42", "pagina": "74", "tipo": "Analisi",
      "domanda": "Analizza la forma", "ebraico": "…" (facoltativo, in grande sotto la domanda),
-     "risposta": "…" (può contenere ebraico), "note": "…", "dubbio": false} Solo libreria standard. GUID stabili (etichetta + lezione + parola): reimportare aggiorna le note invece di
+     "risposta": "…" (può contenere ebraico), "note": "…", "dubbio": false}
+
+Lingua del mazzo: con `it` (il caso di serie) modello, campi, nomi delle carte e GUID sono quelli di sempre. Con `es` o
+`en` il modello ha nome e id propri (derivati in modo stabile) e campi, carte e testi sono tradotti.
+Solo libreria standard. GUID stabili (etichetta + lezione + parola): reimportare aggiorna le note invece di
 duplicarle. Il `.apkg` non si apre in Obsidian: accanto va sempre la nota `.md` sorella (Sofia.md, regola 14).
 """
 import hashlib
@@ -47,7 +54,7 @@ CSS_LTR = """
        font-family: "Gentium Plus", "SBL Greek", "Charis SIL", "Noto Serif", "Times New Roman", serif; }
 .heb.piccolo { font-size: 34px; }
 """
-CAMPI = ["Ebraico", "Traslitterazione", "Italiano", "Note", "Gruppo", "Lezione", "Riferimento"]
+LINGUA = "it"
 
 CSS = r"""
 .card {
@@ -90,30 +97,129 @@ hr#answer { border: 0; border-top: 1px solid #e2d6bf; margin: 18px auto; width: 
 .nightMode hr#answer, .night_mode hr#answer { border-top-color: #4a4035; }
 """
 
-TESTA = '<div class="chip">Lezione {{Lezione}}</div>'
-RIF = '<div class="rif">{{Riferimento}}</div>'
-NOTE = '{{#Note}}<div class="note">{{Note}}</div>{{/Note}}'
+# Testi che cambiano con la lingua del mazzo. `it` = quelli di sempre (non toccare: stessi campi, stesse carte, stessi GUID).
+# In `it` le carte si chiamano sempre «Ebraico → italiano»; in es/en `{o}` = lingua d'origine tradotta.
+LINGUE_MAZZO = {
+    "it": {"campi": ["Ebraico", "Traslitterazione", "Italiano", "Note", "Gruppo", "Lezione", "Riferimento"],
+           "campi_d": ["Domanda", "Ebraico", "Risposta", "Note", "Tipo", "Lezione", "Riferimento"],
+           "carta_a": "Ebraico → italiano", "carta_b": "Italiano → ebraico", "carta_d": "Domanda → risposta",
+           "lezione": "Lezione", "mod_d": "Studium · domanda d'esame", "varie": "Varie",
+           "suff_voc": " · vocabolario", "suff_dom": " · domande",
+           "desc_d": "Domande d'esame generate da Sofia: da controllare sulla fonte.",
+           "desc_gen": "Materiale generato da Sofia: da controllare sulla fonte.",
+           "avviso_gen": "⚠ da controllare sulla fonte"},
+    "es": {"campi": ["Original", "Transliteración", "Español", "Notas", "Grupo", "Lección", "Referencia"],
+           "campi_d": ["Pregunta", "Original", "Respuesta", "Notas", "Tipo", "Lección", "Referencia"],
+           "carta_a": "{o} → español", "carta_b": "Español → {o}", "carta_d": "Pregunta → respuesta",
+           "lezione": "Lección", "mod_d": "Studium · pregunta de examen", "varie": "Varios",
+           "suff_voc": " · vocabulario", "suff_dom": " · preguntas",
+           "desc_d": "Preguntas de examen generadas por Sofía: por revisar en la fuente.",
+           "desc_gen": "Material generado por Sofía: por revisar en la fuente.",
+           "avviso_gen": "⚠ por revisar en la fuente",
+           "mazzo": "Hebreo · Lambdin (español)", "mod_voc": "Lambdin · vocabulario (es)",
+           "desc": ("Vocabulario de T.O. Lambdin, <i>Introduzione all'ebraico biblico</i>, lecciones 1-10. "
+                    "Material generado por Sofía: por revisar en el libro."),
+           "avviso": "⚠ por revisar en Lambdin",
+           "origini": {"ebraico": "Hebreo", "greco": "Griego", "latino": "Latín"}},
+    "en": {"campi": ["Original", "Transliteration", "English", "Notes", "Group", "Lesson", "Reference"],
+           "campi_d": ["Question", "Original", "Answer", "Notes", "Type", "Lesson", "Reference"],
+           "carta_a": "{o} → English", "carta_b": "English → {o}", "carta_d": "Question → answer",
+           "lezione": "Lesson", "mod_d": "Studium · exam question", "varie": "Misc",
+           "suff_voc": " · vocabulary", "suff_dom": " · questions",
+           "desc_d": "Exam questions generated by Sofia: to be checked against the source.",
+           "desc_gen": "Material generated by Sofia: to be checked against the source.",
+           "avviso_gen": "⚠ check against the source",
+           "mazzo": "Hebrew · Lambdin (English)", "mod_voc": "Lambdin · vocabulary (en)",
+           "desc": ("Vocabulary of T.O. Lambdin, <i>Introduzione all'ebraico biblico</i>, lessons 1-10. "
+                    "Material generated by Sofia: to be checked against the book."),
+           "avviso": "⚠ check against Lambdin",
+           "origini": {"ebraico": "Hebrew", "greco": "Greek", "latino": "Latin"}},
+}
+ALIAS_LINGUE = {"it": "it", "ita": "it", "italiano": "it", "italian": "it", "italiana": "it",
+                "es": "es", "spa": "es", "español": "es", "espanol": "es", "spagnolo": "es", "spanish": "es",
+                "castellano": "es",
+                "en": "en", "eng": "en", "english": "en", "inglese": "en", "inglés": "en", "ingles": "en"}
 
-T_HE_IT_Q = TESTA + '\n<div class="heb">{{Ebraico}}</div>'
-T_HE_IT_A = (TESTA + '\n<div class="heb">{{Ebraico}}</div>\n<div class="tr">{{Traslitterazione}}</div>'
-             '\n<hr id="answer">\n<div class="it">{{Italiano}}</div>'
-             '\n{{#Gruppo}}<div class="gruppo">{{Gruppo}}</div>{{/Gruppo}}\n' + NOTE + '\n' + RIF)
-T_IT_HE_Q = (TESTA + '\n<div class="domanda">{{Italiano}}</div>'
-             '\n{{#Gruppo}}<div class="gruppo">{{Gruppo}}</div>{{/Gruppo}}')
-T_IT_HE_A = (T_IT_HE_Q + '\n<hr id="answer">\n<div class="heb piccolo">{{Ebraico}}</div>'
-             '\n<div class="tr">{{Traslitterazione}}</div>\n' + NOTE + '\n' + RIF)
+
+def codice_lingua(valore):
+    """it | es | en da un codice o un alias (maiuscole e spazi ignorati); vuoto -> None; sconosciuto -> ValueError."""
+    v = (valore or "").strip().lower()
+    if not v:
+        return None
+    if v not in ALIAS_LINGUE:
+        raise ValueError(f"lingua non riconosciuta: {valore!r} (valide: it, es, en)")
+    return ALIAS_LINGUE[v]
+
+
+def _chiave_origine(lingua_json):
+    """ebraico | greco | latino dal campo `lingua` del JSON (di serie: ebraico)."""
+    k = (lingua_json or "ebraico").lower()
+    if k.startswith(("gre", "ell", "gr")):
+        return "greco"
+    if k.startswith(("lat", "la")):
+        return "latino"
+    return "ebraico"
+
+
+def _costruisci_modelli():
+    """Ricostruisce campi e testi delle carte dalla lingua corrente (globale LINGUA)."""
+    global CAMPI, CAMPI_D, TESTA, RIF, NOTE, T_HE_IT_Q, T_HE_IT_A, T_IT_HE_Q, T_IT_HE_A, T_D_Q, T_D_A
+    L = LINGUE_MAZZO[LINGUA]
+    CAMPI, CAMPI_D = list(L["campi"]), list(L["campi_d"])
+    c_o, c_tr, c_t, c_n, c_g, c_l, c_r = CAMPI
+    c_dom, c_oD, c_ris, _n, c_tipo = CAMPI_D[:5]
+    TESTA = '<div class="chip">' + L["lezione"] + ' {{' + c_l + '}}</div>'
+    RIF = '<div class="rif">{{' + c_r + '}}</div>'
+    NOTE = '{{#' + c_n + '}}<div class="note">{{' + c_n + '}}</div>{{/' + c_n + '}}'
+    GRUPPO = '{{#' + c_g + '}}<div class="gruppo">{{' + c_g + '}}</div>{{/' + c_g + '}}'
+
+    T_HE_IT_Q = TESTA + '\n<div class="heb">{{' + c_o + '}}</div>'
+    T_HE_IT_A = (TESTA + '\n<div class="heb">{{' + c_o + '}}</div>\n<div class="tr">{{' + c_tr + '}}</div>'
+                 '\n<hr id="answer">\n<div class="it">{{' + c_t + '}}</div>'
+                 '\n' + GRUPPO + '\n' + NOTE + '\n' + RIF)
+    T_IT_HE_Q = (TESTA + '\n<div class="domanda">{{' + c_t + '}}</div>'
+                 '\n' + GRUPPO)
+    T_IT_HE_A = (T_IT_HE_Q + '\n<hr id="answer">\n<div class="heb piccolo">{{' + c_o + '}}</div>'
+                 '\n<div class="tr">{{' + c_tr + '}}</div>\n' + NOTE + '\n' + RIF)
+
+    T_D_Q = ('<div class="chip">' + L["lezione"] + ' {{' + c_l + '}} · {{' + c_tipo + '}}</div>\n'
+             '<div class="domanda">{{' + c_dom + '}}</div>'
+             '\n{{#' + c_oD + '}}<div class="heb">{{' + c_oD + '}}</div>{{/' + c_oD + '}}')
+    T_D_A = T_D_Q + '\n<hr id="answer">\n<div class="it">{{' + c_ris + '}}</div>\n' + NOTE + '\n' + RIF
+
+
+def imposta_lingua(lingua, lingua_origine=None, dati=None):
+    """Imposta le globali del mazzo per la lingua scelta. Con `it` lascia i valori di sempre (vedi __main__)."""
+    global LINGUA, MODELLO_D, ORIGINE
+    LINGUA = lingua
+    L = LINGUE_MAZZO[lingua]
+    MODELLO_D = L["mod_d"]
+    ORIGINE = L.get("origini", {}).get(_chiave_origine(lingua_origine), "")
+    _costruisci_modelli()
 
 
 MODELLO_D = "Studium · domanda d'esame"
-CAMPI_D = ["Domanda", "Ebraico", "Risposta", "Note", "Tipo", "Lezione", "Riferimento"]
-T_D_Q = ('<div class="chip">Lezione {{Lezione}} · {{Tipo}}</div>\n<div class="domanda">{{Domanda}}</div>'
-         '\n{{#Ebraico}}<div class="heb">{{Ebraico}}</div>{{/Ebraico}}')
-T_D_A = T_D_Q + '\n<hr id="answer">\n<div class="it">{{Risposta}}</div>\n' + NOTE + '\n' + RIF
+ORIGINE = ""
+_costruisci_modelli()
 
 
 def _id(*parti):
     """Id numerico stabile (positivo, < 2^53) da un testo."""
     return int(hashlib.sha1("|".join(map(str, parti)).encode()).hexdigest()[:13], 16)
+
+
+def _trad(v):
+    """Traduzione di una voce: `traduzione`, o `italiano` (nome storico)."""
+    return (v["traduzione"] if "traduzione" in v else v["italiano"]).strip()
+
+
+def _tipo(d):
+    return d.get("tipo", LINGUE_MAZZO[LINGUA]["varie"]).strip() or LINGUE_MAZZO[LINGUA]["varie"]
+
+
+def _carta(chiave):
+    """Nome della carta: in `it` fisso («Ebraico → italiano»), in es/en con la lingua d'origine tradotta."""
+    return LINGUE_MAZZO[LINGUA][chiave].format(o=ORIGINE)
 
 
 def _guid(*parti):
@@ -208,7 +314,7 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
     for v in voci:
         n = int(v["lezione"])
         if n not in lezioni:
-            nome = f"{MAZZO}::Lezione {n:02d} — {v['paragrafo']}"
+            nome = f"{MAZZO}::{LINGUE_MAZZO[LINGUA]['lezione']} {n:02d} — {v['paragrafo']}"
             did = _id("deck", nome.split(" — ")[0])
             lezioni[n] = did
             decks[str(did)] = deck_json(did, nome, ora, f"{RIFERIMENTO}{v['paragrafo']}, p. {v['pagina']}")
@@ -216,12 +322,12 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
     modello = {
         "id": MODEL_ID, "name": MODELLO, "type": 0, "mod": ora, "usn": -1, "sortf": 0, "did": radice_id,
         "tmpls": [
-            {"name": "Ebraico → italiano", "ord": 0, "qfmt": T_HE_IT_Q, "afmt": T_HE_IT_A, "did": None,
+            {"name": _carta("carta_a"), "ord": 0, "qfmt": T_HE_IT_Q, "afmt": T_HE_IT_A, "did": None,
              "bqfmt": "", "bafmt": ""},
-            {"name": "Italiano → ebraico", "ord": 1, "qfmt": T_IT_HE_Q, "afmt": T_IT_HE_A, "did": None,
+            {"name": _carta("carta_b"), "ord": 1, "qfmt": T_IT_HE_Q, "afmt": T_IT_HE_A, "did": None,
              "bqfmt": "", "bafmt": ""},
         ],
-        "flds": [{"name": c, "ord": i, "sticky": False, "rtl": RTL and c == "Ebraico", "font": "Times New Roman",
+        "flds": [{"name": c, "ord": i, "sticky": False, "rtl": RTL and i == 0, "font": "Times New Roman",
                   "size": 20, "media": []} for i, c in enumerate(CAMPI)],
         "css": CSS if RTL else CSS + CSS_LTR, "latexPre": "", "latexPost": "", "latexsvg": False,
         "req": [[0, "any", [0]], [1, "any", [2]]], "tags": [], "vers": [],
@@ -230,21 +336,21 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
     modelli = {str(MODEL_ID): modello}
     tipi = {}
     if domande:
-        mazzo_d = mazzo_domande or (MAZZO + " · domande")
+        mazzo_d = mazzo_domande or (MAZZO + LINGUE_MAZZO[LINGUA]["suff_dom"])
         mid_d = _id("modello", MODELLO_D)
         rad_d = _id("deck", mazzo_d)
-        decks[str(rad_d)] = deck_json(rad_d, mazzo_d, ora, "Domande d'esame generate da Sofia: da controllare sulla fonte.")
+        decks[str(rad_d)] = deck_json(rad_d, mazzo_d, ora, LINGUE_MAZZO[LINGUA]["desc_d"])
         for d in domande:
-            tp = d.get("tipo", "Varie").strip() or "Varie"
+            tp = _tipo(d)
             if tp not in tipi:
                 nome = f"{mazzo_d}::{tp}"
                 tipi[tp] = _id("deck", nome)
                 decks[str(tipi[tp])] = deck_json(tipi[tp], nome, ora)
         modelli[str(mid_d)] = {
             "id": mid_d, "name": MODELLO_D, "type": 0, "mod": ora, "usn": -1, "sortf": 0, "did": rad_d,
-            "tmpls": [{"name": "Domanda → risposta", "ord": 0, "qfmt": T_D_Q, "afmt": T_D_A, "did": None,
+            "tmpls": [{"name": LINGUE_MAZZO[LINGUA]["carta_d"], "ord": 0, "qfmt": T_D_Q, "afmt": T_D_A, "did": None,
                        "bqfmt": "", "bafmt": ""}],
-            "flds": [{"name": c, "ord": i, "sticky": False, "rtl": RTL and c == "Ebraico", "font": "Times New Roman",
+            "flds": [{"name": c, "ord": i, "sticky": False, "rtl": RTL and i == 1, "font": "Times New Roman",
                       "size": 20, "media": []} for i, c in enumerate(CAMPI_D)],
             "css": CSS if RTL else CSS + CSS_LTR, "latexPre": "", "latexPost": "", "latexsvg": False,
             "req": [[0, "any", [0]]], "tags": [], "vers": [],
@@ -263,7 +369,7 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
     for pos, v in enumerate(voci, start=1):
         n = int(v["lezione"])
         ebr = v["ebraico"].strip()
-        chiave = (n, ebr, v["italiano"].strip())
+        chiave = (n, ebr, _trad(v))
         if chiave in visti:
             raise SystemExit(f"voce doppia: {chiave}")
         visti.add(chiave)
@@ -273,7 +379,7 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
         campi = [
             html.escape(ebr, quote=False),
             html.escape(v.get("traslitterazione", "").strip(), quote=False),
-            _corsivo(html.escape(v["italiano"].strip(), quote=False)),
+            _corsivo(html.escape(_trad(v), quote=False)),
             _corsivo(_ebraico_html(note)),
             html.escape(v.get("gruppo", "").strip(), quote=False),
             str(n),
@@ -282,7 +388,7 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
         nid = ora * 1000 + pos
         tags = f" {ETICHETTA} {ETICHETTA}::lezione_{n:02d} " + (" da_controllare " if v.get("dubbio") else "")
         con.execute("INSERT INTO notes VALUES (?,?,?,?,-1,?,?,?,?,0,'')",
-                    (nid, _guid(SPAZIO_GUID, n, ebr, v["italiano"].strip()), MODEL_ID, ora, tags.strip() and
+                    (nid, _guid(SPAZIO_GUID, n, ebr, _trad(v)), MODEL_ID, ora, tags.strip() and
                      " " + " ".join(tags.split()) + " ", "\x1f".join(campi), ebr, _csum(ebr)))
         for ordn in (0, 1):
             con.execute("INSERT INTO cards VALUES (?,?,?,?,?,-1,0,0,?,0,0,0,0,0,0,0,0,'')",
@@ -291,7 +397,7 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
     visti_d = set()
     for pos, d in enumerate(domande, start=1):
         n = int(d["lezione"])
-        tp = d.get("tipo", "Varie").strip() or "Varie"
+        tp = _tipo(d)
         dom, ebr, ris = d["domanda"].strip(), d.get("ebraico", "").strip(), d["risposta"].strip()
         chiave = (n, tp, dom, ebr)
         if chiave in visti_d:
@@ -319,28 +425,80 @@ def costruisci(voci, uscita, domande=(), mazzo_domande=None):
         z.writestr("media", "{}")
     os.remove(db)
     os.rmdir(tmp)
-    per_tipo = {tp: sum(1 for d in domande if (d.get("tipo", "Varie").strip() or "Varie") == tp) for tp in tipi}
+    per_tipo = {tp: sum(1 for d in domande if _tipo(d) == tp) for tp in tipi}
     return len(voci), {n: sum(1 for v in voci if int(v["lezione"]) == n) for n in sorted(lezioni)}, per_tipo
 
 
+def verifica(percorso):
+    """Controlla un .apkg con sqlite3 (in Windows non c'è la CLI) e stampa un JSON di riepilogo."""
+    tmp = tempfile.mkdtemp()
+    db = os.path.join(tmp, "collection.anki2")
+    try:
+        with zipfile.ZipFile(percorso) as z:
+            with z.open("collection.anki2") as src, open(db, "wb") as dst:
+                dst.write(src.read())
+        con = sqlite3.connect(db)
+        try:
+            note = con.execute("SELECT count(*) FROM notes").fetchone()[0]
+            carte = con.execute("SELECT count(*) FROM cards").fetchone()[0]
+            integrity = con.execute("PRAGMA integrity_check").fetchone()[0]
+            models, decks = con.execute("SELECT models, decks FROM col").fetchone()
+            per_mazzo = dict(con.execute("SELECT did, count(*) FROM cards GROUP BY did").fetchall())
+        finally:
+            con.close()
+    finally:
+        for f in os.listdir(tmp):
+            os.remove(os.path.join(tmp, f))
+        os.rmdir(tmp)
+    mazzi = {d["name"]: per_mazzo.get(int(k), 0) for k, d in json.loads(decks).items()
+             if d["name"] != "Default" or per_mazzo.get(int(k), 0)}
+    return {"note": note, "carte": carte, "integrity": integrity, "mazzi": mazzi,
+            "modelli": [m["name"] for m in json.loads(models).values()]}
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--verifica":
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps(verifica(sys.argv[2]), ensure_ascii=False, indent=2))
+        sys.exit(0)
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
     with open(sys.argv[1], encoding="utf-8") as f:
         dati = json.load(f)
+    try:
+        lingua = (codice_lingua(dati.get("lingua_materiale") if isinstance(dati, dict) else None)
+                  or codice_lingua(os.environ.get("LINGUA_MATERIALE")) or "it")
+    except ValueError as e:
+        sys.exit(f"ERRORE: {e}")
+    lingua_origine = dati.get("lingua") if isinstance(dati, dict) else None
+    if lingua != "it":
+        imposta_lingua(lingua, lingua_origine)
     if isinstance(dati, dict):                      # mazzo descritto nel JSON (di serie: Lambdin, come nella prima versione)
-        if dati.get("mazzo") and dati["mazzo"] != MAZZO:
+        L = LINGUE_MAZZO[lingua]
+        if lingua != "it" and (not dati.get("mazzo") or dati["mazzo"] in (MAZZO, L["mazzo"])):
+            MAZZO, MODELLO = L["mazzo"], L["mod_voc"]       # Lambdin nella lingua scelta: modello e GUID propri
+            MODEL_ID = _id("modello", MODELLO)
+            SPAZIO_GUID = "lambdin-" + lingua
+            DESCRIZIONE, AVVISO = L["desc"], L["avviso"]
+        elif dati.get("mazzo") and dati["mazzo"] != MAZZO:
             MAZZO = dati["mazzo"]
-            MODELLO = MAZZO + " · vocabolario"
+            MODELLO = MAZZO + LINGUE_MAZZO[lingua]["suff_voc"]
             MODEL_ID = _id("modello", MODELLO)
             ETICHETTA = dati.get("etichetta") or "".join(c for c in MAZZO.lower() if c.isalnum())[:24] or "studium"
-            SPAZIO_GUID = ETICHETTA
-            DESCRIZIONE = dati.get("descrizione") or "Materiale generato da Sofia: da controllare sulla fonte."
+            SPAZIO_GUID = ETICHETTA if lingua == "it" else ETICHETTA + "-" + lingua
+            DESCRIZIONE = dati.get("descrizione") or LINGUE_MAZZO[lingua]["desc_gen"]
             RIFERIMENTO = dati.get("riferimento", "")
-            AVVISO = "⚠ da controllare sulla fonte"
-        RTL = (dati.get("lingua") or "ebraico").lower().startswith("ebr")
+            AVVISO = LINGUE_MAZZO[lingua]["avviso_gen"]
+        RTL = (dati.get("lingua") or "ebraico").lower().startswith(("ebr", "heb", "he"))
         domande, mazzo_d = dati.get("domande") or [], dati.get("mazzo_domande")
         dati = dati.get("voci") or []
     else:
         domande, mazzo_d = [], None
+        if lingua != "it":                          # lista di voci senza intestazione: Lambdin nella lingua scelta
+            L = LINGUE_MAZZO[lingua]
+            MAZZO, MODELLO = L["mazzo"], L["mod_voc"]
+            MODEL_ID, SPAZIO_GUID = _id("modello", MODELLO), "lambdin-" + lingua
+            DESCRIZIONE, AVVISO = L["desc"], L["avviso"]
     tot, per, per_tipo = costruisci(dati, sys.argv[2], domande, mazzo_d)
     print("voci:", tot, "· carte:", tot * 2, "· per lezione:", per)
     if domande:

@@ -12,7 +12,7 @@ Appunti indicati (preferire `revisado`/`verificado`), poi il materiale del docen
 - Una carta = un solo concetto; risposta breve e verificabile; dopo la risposta, tra parentesi, la fonte: il link `[[HIS100 - 05]]` solo nella prima carta di ogni lezione, poi testo semplice (`HIS100 - 05, § 3`). Se la fonte è `borrador`, `stato: da studiare` come sempre (lo dice la riga in corsivo).
 - Prima di scrivere elenca le sezioni (`###`) della nota e distribuisci le carte perché ogni sezione d'esame ne abbia almeno una; se le carte chieste sono meno delle sezioni, scegli secondo il Profilo d'esame. Una carta = un concetto: se la risposta ha «e» o «;» tra due idee, sono due carte. Dopo la fonte indica la sezione (`DIR201 - 03, § 9`). Il tag del mazzo è sempre `#flashcards/<SIGLA>` (prove: `#flashcards/prova`). In `fonti` solo ciò che una carta cita. *(F5)* Nessuna sezione riceve una seconda carta finché un'altra sezione d'esame non ne ha nessuna; hanno la precedenza le sezioni con un canone, un versetto o una regola. La carta di un canone riporta tutte le condizioni che dà la nota (es. can. 11: battezzati, uso di ragione, sette anni, salvo disposizione contraria). Le domande con «e» o «quale… e quale…» si dividono in due carte. *(F5b)*
 - Termini in lingue antiche: forma corretta con accenti/vocali, mai inventata.
-- Non includere i punti del callout «Da verificare» della nota: una carta su un punto dubbio insegna un errore.
+- Non includere i punti del callout «Da verificare» della nota (in qualunque lingua: `lingua.py tutte da_verificare`): una carta su un punto dubbio insegna un errore.
 - Il mazzo **Anki** (`.apkg`) è solo per il vocabolario delle lingue e lo prepara S5 (Regole comuni n. 14); le carte di contenuto restano in questo formato.
 
 ## Schemi

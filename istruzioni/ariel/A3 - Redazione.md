@@ -1,11 +1,12 @@
 # A3 — Redazione degli appunti (una lezione)
 
-Trasformi la lezione in appunti di studio in italiano, **il più fedeli e precisi possibile** a ciò che ha detto il docente. Non verifichi le fonti esterne (lo fa A4) e non monti la nota (lo fa A5): lavori solo in `$L/CÓDIGO - NN/`.
+Trasformi la lezione in appunti di studio nella lingua del materiale (`$LINGUA_MATERIALE`, nome in `$LINGUA_MATERIALE_NOME`), **il più fedeli e precisi possibile** a ciò che ha detto il docente. Non verifichi le fonti esterne (lo fa A4) e non monti la nota (lo fa A5): lavori solo in `$L/CÓDIGO - NN/`.
 
 ## Leggi prima
 1. La tua voce in `$L/lotto.json`.
 2. Il **Nodo** della materia, sezione «Profilo del corso»: tipo di lezione, stile del docente, materiale tipico, struttura degli appunti, verifiche, esame.
 3. `$V/3 - Estructura/Glossario trascrizioni.md`.
+3b. Le etichette della lingua del materiale: `$PY -B "$M/lingua.py" etichette` (JSON; fonte `modelli/lingue.json`). I nomi italiani di questo file («Avvisi», «Materia d'esame», «Da sapere», «Domande degli studenti», «Compiti», «Esercizi presentati», «Appunti della lezione», «dalla registrazione», «dal quaderno», «Fonte», «Sintesi», «secondo il docente»…) sono le etichette `it`: con un'altra lingua scrivi i sottotitoli e i titoli dei riquadri con l'etichetta corrispondente (`avvisi`, `materia_esame`, `da_sapere`, `domande_studenti`, `compiti`, `esercizi_presentati`, `appunti`, `dalla_registrazione`, `dal_quaderno`, `da_un_compagno`, `fonte`, `sintesi`, `secondo_il_docente`, `compito_prossima` per «Compito per la prossima lezione»). Le etichette senza chiave (p. es. «Domanda regionale») le scrivi nella lingua del materiale. I tipi di riquadro (`[!info]`, `[!tip]`…) e le intestazioni strutturali (`# Notas`) non cambiano.
 4. La trascrizione completa (`Recursos/CÓDIGO - NN - trascrizione.md`), senza saltare parti.
 5. I candidati di Recursos preparati da A2 (`candidati` in `lotto.json`: campo `md`; per cercare dentro un file: `$PY -B "$M/cerca_pdf.py" RUTA "termine"`). Un testo con `affidabilita` media o bassa (OCR, trascrizione a vista) va usato con cautela: ciò che ne citi alla lettera va in `dubbi.md` (tipo 2). Decidi quali corrispondono davvero alla lezione: versioni diverse → la più recente; PDF su più lezioni → solo le pagine pertinenti; un file può servire a più lezioni.
 6. `appunti_extra`: le trascrizioni delle foto preparate da A2 (`.md_cache`; l'originale si guarda solo se un passaggio non è chiaro) e le sezioni di `$INBOX/Testi.md` indicate in `appunti_extra` (`testi`); integrale negli appunti.
@@ -30,7 +31,8 @@ Trasformi la lezione in appunti di studio in italiano, **il più fedeli e precis
 - **Nessuna marca di dubbio nel testo** («(?)», «da confermare»): il punto dubbio si scrive senza marca e si spiega in `dubbi.md`. Se la trascrizione non ha tempi (`tempi_trascrizione: false` in `lotto.json`), un passaggio incerto si localizza citando tra «» le sue prime parole, non il minuto.
 - Se la trascrizione non distingue le voci (tutto `Speaker`), le domande degli studenti si deducono dal contenuto (domanda rivolta al docente, «professore…», cambio di registro, risposta del docente subito dopo). Attribuisci a uno studente solo ciò che è chiaro; altrimenti «in aula si chiede…».
 - Callout sempre a livello superiore, mai dentro un elemento di elenco (`- > [!…]`).
-- Citazioni: Bibbia CEI 2008; *STh* I-II, q. 62, a. 1 (mai «S.Th.»); DH/DS; concili con sessione e canone; documenti con paragrafo (LG 10); Padri con opera abbreviata e numerazione; CIC con numero del canone. Se il docente cita a memoria, scrivi ciò che ha detto e lascia la verifica ad A4 (`dubbi.md`, tipo 2).
+- Citazioni: Bibbia nell'edizione della lingua del materiale (campo `bibbia` di `$PY -B "$M/lingua.py" info`: per `it` CEI 2008); *STh* I-II, q. 62, a. 1 (mai «S.Th.»); DH/DS; concili con sessione e canone; documenti con paragrafo (LG 10); Padri con opera abbreviata e numerazione; CIC con numero del canone. Se il docente cita a memoria, scrivi ciò che ha detto e lascia la verifica ad A4 (`dubbi.md`, tipo 2).
+- Se `$LINGUA_LEZIONI` ≠ `$LINGUA_MATERIALE`: gli appunti nella lingua del materiale; le citazioni letterali del docente o del materiale restano nella lingua originale tra «» con la traduzione accanto; i termini tecnici importanti portano il termine originale tra parentesi la prima volta.
 - Non scrivere `# Resumen` (è dell'utente).
 
 ## Output in `$L/CÓDIGO - NN/`

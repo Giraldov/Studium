@@ -5,7 +5,7 @@ Compito meccanico: ricevere ciò che è arrivato, assegnarlo alla lezione giusta
 Audio: `.mp3`, `.flac`, `.wav`, `.m4a`, `.ogg`, `.aac`. Un audio nell'Inbox è **sempre completo** (l'utente lo mette lì a registrazione finita): non serve nessun controllo di completezza. L'originale non si converte mai: va in `Recursos/` così com'è, con la sua estensione (la copia MP3 di un `.flac` per Notion la fa A6).
 
 ## Calendario (prima di tutto)
-Leggi il calendario delle lezioni (`$CALENDARIO_NOME`) come in `00 - Regole comuni.md` § «Calendario delle lezioni», da `$INIZIO_SEMESTRE` a oggi compreso, e salva `$L/calendario.json` (se esiste già in questa esecuzione, riusalo):
+Leggi il calendario delle lezioni (`$CALENDARIO_NOME`) come in `00 - Regole comuni.md` § «Calendario delle lezioni», da `$INIZIO_SEMESTRE` a oggi compreso, e salva `$L/calendario.json` (se esiste già in questa esecuzione, riusalo). **Non trascrivere gli eventi a mano**: salva la risposta cruda di `list_events` in un file (o usa il file dove l'ambiente l'ha lasciata, se la risposta era troppo grande) e generalo con `$PY -B "$M/calendario_json.py" RAW.json [RAW2.json …] --out "$L/calendario.json" --da "$INIZIO_SEMESTRE" [--a AAAA-MM-GG]` (uno `RAW` per pagina; stampa `N eventi dal … al …`). Formato:
 ```json
 [{"data": "2026-11-18", "inizio": "10:30", "fine": "12:15", "codice": "FIL102", "titolo": "FILOSOFIA ANTICA",
   "colorId": null, "annullata": false, "senza_registrazione": false, "id": "…"}]

@@ -20,7 +20,11 @@ for d in "0 - Inbox" "1 - Raw Notes/Materias" "2 - Indexes" "3 - Estructura" "3 
   [ -d "$V/$d" ] && ok "cartella «$d»" || ko "cartella «$d»" "creala nel vault (struttura in README.md del plugin)"
 done
 for f in "3 - Estructura/Templates/Nota Académica.md" "3 - Estructura/Templates/Nota Lingua.md" "3 - Estructura/Templates/Nodo Materia.md" "3 - Estructura/Glossario trascrizioni.md" "3 - Estructura/Sesiones.base"; do
-  [ -f "$V/$f" ] && ok "«$f»" || ko "«$f»" "copialo da modelli/ del plugin"
+  case "$f" in
+    *"Nota Académica.md"|*"Nota Lingua.md") rim="crealo con «lingua.py modello» (nella lingua del materiale), non con cp";;
+    *) rim="copialo da modelli/ del plugin";;
+  esac
+  [ -f "$V/$f" ] && ok "«$f»" || ko "«$f»" "$rim"
 done
 if [ -n "$(find "$V/3 - Estructura" -maxdepth 2 -name 'Studio.base' -print -quit 2>/dev/null)" ]; then ok "«Studio.base» (in 3 - Estructura)"; else ko "«Studio.base»" "copialo da modelli/ del plugin in «3 - Estructura»"; fi
 nodi=0; senza=()
@@ -35,6 +39,13 @@ for n in UTENTE CALENDARIO_NOME CALENDARIO_ID INIZIO_SEMESTRE NOTION_DS NOTION_D
   v="$(eval "printf '%s' \"\${$n}\"")"
   case "$v" in ""|AAAA-MM-GG) ko "$n" "compila la riga in «3 - Estructura/Parametri.md»";; *) ok "$n";; esac
 done
+for n in LINGUA_MATERIALE LINGUA_UTENTE LINGUA_LEZIONI; do   # env.sh normalizza: qui si controlla il valore scritto
+  v="$(eval "printf '%s' \"\${P_$n:-}\"")"
+  if [ -z "$v" ] || $PY -B "$M/lingua.py" codice "$v" >/dev/null 2>&1; then ok "$n: $(eval "printf '%s' \"\$$n\"")"
+  else ko "$n: «$v» non riconosciuta" "scrivi it, es o en in «3 - Estructura/Parametri.md» (o «configura Studium» → idioma)"; fi
+done
+if [ -f "$TD/$OCR_LEZIONI.traineddata" ]; then ok "OCR delle lezioni ($OCR_LEZIONI) in tessdata"
+else ko "OCR delle lezioni ($OCR_LEZIONI) mancante in tessdata" "bash \"$M/verifica_ambiente.sh\" senza --solo-verifica SCARICA i modelli da GitHub in $TD (lo lancia l'utente, con il suo sì)"; fi
 [ -d "$LAVORO" ] && ok "cartella di lavoro: $LAVORO" || ko "cartella di lavoro $LAVORO" "creala (mkdir) o correggi LAVORO in Parametri.md"
 case "$LAVORO/" in "$V"/*) ko "cartella di lavoro dentro il vault" "LAVORO deve stare fuori dal vault";; esac
 [ -f "$B/metadata.db" ] && ok "Biblioteca (Calibre): $B" || op "Biblioteca: $B senza metadata.db" "facoltativa: correggi BIBLIOTECA in Parametri.md"

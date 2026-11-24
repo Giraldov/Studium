@@ -13,18 +13,18 @@ File: `<M>/Testi/<CÓDIGO> - <riferimento o titolo> - analisi - <data>.md` (fuor
 1. testo originale (con vocali/accenti) e fonte del testo;
 2. traslitterazione (ebraico: sistema accademico come negli appunti, es. *bərēʾšît*);
 3. tabella parola per parola: forma | lemma/radice | morfologia (parte del discorso, genere, numero, stato, persona, tempo/coniugazione…) | traduzione | fonte o «da controllare»;
-4. traduzione finale (letterale e poi scorrevole) e confronto con la traduzione CEI 2008 se esiste;
+4. traduzione finale (letterale e poi scorrevole) e confronto con la traduzione biblica della lingua del materiale se esiste (`lingua.py info` → `bibbia`; CEI 2008 per l'italiano), nella lingua del materiale (`$LINGUA_MATERIALE_NOME`);
 5. «Forme da controllare»: le forme rare o incerte da confrontare con Lambdin o il lessico.
 
 ## Vocabolario cumulativo
 `<M>/Vocabolario/<CÓDIGO> - Vocabolario.md` (es. `EBR101 - Vocabolario.md`; fuori corso: `Lingue antiche/<lingua>/<Lingua> - Vocabolario.md`): tabella per lezione del libro (`Lezione N — §`), colonne: parola (con vocali/accenti) | traslitterazione | significato | note (genere, plurale irregolare) | fonte (lezione e pagina del libro o nota). Si aggiunge, non si riscrive: le voci già presenti non si duplicano.
 
 ## Mazzo Anki del vocabolario
-Su richiesta («mazzo Anki», «per AnkiDroid»): dal Vocabolario (prima si aggiorna quello, che resta la fonte leggibile) prepara `$LS/voci.json` e genera il `.apkg` con `anki_export.py`, più la nota sorella `.md` (Regole comuni n. 14: comando, formato e nomi). Un sottomazzo per lezione del libro; le voci con forma non controllata portano `"dubbio": true` (nella carta: «da controllare»). Nel JSON di ritorno: il `.apkg`, la nota sorella e il numero di voci.
+Su richiesta («mazzo Anki», «per AnkiDroid»): dal Vocabolario (prima si aggiorna quello, che resta la fonte leggibile) prepara `$LS/voci.json` e genera il `.apkg` con `anki_export.py`, più la nota sorella `.md` (Regole comuni n. 14: comando, formato e nomi). Il mazzo segue la lingua del materiale: nel JSON, `"lingua_materiale": "it|es|en"` (se manca vale `$LINGUA_MATERIALE`) e la traduzione di ogni voce in `"traduzione"` (`"italiano"` resta accettato). Un sottomazzo per lezione del libro; le voci con forma non controllata portano `"dubbio": true` (nella carta: «da controllare»). **Verifica** il `.apkg` con `$PY -B "$M/anki_export.py" --verifica "<file.apkg>"` (Python, modulo `sqlite3`: in Windows non c'è il CLI `sqlite3`): note = voci, carte = 2 per voce, `integrity` = `ok`, mazzi e modello come attesi; se non tornano, rigenera. Nel JSON di ritorno: il `.apkg`, la nota sorella e il numero di voci.
 
 ## Esercizi
 - File: `<M>/Esercizi/<CÓDIGO> - Esercizi <tema> - <data>.md` e `<CÓDIGO> - Soluzioni esercizi <tema> - <data>.md` **separati** (nomi unici, mai `Soluzioni proposte.md`).
 - Graduati: riconoscimento → trasformazione → traduzione; solo con vocabolario e grammatica già visti (indica la lezione).
-- Soluzioni con il ragionamento morfologico e l'avviso «proposta da verificare».
+- Soluzioni con il ragionamento morfologico e l'avviso «proposta da verificare» (etichetta `proposta_da_verificare` della lingua del materiale: `lingua.py etichetta proposta_da_verificare`).
 
 Rispondi con: `{"file": [], "parole_vocabolario": n, "esercizi": n, "voci_anki": n, "forme_da_controllare": [], "fonti_non_trovate": [], "da_chiedere": [], "problemi": []}`.
