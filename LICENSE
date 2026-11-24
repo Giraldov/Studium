@@ -1,0 +1,116 @@
+Studium — Licencia de uso de prueba / Trial use license
+Copyright © 2026 Jose Luis Giraldo Vasquez (Giraldov). Todos los derechos reservados. All rights reserved.
+
+[PENDIENTE: revisión legal] Borrador del 24/11/2026, redactado sobre el modelo de la licencia de Eco. Debe revisarlo
+un profesional antes de vender Studium. / [PENDING: legal review] Draft of 24/11/2026, based on Eco's license; to be
+reviewed by a professional before Studium is sold.
+
+Prevalece / Prevails: si al obtener Studium aceptaste otras condiciones (por ejemplo al comprarlo), mandan esas; si
+algo de este archivo las contradice, prevalecen ellas. / If you accepted other terms when you obtained Studium (for
+example when buying it), those terms prevail over anything in this file that conflicts with them.
+
+======================================================================================================================
+ESPAÑOL
+======================================================================================================================
+
+1. Titularidad. Studium, un plugin de aprendizaje para Claude (sus instrucciones, agentes, skills, scripts,
+   plantillas, textos, documentación, nombre y logotipo, y los nombres «Ariel» y «Sofía» como partes de Studium),
+   pertenece a su autor. Salvo lo que permite expresamente esta licencia, se reservan todos los derechos.
+
+2. Qué se permite. Mientras Studium esté en fase beta, si el autor te ha dado acceso (por ejemplo, invitándote a su
+   repositorio), puedes instalar Studium en tus propios ordenadores y usarlo para tu estudio y uso personal, sin fines
+   comerciales. Puedes adaptar tu propia copia para tu uso personal (por ejemplo tus parámetros y plantillas), sin
+   distribuir esas adaptaciones. Puedes informar al autor de errores y sugerencias; el autor puede usarlos libremente
+   para mejorar Studium.
+
+3. Qué no se permite, sin permiso escrito del autor:
+   a) copiar, publicar, vender, alquilar, sublicenciar, compartir o redistribuir Studium, en todo o en parte (incluidas
+      sus instrucciones y sus scripts), o dar acceso a él a otras personas;
+   b) crear obras derivadas para distribuirlas, o usar las instrucciones, los agentes o los scripts de Studium para
+      crear, mejorar o entrenar otro producto o servicio;
+   c) quitar o cambiar los avisos de copyright o de licencia;
+   d) usar el nombre, el logotipo o la identidad visual de Studium o de Giraldov para otros productos.
+
+4. Componentes y servicios de terceros. Studium incluye los datos de reconocimiento de texto (OCR) del proyecto
+   Tesseract, con licencia Apache 2.0, indicados en THIRD_PARTY_NOTICES.md; esta licencia no limita los derechos que
+   esa licencia te da sobre ellos. Los programas que Studium usa y que instalas aparte (Python, MarkItDown, ffmpeg,
+   poppler, tesseract y otros) se rigen por sus propias licencias. Claude, Notion, Google Calendar y Obsidian son
+   servicios y programas de terceros que usas con tus propias cuentas y según sus condiciones; Studium no está afiliado
+   a Anthropic, Notion, Google, Microsoft ni Obsidian, ni cuenta con su respaldo.
+
+5. Tus datos y tus materiales. Tus apuntes, grabaciones, transcripciones y materiales siguen siendo tuyos. Studium
+   trabaja en tu ordenador y no envía tus datos a ningún servicio del autor; lo que procesa Claude se rige por las
+   condiciones de tu cuenta de Claude, y lo que publicas en Notion, por las de Notion. Eres responsable de tener
+   permiso para grabar las clases y usar los materiales de los docentes, y de respetar las normas de tu centro de
+   estudios y de cada docente, también sobre el uso de inteligencia artificial.
+
+6. Contenido generado. Los apuntes y el material que generan Ariel y Sofía se producen con inteligencia artificial y
+   pueden contener errores, omisiones o citas inexactas, aunque Studium marque lo dudoso. Revísalos antes de estudiar
+   con ellos o de compartirlos; no sustituyen a las clases ni a las indicaciones de los docentes.
+
+7. Sin garantía. Studium es una versión de prueba y puede contener errores o perder datos. Se entrega «TAL CUAL», sin
+   garantías de ningún tipo, expresas o implícitas, incluidas las de comerciabilidad, idoneidad para un fin concreto y
+   no infracción. Haz copias de seguridad de lo que te importe.
+
+8. Responsabilidad. En la medida máxima que permita la ley aplicable, el autor no responde de ningún daño directo,
+   indirecto, incidental o consecuente (incluida la pérdida de datos, apuntes, grabaciones o tiempo, y las
+   consecuencias académicas de usar contenido generado) derivado del uso o de la imposibilidad de usar Studium. Esto no
+   excluye ni limita lo que la ley no permite excluir o limitar, ni los derechos que te correspondan como consumidor
+   según la normativa europea e italiana.
+
+9. Duración. Esta licencia termina si incumples sus condiciones, si el autor la revoca o cuando el autor publique una
+   versión con otra licencia (por ejemplo, la versión de pago). Al terminar, desinstala Studium; tus datos y tus
+   apuntes siguen siendo tuyos.
+
+======================================================================================================================
+ENGLISH
+======================================================================================================================
+
+1. Ownership. Studium, a learning plugin for Claude (its instructions, agents, skills, scripts, templates, texts,
+   documentation, name and logo, and the names "Ariel" and "Sofía" as parts of Studium), belongs to its author. Except
+   as expressly permitted by this license, all rights are reserved.
+
+2. What is permitted. While Studium is in beta, if the author has given you access (for example by inviting you to
+   the repository), you may install Studium on your own computers and use it for your studies and personal,
+   non-commercial use. You may adapt your own copy for your personal use (for example your parameters and templates),
+   without distributing those adaptations. You may send the author bug reports and suggestions; the author may use
+   them freely to improve Studium.
+
+3. What is not permitted without the author's written permission:
+   a) copying, publishing, selling, renting, sublicensing, sharing or redistributing Studium, in whole or in part
+      (including its instructions and scripts), or giving other people access to it;
+   b) creating derivative works for distribution, or using Studium's instructions, agents or scripts to create,
+      improve or train another product or service;
+   c) removing or changing copyright or license notices;
+   d) using the name, logo or visual identity of Studium or Giraldov for other products.
+
+4. Third-party components and services. Studium includes the text recognition (OCR) data of the Tesseract project,
+   licensed under Apache 2.0 and listed in THIRD_PARTY_NOTICES.md; this license does not limit the rights that license
+   gives you over them. The programs Studium uses and that you install separately (Python, MarkItDown, ffmpeg, poppler,
+   tesseract and others) are governed by their own licenses. Claude, Notion, Google Calendar and Obsidian are
+   third-party services and programs that you use with your own accounts and under their terms; Studium is not
+   affiliated with or endorsed by Anthropic, Notion, Google, Microsoft or Obsidian.
+
+5. Your data and materials. Your notes, recordings, transcripts and materials remain yours. Studium works on your
+   computer and does not send your data to any service of the author; what Claude processes is governed by the terms
+   of your Claude account, and what you publish in Notion by Notion's terms. You are responsible for having permission
+   to record classes and to use teachers' materials, and for following the rules of your school and of each teacher,
+   including those on the use of artificial intelligence.
+
+6. Generated content. The notes and materials produced by Ariel and Sofía are generated with artificial intelligence
+   and may contain errors, omissions or inaccurate quotations, even though Studium flags what is uncertain. Review them
+   before studying with them or sharing them; they do not replace classes or teachers' instructions.
+
+7. No warranty. Studium is a test version and may contain bugs or lose data. It is provided "AS IS", without warranty
+   of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement.
+   Back up whatever matters to you.
+
+8. Liability. To the maximum extent permitted by applicable law, the author is not liable for any direct, indirect,
+   incidental or consequential damages (including loss of data, notes, recordings or time, and the academic
+   consequences of using generated content) arising from the use of, or the inability to use, Studium. This does not
+   exclude or limit what the law does not allow to be excluded or limited, nor your rights as a consumer under
+   European and Italian law.
+
+9. Term. This license ends if you breach its terms, if the author revokes it, or when the author releases a version
+   under a different license (for example, the paid version). When it ends, uninstall Studium; your data and notes
+   remain yours.

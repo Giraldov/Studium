@@ -177,3 +177,7 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 - No borra archivos del usuario sin copia verificada; las notas existentes no se sobrescriben.
 - En Notion no toca `Estado` (el estado de estudio es del usuario). El calendario es de solo lectura.
 - El material de los profesores no se envía a servicios externos: en la web solo se buscan referencias.
+
+## Licencia
+
+Studium es software propietario: © 2026 Jose Luis Giraldo Vasquez (Giraldov), todos los derechos reservados. Durante la beta, quien tenga acceso puede usarlo para su estudio personal, sin redistribuirlo; las condiciones completas están en [LICENSE](LICENSE) (borrador pendiente de revisión legal). Los datos de OCR de Tesseract que incluye el plugin son Apache 2.0, y los programas que usa sin incluirlos tienen su propia licencia: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

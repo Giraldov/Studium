@@ -207,6 +207,7 @@ Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grab
 - El **token de Notion** se guarda en el llavero del sistema y nunca pasa por la conversación.
 - El **material de los profesores** no se envía a servicios externos: en la web solo se buscan referencias (documentos oficiales, textos bíblicos, diccionarios) para verificar citas.
 - Tus datos personales están en un solo archivo de tu bóveda (`3 - Estructura/Parametri.md`); el plugin no contiene ninguno.
+- **Licencia**: Studium es software propietario. Durante la beta, quien tenga acceso puede usarlo para su estudio personal, sin compartirlo ni redistribuirlo. Los apuntes generados con inteligencia artificial pueden contener errores: revísalos y respeta las normas de tu centro y de cada docente sobre el uso de IA.
 
 ## 10. Problemas frecuentes
 
