@@ -40,7 +40,7 @@ Escritura atómica (archivo temporal + reemplazo), UTF-8, indentado 2. Las rutas
 | `fuso` | zona horaria de las clases (p. ej. `Europe/Rome`) |
 | `materie` | materias del vault (solo carpetas con forma `CÓDIGO - Nombre` en `1 - Raw Notes/Materias`): `codice`, `nome`, `cartella`, `lingua` (materia de idiomas), `privata` (no se publica) |
 | `calendario` | `configurato` (hay `CALENDARIO_ID` en `Parametri.md`; no garantiza que el conector funcione: ver `ultima_verifica`), `nome` e `id` del calendario de Google de las clases; `nome` e `id` pueden ser cadena vacía |
-| `notion` | `configurato`: hay `NOTION_DS` en `Parametri.md` (no garantiza que conector y credencial funcionen: ver `ultima_verifica`; sin IDs) |
+| `notion` | `attivo`: el usuario publica en Notion (Notion es opcional; `false` = trabaja sin Notion). `configurato`: está activo y hay `NOTION_DS` en `Parametri.md` (no garantiza que conector y credencial funcionen: ver `ultima_verifica`; sin IDs) |
 | `ultima_verifica` | resultado de la última «configura Studium»; cadena vacía si nunca se hizo |
 
 ## Cómo detectar Studium
@@ -70,8 +70,8 @@ Los campos nuevos se añaden sin cambiar `versione_formato`: Eco debe ignorar lo
   "versione_formato": 1,
   "aggiornato": "2026-11-24T10:15:00+01:00",
   "studium": {
-    "versione": "1.3.0",
-    "radice_plugin": "C:/Users/ana/.claude/plugins/cache/giraldov/studium/1.3.0",
+    "versione": "1.3.1",
+    "radice_plugin": "C:/Users/ana/.claude/plugins/cache/giraldov/studium/1.3.1",
     "comandi": {"ariel": "/studium:ariel", "sofia": "/studium:sofia", "configura": "/studium:configura"}
   },
   "sistema": "windows",
@@ -88,7 +88,7 @@ Los campos nuevos se añaden sin cambiar `versione_formato`: Eco debe ignorar lo
   "fuso": "Europe/Rome",
   "materie": [{"codice": "HIS101", "nome": "Storia della Chiesa 1", "cartella": "HIS101 - Storia della Chiesa 1", "lingua": false, "privata": false}],
   "calendario": {"configurato": true, "nome": "Clases", "id": "…@group.calendar.google.com"},
-  "notion": {"configurato": true},
+  "notion": {"attivo": true, "configurato": true},
   "ultima_verifica": "2026-11-22 · tutto ✔ · prova Notion: sì ✔"
 }
 ```

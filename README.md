@@ -4,11 +4,11 @@
 
 Plugin de aprendizaje para Claude con dos skills hermanas que trabajan sobre un vault de Obsidian:
 
-- **Ariel** procesa las clases: toma de `0 - Inbox` los audios, sus transcripciones y los materiales, los asigna a la clase correcta según el calendario de la universidad, redacta y verifica los apuntes y los publica en Notion como borrador. Siete subagentes (A1–A7).
+- **Ariel** procesa las clases: toma de `0 - Inbox` los audios, sus transcripciones y los materiales, los asigna a la clase correcta según el calendario de la universidad, redacta y verifica los apuntes y, si usas Notion (opcional), los publica allí como borrador. Siete subagentes (A1–A7).
 - **Sofía** prepara el estudio a partir de esos apuntes: explicaciones, flashcards, esquemas, quiz, planes de estudio, verificación de dudas y lenguas antiguas (también mazos de Anki). Cinco subagentes (S1–S5). Solo escribe en `4 - Studio/`.
-- **configura** comprueba que todo funciona en el ordenador (vault, herramientas, Google Calendar, Notion) y, con permiso, hace una prueba de ida y vuelta en Notion.
+- **configura** comprueba que todo funciona en el ordenador (vault, herramientas, Google Calendar y, si lo usas, Notion) y, con permiso, hace una prueba de ida y vuelta en Notion.
 
-Obsidian es la fuente única; Notion es la publicación (un solo sentido).
+Obsidian es la fuente única; Notion es la publicación (un solo sentido) y es **opcional**: en «configura Studium» se elige publicar en Notion o trabajar sin él («configura Studium notion» para cambiarlo; sin Notion, `PASSI_DISATTIVATI` = `A6, A7`).
 
 Manual para usuarios (instalación, configuración y uso): [docs/Manual.md](docs/Manual.md).
 
@@ -24,7 +24,7 @@ Ariel y Sofía se llaman por su nombre. Funcionan completas en **Claude Code** y
 
 ## Instalación
 
-**Versión actual: 1.3.0.** Novedades en [CHANGELOG.md](CHANGELOG.md).
+**Versión actual: 1.3.1.** Novedades en [CHANGELOG.md](CHANGELOG.md).
 
 - **Claude Code, desde GitHub** (recomendado):
 
@@ -91,8 +91,8 @@ Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/
 | Conector | Para qué | Cómo |
 |---|---|---|
 | **Google Calendar** (MCP) | Referencia de fechas, materias y número de cada clase. Solo lectura | El conector de claude.ai (Configuración → Conectores → Google Calendar). El plugin no trae uno propio: el servidor MCP de Google exige un cliente OAuth creado en Google Cloud (ver abajo). El ID del calendario va en `Parametri.md` |
-| **Notion** (MCP) | Crear y actualizar las páginas de los apuntes; archivos de hasta 20 MiB | El conector de claude.ai o el de `.mcp.json`. El data source va en `Parametri.md` |
-| **Notion por API** | Audios originales (sin compresión) y archivos de más de 20 MiB, por partes de 10 MiB | Token de una integración de Notion guardado en el Administrador de credenciales de Windows; solo lo usan los scripts |
+| **Notion** (MCP, opcional) | Crear y actualizar las páginas de los apuntes; archivos de hasta 20 MiB | El conector de claude.ai o el de `.mcp.json`. El data source va en `Parametri.md` |
+| **Notion por API** (opcional) | Audios originales (sin compresión) y archivos de más de 20 MiB, por partes de 10 MiB | Token de una integración de Notion guardado en el Administrador de credenciales de Windows; solo lo usan los scripts |
 | **MarkItDown** (Microsoft) | Convertir PDF, Word, PowerPoint, etc. en Markdown | Paquete de Python local (`markitdown`); con poppler y tesseract como respaldo para PDF escaneados |
 
 Las instrucciones nombran las herramientas MCP por su nombre corto (`list_events`, `notion-create-pages`…); «configura Studium» anota en `Parametri.md` el nombre exacto que funciona en esta instalación. Si ya tienes el conector de Notion de claude.ai, no hace falta autorizar el del plugin.

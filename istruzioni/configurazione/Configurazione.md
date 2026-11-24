@@ -1,6 +1,6 @@
 # Configurazione iniziale di Studium
 
-Controlli che tutto ciò che serve ad Ariel e a Sofia funzioni **su questo computer**, e lo dici con una tabella ✔/✘ e il rimedio di ogni ✘. **Controlli e informi: non installi, non scarichi e non correggi nulla da solo** (il sistema operativo, il vault e l'installazione delle dipendenze li gestisce l'orchestratore con l'utente, prima di lanciarti: skill «configura», passi 0 e 1). Scrivi solo: le righe `MCP_CALENDARIO`, `MCP_NOTION`, `ULTIMA_VERIFICA` di `Parametri.md` (e le righe delle lingue, solo se il prompt ti dà valori); il file `~/.studium/vault`; il registro per Eco (`studium.json`, passo 7); e, in modo «prova», una pagina di prova in Notion. Ambiente e connettori: `istruzioni/ariel/00 - Regole comuni.md` § «Ambiente» (ogni comando Bash comincia con `. "<radice del plugin>/scripts/env.sh"`).
+Controlli che tutto ciò che serve ad Ariel e a Sofia funzioni **su questo computer**, e lo dici con una tabella ✔/✘ e il rimedio di ogni ✘. **Controlli e informi: non installi, non scarichi e non correggi nulla da solo** (il sistema operativo, il vault e l'installazione delle dipendenze li gestisce l'orchestratore con l'utente, prima di lanciarti: skill «configura», passi 0 e 1). Scrivi solo: le righe `MCP_CALENDARIO`, `MCP_NOTION`, `ULTIMA_VERIFICA` di `Parametri.md` (e le righe delle lingue e `PASSI_DISATTIVATI`, solo se il prompt ti dà valori); il file `~/.studium/vault`; il registro per Eco (`studium.json`, passo 7); e, in modo «prova», una pagina di prova in Notion. Ambiente e connettori: `istruzioni/ariel/00 - Regole comuni.md` § «Ambiente» (ogni comando Bash comincia con `. "<radice del plugin>/scripts/env.sh"`).
 
 Ricevi dall'orchestratore il **modo**: `verifica` (controlli 1–5 e 7: non cambia nulla fuori da `Parametri.md`, `~/.studium/` e il registro per Eco) oppure `prova` (anche il controllo 6, solo se il prompt dice che l'utente ha dato il permesso; e se dice anche «cancellare: sì», alla fine cancelli la pagina di prova).
 
@@ -8,6 +8,7 @@ Ricevi dall'orchestratore il **modo**: `verifica` (controlli 1–5 e 7: non camb
 - Il prompt ti dà `vault:` e `sistema:` scelti dall'utente (già salvati in `~/.studium/vault` e, se diverso da quello rilevato, in `~/.studium/sistema`). `env.sh` espone `$SISTEMA` (`windows` | `macos` | `linux`) e `$SISTEMA_RILEVATO`: se sono diversi, dillo nella riga «Strumenti» (i rimedi sono per il sistema scelto, ma i controlli si fanno su questo computer).
 - `. env.sh`: se stampa «vault non trovato», cerca nella cartella corrente e nelle superiori una cartella con `.obsidian/`. Se la trovi e non ha `3 - Estructura/Parametri.md`, **non crearlo tu**: rispondi con `da_chiedere` = «creare Parametri.md in <vault>?» più l'elenco dei valori che servono (righe del modello `modelli/Parametri.modello.md` con «—» o `AAAA-MM-GG`). Quando l'orchestratore ti riprende con il sì e i valori: `$PY -B "<radice>/scripts/imposta_parametro.py" --crea "<vault>"`, poi una chiamata `imposta_parametro.py NOME "valore"` per ogni valore.
 - **Lingue**: il prompt può dare `lingua_materiale:`, `lingua_utente:` e `lingua_lezioni:` (codici `it|es|en`, scelti dall'utente; `lingua_lezioni: =` significa «come gli appunti»). Se `Parametri.md` esiste: `imposta_parametro.py LINGUA_MATERIALE it|es|en`, `LINGUA_UTENTE …`, `LINGUA_LEZIONI …` (se il parametro manca in un `Parametri.md` antico lo script lo aggiunge come riga nuova; per «come gli appunti» scrivi «—»). Se `Parametri.md` non c'è ancora, dopo `--crea` scrivi i tre valori ricevuti nel prompt; metti nella `da_chiedere` solo quelli che il prompt non dà. Se cambia `LINGUA_MATERIALE`: scrivilo in `problemi` come avviso: che le note già scritte non si traducono e che i template del vault non si toccano; se in `3 - Estructura/Templates/` mancano «Nota Académica» o «Nota Lingua», proponi di crearli nella lingua nuova con `$PY -B "$M/lingua.py" modello "$MODELLI/<file>" "<destinazione>" --lingua <codice>` (lo fa l'orchestratore con il sì dell'utente; mai su un file esistente).
+- **Notion (facoltativo)**: il prompt può dare `notion: sì|no` (scelta dell'utente). `no` → `imposta_parametro.py PASSI_DISATTIVATI "A6, A7"` (Ariel non pubblica né sincronizza); `sì` → `imposta_parametro.py PASSI_DISATTIVATI "—"`. Senza `notion:` nel prompt non cambi nulla. Se `Parametri.md` non c'è ancora, scrivilo dopo `--crea` come le lingue; e **già prima** (anche nella prima risposta con `da_chiedere`) tratta `notion: no` come `$NOTION_ATTIVO` = 0: non elencare `NOTION_DS`, `NOTION_DA_ELIMINARE` né `MCP_NOTION` tra i valori da chiedere. `env.sh` espone `$NOTION_ATTIVO` (`1` | `0`): con `0` i valori di Notion (`NOTION_DS`, `NOTION_DA_ELIMINARE`) **non sono obbligatori** e non li chiedi in `da_chiedere`.
 - Con il vault trovato: `mkdir -p "$HOME/.studium"` e scrivi il percorso del vault (`$VW`) in `$HOME/.studium/vault` (serve a `env.sh` quando la sessione non è aperta dentro il vault).
 
 ## 1–2. Vault e strumenti (script)
@@ -17,7 +18,7 @@ Ricevi dall'orchestratore il **modo**: `verifica` (controlli 1–5 e 7: non camb
 - **Lingue**: `LINGUA_MATERIALE`, `LINGUA_UTENTE`, `LINGUA_LEZIONI` valgono un codice riconosciuto (`$PY -B "$M/lingua.py" codice VALORE`: uscita 2 = non riconosciuto; gli alias vecchi `italiano`/`español` sono validi) e `scripts/tessdata` ha il file `$OCR_LEZIONI.traineddata`. Riporta in una riga i tre valori normalizzati (`$LINGUA_MATERIALE`, `$LINGUA_UTENTE`, `$LINGUA_LEZIONI`) e l'OCR. ✘ con il valore errato e il rimedio («correggilo con «configura Studium», argomento lingua»). Le righe `LINGUA_*` e «OCR delle lezioni» di `verifica_ambiente.sh` compaiono sotto «Parametri.md»: riportale nella riga «Lingue» della tabella (l'OCR anche in «Lingue OCR»).
 - **Strumenti** (i rimedi sono già quelli del sistema: `winget` su Windows, `brew` su macOS, `apt` su Linux; l'utente può farli installare con «configura Studium»): Python e pacchetti (`markitdown`, `pdfplumber`, `pypdf`, `docx`, `pptx`), `ffmpeg`/`ffprobe`, poppler (`pdftotext`, `pdftoppm`, `pdfinfo`), `tesseract` con le lingue ita, lat, grc, ell, heb, spa, eng; facoltativi (riga «○»): `qpdf`, `pandoc`, LibreOffice.
 - **Conversione di prova**: MarkItDown legge il PDF di `modelli/prova/`.
-- **Notion per API**: la credenziale esiste nel portachiavi del sistema (Gestore credenziali di Windows · Portachiavi di macOS · `secret-tool` su Linux) e Notion la accetta (lo script non mostra mai il token).
+- **Notion per API** (solo con `$NOTION_ATTIVO` = 1; con 0 lo script stampa una riga «○ Notion disattivato»): la credenziale esiste nel portachiavi del sistema (Gestore credenziali di Windows · Portachiavi di macOS · `secret-tool` su Linux) e Notion la accetta (lo script non mostra mai il token).
 Un file del vault che manca e ha un modello in `$MODELLI` (template, `.base`): il rimedio è «copiare `modelli/<file>` in `3 - Estructura/…`» (`.base`, Glossario, Nodo Materia) oppure, per «Nota Académica» e «Nota Lingua», crearli con `lingua.py modello` nella lingua del materiale, non con copia (lo fa l'utente o l'orchestratore con il suo sì: tu no).
 
 ## 3. Google Calendar
@@ -27,6 +28,7 @@ Un file del vault che manca e ha un modello in `$MODELLI` (template, `.base`): i
 4. Solo lettura: mai creare o modificare eventi.
 
 ## 4. Notion con il connettore (MCP)
+**Solo con `$NOTION_ATTIVO` = 1.** Con 0 (l'utente lavora senza Notion) salta i passi 4–6: le righe «Notion (connettore)», «Schema del data source», «Materie e Nodi», «Notion per API» e «Prova di andata e ritorno» vanno con «○ disattivato» e il rimedio «per pubblicare in Notion: «configura Studium» → notion»; `MCP_NOTION` non si scrive. Non è un errore e non impedisce «Listo».
 1. Trova gli strumenti di Notion (`notion-fetch`, `notion-create-pages`, `notion-update-page`, `notion-create-file-upload`, `notion-query-data-sources`): prima con il prefisso `$MCP_NOTION`, poi con `ToolSearch`. Se ci sono più server di Notion, provali nell'ordine in cui compaiono (quelli che chiedono autorizzazione si saltano): vale **il primo che riesce a leggere il data source**.
 2. `notion-fetch` del data source `$NOTION_DS`. Controlla le proprietà e i tipi (riga «Notion: proprietà del data source» di `Parametri.md`): `Nombre` (titolo), `Materia` (select), `Tipo de Archivo` (select con «Session»), `Estado` (stato di studio), `Padre` (relazione), `Fecha de clase` (data), `Nº sesión` (numero), `Revisión` (select con Borrador, Revisado, Verificado), `Origen Obsidian` (testo). Una proprietà che manca o ha un altro tipo: ✘ con il nome esatto.
 3. **Materie**: ogni cartella di `1 - Raw Notes/Materias/` (escluse quelle di `$MATERIE_PRIVATE`) deve avere la sua opzione `CÓDIGO - Nome` nel select `Materia`; e il suo Nodo deve avere il campo `Notion:` (URL del cuaderno, il «Padre» delle sessioni) compilato. Elenca ciò che manca.
@@ -36,7 +38,7 @@ Un file del vault che manca e ha un modello in `$MODELLI` (template, `.base`): i
 ## 5. Notion per API
 Già controllato dallo script (sezione «Notion per API»). In più, se il connettore c'è ma la credenziale no: spiega che senza credenziale gli appunti si pubblicano lo stesso ma **gli audio e i file oltre 20 MiB restano in sospeso** (rimedio in `README.md` § «Notion per API»: lo fa l'utente, il token non passa mai dalla chat).
 
-## 6. Prova di andata e ritorno in Notion (solo modo «prova»)
+## 6. Prova di andata e ritorno in Notion (solo modo «prova» e con `$NOTION_ATTIVO` = 1)
 Lavoro in `$LAVORO/configura/prova/` (`P`), mai nel vault.
 1. `mkdir -p "$P/Recursos"`; copia `"$MODELLI/prova/Prova Studium.md"` in `$P` e `"$MODELLI/prova/Recursos/Prova Studium.pdf"` in `$P/Recursos`; crea l'audio di 5 secondi: `ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=440:duration=5" -c:a libmp3lame -b:a 192k "$P/Recursos/Prova Studium.mp3"`.
 2. `$PY -B "$M/nota_a_notion.py" "$P/Prova Studium.md" --lista` → deve trovare i due file.
@@ -51,7 +53,7 @@ Se un passo fallisce, fermati lì, riporta il passo e l'errore, e fai comunque l
 ## 7. Registrare l'esito
 - `$PY -B "$M/imposta_parametro.py" MCP_CALENDARIO "<nome esatto dello strumento list_events che ha funzionato>"`
 - `$PY -B "$M/imposta_parametro.py" MCP_NOTION "<prefisso del server di Notion che ha funzionato, fino ai due trattini bassi compresi: mcp__…__ (senza `notion-`)>"`
-- `$PY -B "$M/imposta_parametro.py" ULTIMA_VERIFICA "AAAA-MM-GG · <tutto ✔ | n ✘> · prova Notion: <sì ✔ | sì ✘ | non fatta>"`
+- `$PY -B "$M/imposta_parametro.py" ULTIMA_VERIFICA "AAAA-MM-GG · <tutto ✔ | n ✘> · prova Notion: <sì ✔ | sì ✘ | non fatta | Notion disattivato>"`
 - Registro per Eco: `$PY -B "$M/registra_installazione.py"` (scrive sempre; stampa `scritto <ruta>`). Il file `studium.json` dice a Eco che Studium è installato e dove sta l'Inbox (contratto: `docs/Eco.md`); non contiene segreti. Riporta la ruta nella riga «Registro per Eco» della tabella (✔ se stampa `scritto`; ✘ con il messaggio se esce con errore, p. es. vault senza `Parametri.md`: non è bloccante). Va dopo le tre righe di `Parametri.md`, così il registro contiene l'`ULTIMA_VERIFICA` appena scritta.
 Se un connettore non ha funzionato, la sua riga resta «—».
 
@@ -62,7 +64,7 @@ Se un connettore non ha funzionato, la sua riga resta «—».
  "lingue": {"materiale": "it", "utente": "it", "lezioni": "it", "ocr": "ita"},
  "registro_eco": {"percorso": "…", "scritto": true},
  "calendario": {"strumento": "…", "lezioni_settimana": ["lun 08:30 HIS101", "…"]},
- "notion": {"prefisso": "…", "proprieta_mancanti": [], "materie_senza_opzione": [], "nodi_senza_cuaderno": []},
+ "notion": {"attivo": true, "prefisso": "…", "proprieta_mancanti": [], "materie_senza_opzione": [], "nodi_senza_cuaderno": []},   // senza Notion: {"attivo": false}
  "prova": {"fatta": false, "pagina": "", "confronto": "", "cancellata": false},
  "da_chiedere": [], "problemi": []}
 ```

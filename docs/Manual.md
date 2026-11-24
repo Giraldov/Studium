@@ -1,12 +1,12 @@
 # Studium — Manual de instalación, configuración y uso
 
-Versión del plugin: **1.3.0** · Fecha del manual: 24/11/2026
+Versión del plugin: **1.3.1** · Fecha del manual: 24/11/2026
 
 ---
 
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
-- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.0. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
+- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.1. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
 - **Estado de distribución**: Studium se distribuye **por invitación**. El repositorio `Giraldov/Studium` de GitHub es privado y solo pueden instalarlo las personas invitadas como colaboradoras. No publiques el enlace al repositorio como descarga abierta ni digas que es de libre descarga. Donde la web deba explicar cómo conseguirlo, usa el marcador **[CÓMO CONSEGUIR STUDIUM]** y pregunta al autor el texto definitivo.
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
@@ -117,17 +117,22 @@ En una sesión de Claude Code abierta en tu bóveda, escribe:
 (o `/studium:configura`). Te guía paso a paso y te pregunta antes de cambiar nada:
 
 1. **Sistema y bóveda**: detecta el sistema operativo y lee la lista de bóvedas de Obsidian para que elijas en cuál trabajar.
-2. **Idiomas** (ver la sección 7): el de los apuntes y el material, el de la conversación y el de las clases.
+2. **Idiomas y Notion** (ver la sección 7 y «Trabajar sin Notion», más abajo): el idioma de los apuntes y el material, el de la conversación y el de las clases; y si quieres publicar los apuntes en Notion o trabajar sin Notion.
 3. **Herramientas**: enseña lo que falta y cómo se instalaría (en Windows con `winget` y `pip`; en macOS con Homebrew). **Solo instala si dices que sí.** En Windows, después de instalar hay que abrir una sesión nueva y repetir «configura Studium».
-4. **Comprobación**: una tabla ✔ / ✘ con el remedio de cada fallo: bóveda, parámetros, idiomas, herramientas, reconocimiento de texto, conversión de prueba, Google Calendar (con las clases de esta semana), Notion y el registro para Eco.
+4. **Comprobación**: una tabla ✔ / ✘ / ○ (○ = opcional o desactivado) con el remedio de cada fallo: bóveda, parámetros, idiomas, herramientas, reconocimiento de texto, conversión de prueba, Google Calendar (con las clases de esta semana), Notion y el registro para Eco.
 5. **Prueba en Notion** (si lo usas y con tu permiso): crea una página de prueba, sube un PDF y un audio cortos, la relee, la compara y la borra.
 
-Si falta `Parametri.md`, la configuración lo crea y te pide los valores: nombre, idiomas, calendario, fecha de inicio del semestre, base de datos de Notion, materias de lengua, carpeta de trabajo fuera de la bóveda, etc. Todo queda en `3 - Estructura/Parametri.md`, el único archivo con tus datos; el plugin no guarda ninguno.
+Si falta `Parametri.md`, la configuración lo crea y te pide los valores: nombre, idiomas, calendario, fecha de inicio del semestre, base de datos de Notion (solo si lo usas), materias de lengua, carpeta de trabajo fuera de la bóveda, etc. Todo queda en `3 - Estructura/Parametri.md`, el único archivo con tus datos; el plugin no guarda ninguno.
 
 Otras peticiones útiles:
 - «verifica Studium»: la comprobación, sin volver a preguntar sistema, bóveda ni idiomas.
 - «actualiza las dependencias de Studium»: busca versiones nuevas de las herramientas y actualiza con tu permiso.
 - «cambia el idioma de Studium».
+- «configura Studium notion»: activa o desactiva la publicación en Notion.
+
+### Trabajar sin Notion
+
+Notion es opcional. Si en la configuración eliges «No, trabajar sin Notion», Ariel redacta, verifica y ordena los apuntes en Obsidian igual que siempre, pero no los publica ni sincroniza, y la configuración no te pide nada de Notion (ni base de datos, ni conector, ni token). Puedes activarlo más tarde con «configura Studium notion»: en la siguiente ejecución, Ariel publicará también los apuntes que escribió mientras Notion estaba desactivado. La pregunta de Notion aparece en la primera configuración; después se cambia con ese comando. Si no usas Notion, puedes ignorar el aviso del conector de Notion del plugin en `/mcp`.
 
 ### Notion por API (una vez, opcional)
 
@@ -155,11 +160,11 @@ El token nunca se escribe en un archivo ni se pega en la conversación. Sin él,
    - la transcripción (`.txt`, `.md`, `.docx`, `.srt` o `.vtt`), mejor con el mismo nombre que el audio;
    - los materiales del profesor (PDF, diapositivas, Word, fotos de la pizarra o del cuaderno).
 2. En Claude Code, escribe **«Ariel»** (o `/studium:ariel`). Puedes añadir indicaciones: «Ariel HIS101 - 06», «Ariel, el PDF nuevo es de la clase del martes».
-3. Ariel trabaja con siete ayudantes (recepción, materiales, redacción, verificación, montaje, Notion, sincronización) y al final te da un resumen. Una tabla con cada clase (audio, transcripción, material usado, número de dudas, enlace de Notion) y lo que necesita de ti: archivos que no pudo leer, clases sin transcripción, dudas importantes.
+3. Ariel trabaja con siete ayudantes (recepción, materiales, redacción, verificación, montaje, Notion, sincronización) y al final te da un resumen. Una tabla con cada clase (audio, transcripción, material usado, número de dudas y, si usas Notion, el enlace a la página) y lo que necesita de ti: archivos que no pudo leer, clases sin transcripción, dudas importantes.
 
 Resultado: el apunte `HIS101 - 06.md` en la carpeta de la materia, con las secciones `# Dispensas` (materiales), `# Notas` (los apuntes) y el recuadro **«Por verificar»** con lo dudoso, más `# Resumen` (para ti) y `# Fuentes`. Los audios y materiales quedan ordenados en `Recursos/`. Una clase grabada sin transcripción espera en el Inbox hasta que llegue su transcripción.
 
-Las correcciones las haces tú en Obsidian; en la siguiente ejecución, Ariel vuelve a publicar en Notion las notas que cambiaron.
+Las correcciones las haces tú en Obsidian; si usas Notion, en la siguiente ejecución Ariel vuelve a publicar las notas que cambiaron.
 
 ### Estudiar con Sofía
 
@@ -224,7 +229,7 @@ Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grab
 ## 11. Para usuarios avanzados
 
 - **Google Calendar sin el conector de claude.ai**: el servidor oficial de Google (en fase de prueba) necesita un cliente OAuth propio creado en Google Cloud; los pasos están en el README del repositorio.
-- **Desactivar pasos**: en `Parametri.md`, `PASSI_DISATTIVATI` = `A6, A7` desactiva la publicación en Notion.
+- **Desactivar pasos**: «configura Studium notion» escribe en `Parametri.md` `PASSI_DISATTIVATI` = `A6, A7` (sin Notion) o lo vacía (con Notion).
 - **Materias privadas**: `MATERIE_PRIVATE` lista las materias que nunca se publican.
 - **Biblioteca personal**: si tienes un catálogo de Calibre, indícalo en `BIBLIOTECA` y Ariel y Sofía consultarán tus libros como fuente.
 

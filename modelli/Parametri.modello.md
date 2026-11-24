@@ -15,12 +15,12 @@ Unico posto dei valori personali. Il plugin li legge da qui a ogni comando (`scr
 | Calendario Google delle lezioni (nome) | `CALENDARIO_NOME` | — |
 | ID del calendario | `CALENDARIO_ID` | — |
 | Inizio lezioni del semestre in corso | `INIZIO_SEMESTRE` | AAAA-MM-GG |
-| Notion: data source degli appunti | `NOTION_DS` | — |
+| Notion: data source degli appunti (solo se si usa Notion) | `NOTION_DS` | — |
 | Notion: pagina di prova («Da eliminare») | `NOTION_DA_ELIMINARE` | — |
 | Materie di lingua (codici, separati da virgola) | `MATERIE_LINGUA` | — |
 | Materie private, non si pubblicano | `MATERIE_PRIVATE` | — |
 | Semestre del Nodo (riga `Links` dei Nodi nuovi) | `SEMESTRE_NODO` | — |
-| Passi disattivati (`A6`, `A7`; separati da virgola) | `PASSI_DISATTIVATI` | — |
+| Passi disattivati (`A6, A7` = senza Notion; separati da virgola) | `PASSI_DISATTIVATI` | — |
 | Cartella di lavoro, fuori dal vault | `LAVORO` | C:/Users/NOME/_studium |
 | Biblioteca (catalogo Calibre) | `BIBLIOTECA` | — |
 | Nome della credenziale di Notion (Gestore credenziali di Windows) | `CREDENZIALE_NOTION` | Eco:notion-token |

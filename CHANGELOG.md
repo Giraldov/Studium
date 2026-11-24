@@ -2,6 +2,15 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.3.1 — 2026-11-24
+
+- **Notion opcional**: «configura Studium» pregunta (junto a los idiomas) si se publican los apuntes en Notion o se trabaja sin Notion, y admite el argumento `notion` para cambiarlo. Sin Notion se guarda `PASSI_DISATTIVATI` = `A6, A7`: Ariel no publica ni sincroniza y la configuración no pide ni comprueba nada de Notion (filas «○ disattivato», que no impiden el «Listo»).
+- `env.sh` exporta `NOTION_ATTIVO`; `verifica_ambiente.sh` solo exige `NOTION_DS`, `NOTION_DA_ELIMINARE` y el token cuando Notion está activo.
+- Ariel ya no se detiene por falta de datos de Notion si Notion está desactivado.
+- Registro para Eco: `notion.attivo`.
+- Con Notion desactivado, Ariel salta también la sincronización (A7). Al reactivarlo, «configura Studium» avisa de que se publicarán los apuntes escritos mientras estaba desactivado.
+- `ULTIMA_VERIFICA` admite «prova Notion: Notion disattivato».
+
 ## 1.3.0 — 2026-11-24
 
 Primera versión estable de la serie 1.3: reúne la 1.3.0-beta.1 y la 1.3.0-beta.2 (idioma de trabajo configurable, registro para Eco, calendario con el conector de claude.ai y los pendientes resueltos) y añade:

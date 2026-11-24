@@ -35,7 +35,9 @@ done
 [ ${#senza[@]} -eq 0 ] && ok "Nodo in ogni materia ($nodi)" || op "materie senza Nodo: ${senza[*]}" "lo crea Ariel (A5) alla prima lezione"
 
 echo "== Parametri.md =="
-for n in UTENTE CALENDARIO_NOME CALENDARIO_ID INIZIO_SEMESTRE NOTION_DS NOTION_DA_ELIMINARE; do
+obbl="UTENTE CALENDARIO_NOME CALENDARIO_ID INIZIO_SEMESTRE"
+[ "$NOTION_ATTIVO" = 1 ] && obbl="$obbl NOTION_DS NOTION_DA_ELIMINARE"   # Notion è facoltativo
+for n in $obbl; do
   v="$(eval "printf '%s' \"\${$n}\"")"
   case "$v" in ""|AAAA-MM-GG) ko "$n" "compila la riga in «3 - Estructura/Parametri.md»";; *) ok "$n";; esac
 done
@@ -86,7 +88,9 @@ if command -v tesseract >/dev/null 2>&1; then
 fi
 
 echo "== Notion per API (audio e file grandi) =="
-if $PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as c;sys.exit(0 if c.esiste(c.NOME_NOTION) else 1)" "$MW" 2>/dev/null; then
+if [ "$NOTION_ATTIVO" != 1 ]; then
+  op "Notion disattivato (PASSI_DISATTIVATI: $PASSI_DISATTIVATI): non si pubblica" "per attivarlo: «configura Studium» → notion"
+elif $PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as c;sys.exit(0 if c.esiste(c.NOME_NOTION) else 1)" "$MW" 2>/dev/null; then
   ok "credenziale «$CREDENZIALE_NOTION» nel $STUDIUM_PORTACHIAVI (non letta)"
   if [ "$RAPIDA" -eq 0 ]; then
     r="$($PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as c;s,d=c.prova_notion();print(s, d or '')" "$MW" 2>/dev/null)"

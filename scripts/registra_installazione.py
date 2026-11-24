@@ -123,7 +123,7 @@ def costruisci():
         "fuso": e("FUSO", "") or "Europe/Rome",
         "materie": materie(vw, elenco(e("MATERIE_LINGUA")), elenco(e("MATERIE_PRIVATE"))),
         "calendario": {"configurato": bool(e("CALENDARIO_ID")), "nome": e("CALENDARIO_NOME", ""), "id": e("CALENDARIO_ID", "")},
-        "notion": {"configurato": bool(e("NOTION_DS"))},
+        "notion": {"attivo": e("NOTION_ATTIVO", "1") != "0", "configurato": e("NOTION_ATTIVO", "1") != "0" and bool(e("NOTION_DS"))},
         "ultima_verifica": e("ULTIMA_VERIFICA") or valore_parametro(os.path.join(vw, "3 - Estructura", "Parametri.md"), "ULTIMA_VERIFICA"),
     }
 
