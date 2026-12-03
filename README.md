@@ -4,6 +4,7 @@
 
 [![Licencia: AGPL-3.0-or-later](https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg)](LICENSE)
 ![Versión 1.3.3](https://img.shields.io/badge/versi%C3%B3n-1.3.3-informational.svg)
+[![Apoya el mantenimiento con PayPal](https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087)](https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6)
 
 **Plugin de aprendizaje para Claude** que convierte las clases (grabaciones, transcripciones y materiales) en apuntes revisados en un vault de Obsidian y, a partir de ellos, prepara el estudio. Software libre con licencia AGPL.
 
@@ -26,6 +27,7 @@ Obsidian es la fuente única; Notion es la publicación (un solo sentido) y es *
 - [Para desarrolladores](#para-desarrolladores)
 - [Documentación](#documentación)
 - [Contribuir](#contribuir)
+- [Apoya el proyecto](#apoya-el-proyecto)
 - [Licencia](#licencia)
 
 ## Requisitos
@@ -222,6 +224,16 @@ Se escribe al ejecutar «configura Studium» y, solo si algo cambió, cuando abr
 ## Contribuir
 
 Los errores, las sugerencias y las mejoras son bienvenidos: abre un *issue* o una *pull request* en GitHub. Al contribuir aceptas que tu aportación se publique con la misma licencia del proyecto (AGPL-3.0-or-later). No incluyas en ejemplos ni pruebas datos reales de personas, materias o centros de estudio.
+
+## Apoya el proyecto
+
+Studium es libre y gratuito. Si te resulta útil y quieres ayudar a mantenerlo, junto con los demás proyectos de Giraldov, puedes hacer una aportación voluntaria con PayPal (tarjeta o cuenta PayPal):
+
+<p align="center">
+  <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/Mantenimiento-Aportar_con_PayPal-FFD140?style=for-the-badge&logo=paypal&logoColor=003087" alt="Aportar al mantenimiento con PayPal"></a>
+</p>
+
+La aportación no da acceso a funciones extra ni cambia la licencia: Studium es el mismo para todos.
 
 ## Licencia
 
