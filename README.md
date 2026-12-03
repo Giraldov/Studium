@@ -1,10 +1,17 @@
-<img src=".claude-plugin/icon.png" alt="" width="96" align="right">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/studium-readme-oscuro.svg">
+    <img src="assets/studium-readme-claro.svg" alt="Logotipo de Studium" width="140">
+  </picture>
+</p>
 
-# Studium
+<h1 align="center">Studium</h1>
 
-[![Licencia: AGPL-3.0-or-later](https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg)](LICENSE)
-![Versión 1.3.3](https://img.shields.io/badge/versi%C3%B3n-1.3.3-informational.svg)
-[![Apoya el mantenimiento con PayPal](https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087)](https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.3-informational.svg" alt="Versión 1.3.3">
+  <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
+</p>
 
 **Plugin de aprendizaje para Claude** que convierte las clases (grabaciones, transcripciones y materiales) en apuntes revisados en un vault de Obsidian y, a partir de ellos, prepara el estudio. Software libre con licencia AGPL.
 
