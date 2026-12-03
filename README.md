@@ -180,4 +180,10 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 
 ## Licencia
 
-Studium es software propietario: © 2026 Jose Luis Giraldo Vasquez (Giraldov), todos los derechos reservados. Quien tenga acceso puede usarlo para su estudio personal, sin redistribuirlo; las condiciones completas están en [LICENSE](LICENSE). Los datos de OCR de Tesseract que incluye el plugin son Apache 2.0, y los programas que usa sin incluirlos tienen su propia licencia: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 Jose Luis Giraldo Vasquez (Giraldov).
+
+Studium es software libre: puedes usarlo, estudiarlo, modificarlo y redistribuirlo según los términos de la **GNU Affero General Public License**, publicada por la Free Software Foundation, versión 3 o (a tu elección) cualquier versión posterior (`AGPL-3.0-or-later`). Texto completo en [LICENSE](LICENSE). Si distribuyes Studium o una versión modificada, o la ofreces a otros a través de una red, debes poner a su disposición el código fuente correspondiente bajo la misma licencia.
+
+Studium se distribuye con la esperanza de que sea útil, pero **SIN NINGUNA GARANTÍA**, ni siquiera la implícita de comerciabilidad o idoneidad para un fin concreto (secciones 15 y 16 de la licencia). Los apuntes que generan Ariel y Sofía se producen con inteligencia artificial y pueden contener errores: revísalos y respeta las normas de tu centro y de cada docente sobre el uso de IA y de sus materiales.
+
+La licencia no concede derechos sobre el nombre ni el logotipo de Studium o de Giraldov (sección 7 e): una versión modificada que se distribuya debe llevar otro nombre o indicar claramente que no es la versión oficial. Los datos de OCR de Tesseract que incluye el plugin son Apache 2.0, y los programas que usa sin incluirlos tienen su propia licencia: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

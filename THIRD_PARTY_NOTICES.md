@@ -1,6 +1,6 @@
 # Avisos de terceros
 
-Studium es software propietario (ver `LICENSE`). Este archivo indica qué partes de terceros **lleva dentro** el plugin
+Studium es software libre con licencia GNU AGPL 3.0 o posterior (ver `LICENSE`). Este archivo indica qué partes de terceros **lleva dentro** el plugin
 y qué programas y servicios **usa sin incluirlos**, cada uno con su propia licencia o condiciones.
 
 ## Incluido en el plugin

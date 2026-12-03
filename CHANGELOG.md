@@ -2,6 +2,10 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.3.3 — 2026-12-03
+
+- **Studium pasa a ser software libre**: licencia GNU Affero General Public License 3.0 o posterior (`AGPL-3.0-or-later`). `LICENSE` contiene el texto oficial de la AGPL; `plugin.json` declara la licencia SPDX; README, Manual y `THIRD_PARTY_NOTICES.md` actualizados. Sustituye la licencia de uso personal de la 1.3.2.
+
 ## 1.3.2 — 2026-11-24
 
 - Licencia de uso personal definitiva: revisada, sin la marca de borrador pendiente de revisión legal (`LICENSE`, README).
