@@ -2,7 +2,10 @@
 
 # Studium
 
-Plugin de aprendizaje para Claude con dos skills hermanas que trabajan sobre un vault de Obsidian:
+[![Licencia: AGPL-3.0-or-later](https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg)](LICENSE)
+![Versión 1.3.3](https://img.shields.io/badge/versi%C3%B3n-1.3.3-informational.svg)
+
+**Plugin de aprendizaje para Claude** que convierte las clases (grabaciones, transcripciones y materiales) en apuntes revisados en un vault de Obsidian y, a partir de ellos, prepara el estudio. Software libre con licencia AGPL.
 
 - **Ariel** procesa las clases: toma de `0 - Inbox` los audios, sus transcripciones y los materiales, los asigna a la clase correcta según el calendario de la universidad, redacta y verifica los apuntes y, si usas Notion (opcional), los publica allí como borrador. Siete subagentes (A1–A7).
 - **Sofía** prepara el estudio a partir de esos apuntes: explicaciones, flashcards, esquemas, quiz, planes de estudio, verificación de dudas y lenguas antiguas (también mazos de Anki). Cinco subagentes (S1–S5). Solo escribe en `4 - Studio/`.
@@ -10,7 +13,49 @@ Plugin de aprendizaje para Claude con dos skills hermanas que trabajan sobre un 
 
 Obsidian es la fuente única; Notion es la publicación (un solo sentido) y es **opcional**: en «configura Studium» se elige publicar en Notion o trabajar sin él («configura Studium notion» para cambiarlo; sin Notion, `PASSI_DISATTIVATI` = `A6, A7`).
 
-Manual para usuarios (instalación, configuración y uso): [docs/Manual.md](docs/Manual.md).
+## Contenido
+
+- [Requisitos](#requisitos)
+- [Instalación](#instalación)
+- [Primeros pasos](#primeros-pasos)
+- [Cómo se usa](#cómo-se-usa)
+- [Idioma de trabajo](#idioma-de-trabajo)
+- [Conectores](#conectores)
+- [Herramientas en el ordenador](#herramientas-en-el-ordenador)
+- [Privacidad y reglas](#privacidad-y-reglas)
+- [Para desarrolladores](#para-desarrolladores)
+- [Documentación](#documentación)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
+
+## Requisitos
+
+- **Claude Code** o **Cowork / app de escritorio** con sesión en el ordenador donde está el vault. En el chat de claude.ai solo cargan las skills (sin subagentes ni archivos locales): allí avisan y se paran.
+- Un vault de **Obsidian**.
+- **Windows** (con Git Bash) o **macOS**; Linux con instalación manual. Python 3 y algunas herramientas (ffmpeg, poppler, tesseract…) que «configura Studium» puede instalar por ti: ver [Herramientas en el ordenador](#herramientas-en-el-ordenador).
+- Opcional: **Google Calendar** (para asignar cada clase) y **Notion** (para publicar los apuntes).
+
+## Instalación
+
+- **Claude Code, desde GitHub** (recomendado):
+
+  ```bash
+  claude plugin marketplace add Giraldov/Studium
+  claude plugin install studium@giraldov
+  ```
+
+  o, dentro de una sesión: `/plugin marketplace add Giraldov/Studium` y después `/plugin install studium@giraldov`. Mientras el repositorio sea privado, hace falta tener acceso con la cuenta de GitHub que usa `git` en el ordenador (sesión iniciada con `gh auth login` o credenciales guardadas en git). Para actualizar: `claude plugin marketplace update giraldov` y `claude plugin update studium@giraldov`.
+- **claude.ai / app de escritorio**: Personalizar → Plugins → Subir plugin → `studium.zip` (se genera con `python scripts/pacchetto.py`).
+- **Claude Code, en local**: `claude --plugin-dir <carpeta del plugin>` para probarlo, o añadir la carpeta como marketplace local (`claude plugin marketplace add <carpeta>`) e instalarlo.
+- **No tengas a la vez** la copia subida a claude.ai y la del marketplace de Claude Code: las skills se duplicarían (`ariel`, `sofia`, `configura`). Quédate con una de las dos y desinstala la otra.
+
+## Primeros pasos
+
+1. Abre una sesión **dentro del vault**.
+2. Di «configura Studium» (o `/studium:configura`): elige la bóveda, los idiomas de trabajo y si publicas en Notion; comprueba las herramientas y, si dices que sí, instala las que falten.
+3. Deja una grabación o una transcripción en `0 - Inbox` y di «Ariel».
+
+La guía completa para usuarios está en [docs/Manual.md](docs/Manual.md).
 
 ## Cómo se usa
 
@@ -20,24 +65,7 @@ Manual para usuarios (instalación, configuración y uso): [docs/Manual.md](docs
 | «Sofia, explícame …» · «Sofia, flashcards de …» · «Sofia, rutina» · `/studium:sofia` | Material de estudio |
 | «configura Studium» · `/studium:configura` | Verificación inicial y de mantenimiento |
 
-Ariel y Sofía se llaman por su nombre. Funcionan completas en **Claude Code** y en **Cowork / app de escritorio** con sesión en el ordenador donde está el vault. En el chat de claude.ai solo cargan las skills (sin subagentes ni archivos locales): allí avisan y se paran.
-
-## Instalación
-
-**Versión actual: 1.3.2.** Novedades en [CHANGELOG.md](CHANGELOG.md).
-
-- **Claude Code, desde GitHub** (recomendado):
-
-  ```bash
-  claude plugin marketplace add Giraldov/Studium
-  claude plugin install studium@giraldov
-  ```
-
-  o, dentro de una sesión: `/plugin marketplace add Giraldov/Studium` y después `/plugin install studium@giraldov`. El repositorio es **privado**: hace falta tener acceso con la cuenta de GitHub que usa `git` en el ordenador (sesión iniciada con `gh auth login` o credenciales guardadas en git). Para actualizar: `claude plugin marketplace update giraldov` y `claude plugin update studium@giraldov`.
-- **claude.ai / app de escritorio**: Personalizar → Plugins → Subir plugin → `studium.zip` (se genera con `python scripts/pacchetto.py`).
-- **Claude Code, en local**: `claude --plugin-dir <carpeta del plugin>` para probarlo, o añadir la carpeta como marketplace local (`claude plugin marketplace add <carpeta>`) e instalarlo.
-- **No tengas a la vez** la copia subida a claude.ai y la del marketplace de Claude Code: las skills se duplicarían (`ariel`, `sofia`, `configura`). Quédate con una de las dos y desinstala la otra.
-- Después, abre una sesión **dentro del vault** y di «configura Studium».
+Ariel y Sofía se llaman por su nombre.
 
 ## Idioma de trabajo
 
@@ -54,37 +82,6 @@ Para cambiarlos más tarde: «cambia el idioma de Studium». Los valores antiguo
 **Qué cambia con el idioma:** el texto de los apuntes y del material, los subtítulos que escribe Ariel, los títulos de recuadro que se generan («Da verificare» → «Por verificar» → «To be verified»), la línea en cursiva de Sofía, los textos que inserta `nota_a_notion.py`, los mazos de Anki (modelo, campos y tarjetas), el OCR de las clases (`ita`, `spa`, `eng`) y la Biblia de referencia. Si `LINGUA_LEZIONI` es distinta de `LINGUA_MATERIALE`, las citas literales se dejan en el idioma original entre «» con la traducción al lado.
 
 **Qué queda fijo** (no se traduce, para no romper vaults existentes): los nombres de las carpetas (`0 - Inbox`, `1 - Raw Notes/Materias`, `3 - Estructura`, `4 - Studio` y las subcarpetas de Sofía), los nombres y sufijos de archivo (`CÓDIGO - NN.md`, `- trascrizione.md`), los encabezados estructurales de la nota (`# Dispensas`, `# Notas`, `# Resumen`, `# Fuentes`), las claves y valores del frontmatter (`Estado: borrador`), las propiedades de Notion y las instrucciones internas del plugin (en italiano). Las notas ya escritas no se traducen al cambiar de idioma y las plantillas del vault no se tocan (solo se ofrece crear las que falten, con `lingua.py modello`). Con `it` todo sale idéntico a la versión 1.2.
-
-## Registro para Eco
-
-Studium escribe un archivo `studium.json` que permite a **Eco** (la app de grabación) saber que Studium está instalado, en qué versión, dónde está el vault y dónde dejar los audios. Nunca contiene secretos (ni tokens ni IDs de Notion).
-
-| Sistema | Ruta |
-|---|---|
-| Windows | `%LOCALAPPDATA%\Giraldov\Studium\studium.json` |
-| macOS | `~/Library/Application Support/Giraldov/Studium/studium.json` |
-| Linux | `${XDG_DATA_HOME:-~/.local/share}/giraldov/studium/studium.json` |
-
-Se escribe al ejecutar «configura Studium» y, solo si algo cambió, cuando abren sesión Ariel o Sofía. La variable `STUDIUM_REGISTRO` (ruta completa) sustituye la ruta, útil para pruebas. Formato y cómo detectarlo: [docs/Eco.md](docs/Eco.md).
-
-## Qué hay en el plugin y qué queda en el vault
-
-```
-studium/
-├── .claude-plugin/            plugin.json · marketplace.json
-├── .mcp.json                  conector de Notion
-├── skills/                    ariel · sofia · configura
-├── agents/                    a1…a7 · s1…s5 · configurazione
-├── istruzioni/                ariel/ · sofia/ · configurazione/   (copia única de las instrucciones)
-├── scripts/                   env.sh y herramientas (Notion, MarkItDown, OCR, Anki)
-└── modelli/                   Parametri.modello.md, lingue.json (etiquetas por idioma), plantillas, .base, material de prueba
-
-CHANGELOG.md · docs/Eco.md
-```
-
-En el vault queda **solo lo personal**: `3 - Estructura/Parametri.md` (todos los valores: nombre, idiomas de trabajo, calendario, Notion, materias, carpetas), las plantillas (`Templates/`), `Glossario trascrizioni.md`, `Sesiones.base`, `Studio.base`, la caché de la Biblioteca y los datos. El plugin no contiene ningún dato del usuario y encuentra el vault buscando `3 - Estructura/Parametri.md` desde la carpeta de la sesión (o en `~/.studium/vault`, que escribe «configura Studium»).
-
-Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/Materias/<CÓDIGO - Nombre>/` (notas `CÓDIGO - NN.md`, `🎲 Nodo - SIGLA.md`, `Recursos/`), `2 - Indexes`, `3 - Estructura`, `4 - Studio`.
 
 ## Conectores
 
@@ -150,7 +147,37 @@ Y para comprobar todo (vault, herramientas, OCR, token, conversión):
 bash scripts/verifica_ambiente.sh --solo-verifica
 ```
 
-## Scripts
+## Privacidad y reglas
+
+- No instala ni descarga nada sin tu permiso: «configura Studium» enseña la lista de lo que falta y solo instala si dices que sí.
+- No borra archivos del usuario sin copia verificada; las notas existentes no se sobrescriben.
+- En Notion no toca `Estado` (el estado de estudio es del usuario). El calendario es de solo lectura.
+- El material de los profesores no se envía a servicios externos: en la web solo se buscan referencias.
+- El plugin no contiene ningún dato del usuario: todo lo personal queda en tu vault (ver [Estructura](#estructura-del-plugin-y-del-vault)).
+
+## Para desarrolladores
+
+### Estructura del plugin y del vault
+
+```
+studium/
+├── .claude-plugin/            plugin.json · marketplace.json
+├── .mcp.json                  conector de Notion
+├── skills/                    ariel · sofia · configura
+├── agents/                    a1…a7 · s1…s5 · configurazione
+├── istruzioni/                ariel/ · sofia/ · configurazione/   (copia única de las instrucciones)
+├── scripts/                   env.sh y herramientas (Notion, MarkItDown, OCR, Anki)
+└── modelli/                   Parametri.modello.md, lingue.json (etiquetas por idioma), plantillas, .base, material de prueba
+
+README.md · CHANGELOG.md · LICENSE · THIRD_PARTY_NOTICES.md
+docs/                          Manual.md (usuarios) · Eco.md (formato de studium.json)
+```
+
+En el vault queda **solo lo personal**: `3 - Estructura/Parametri.md` (todos los valores: nombre, idiomas de trabajo, calendario, Notion, materias, carpetas), las plantillas (`Templates/`), `Glossario trascrizioni.md`, `Sesiones.base`, `Studio.base`, la caché de la Biblioteca y los datos. El plugin no contiene ningún dato del usuario y encuentra el vault buscando `3 - Estructura/Parametri.md` desde la carpeta de la sesión (o en `~/.studium/vault`, que escribe «configura Studium»).
+
+Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/Materias/<CÓDIGO - Nombre>/` (notas `CÓDIGO - NN.md`, `🎲 Nodo - SIGLA.md`, `Recursos/`), `2 - Indexes`, `3 - Estructura`, `4 - Studio`.
+
+### Scripts
 
 | Script | Qué hace |
 |---|---|
@@ -171,12 +198,30 @@ bash scripts/verifica_ambiente.sh --solo-verifica
 | `calendario_json.py` | Convierte las respuestas crudas de `list_events` en el `calendario.json` que usa Ariel (sin transcribir eventos a mano) |
 | `pacchetto.py` | Crea `studium.zip` con los archivos versionados y los nuevos no ignorados (`--out` para elegir destino) |
 
-## Reglas que el plugin respeta
+### Registro para Eco
 
-- No instala ni descarga nada sin tu permiso: «configura Studium» enseña la lista de lo que falta y solo instala si dices que sí.
-- No borra archivos del usuario sin copia verificada; las notas existentes no se sobrescriben.
-- En Notion no toca `Estado` (el estado de estudio es del usuario). El calendario es de solo lectura.
-- El material de los profesores no se envía a servicios externos: en la web solo se buscan referencias.
+Studium escribe un archivo `studium.json` que permite a **Eco** (la app de grabación) saber que Studium está instalado, en qué versión, dónde está el vault y dónde dejar los audios. Nunca contiene secretos (ni tokens ni IDs de Notion).
+
+| Sistema | Ruta |
+|---|---|
+| Windows | `%LOCALAPPDATA%\Giraldov\Studium\studium.json` |
+| macOS | `~/Library/Application Support/Giraldov/Studium/studium.json` |
+| Linux | `${XDG_DATA_HOME:-~/.local/share}/giraldov/studium/studium.json` |
+
+Se escribe al ejecutar «configura Studium» y, solo si algo cambió, cuando abren sesión Ariel o Sofía. La variable `STUDIUM_REGISTRO` (ruta completa) sustituye la ruta, útil para pruebas. Formato y cómo detectarlo: [docs/Eco.md](docs/Eco.md).
+
+## Documentación
+
+| Documento | Para quién |
+|---|---|
+| [docs/Manual.md](docs/Manual.md) | Usuarios: instalación, configuración y uso paso a paso |
+| [CHANGELOG.md](CHANGELOG.md) | Novedades de cada versión |
+| [docs/Eco.md](docs/Eco.md) | Desarrolladores: formato de `studium.json` y cómo lo detecta Eco |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Componentes y programas de terceros y sus licencias |
+
+## Contribuir
+
+Los errores, las sugerencias y las mejoras son bienvenidos: abre un *issue* o una *pull request* en GitHub. Al contribuir aceptas que tu aportación se publique con la misma licencia del proyecto (AGPL-3.0-or-later). No incluyas en ejemplos ni pruebas datos reales de personas, materias o centros de estudio.
 
 ## Licencia
 
