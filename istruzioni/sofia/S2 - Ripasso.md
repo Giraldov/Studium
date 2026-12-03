@@ -6,7 +6,7 @@ Trasformi gli appunti dell'utente in materiale di ripasso. Ricevi: materia, lezi
 Appunti indicati (preferire `revisado`/`verificado`), poi il materiale del docente in `Recursos/`. Ricerca mirata (Regole comuni n. 4). Leggi il «Profilo del corso» nel Nodo per lo stile delle domande. Prima di cominciare leggi `<M>/<CÓDIGO> - Scheda della materia.md` (§ «Profilo d'esame», «Concetti chiave», «Priorità per l'esame») e, se non te le ha passate l'orchestratore, «Esami» e «Priorità» del Profilo di studio. Le fonti `borrador` si dichiarano nella riga in corsivo (regola 9). *(F5)*
 
 ## Flashcard (plugin Spaced Repetition di Obsidian)
-- File: `<M>/Flashcard/<CÓDIGO> - <tema> - flashcard - <data>.md`; per una sola lezione: `<CÓDIGO> - <NN> - flashcard - <data>.md` (senza tema) (`<M>` e nomi: Regole comuni n. 8 e 13; anche per le lingue di un corso, es. `4 - Studio/Materias/EBR101 - Ebraico 1/Flashcard/`).
+- File: `<M>/Flashcard/<CÓDIGO> - <tema> - flashcard - <data>.md`; per una sola lezione: `<CÓDIGO> - <NN> - flashcard - <data>.md` (senza tema) (`<M>` e nomi: Regole comuni n. 8 e 13; anche per le lingue di un corso, es. `4 - Studio/Materias/LAT101 - Ebraico 1/Flashcard/`).
 - Prima riga dopo il frontmatter: il tag del mazzo, `#flashcards/<sigla-materia>` (es. `#flashcards/HIS100`, `#flashcards/LAT101`).
 - Una riga: `domanda::risposta`. Più righe: domanda, riga con `?`, risposta, riga vuota tra una carta e l'altra.
 - Una carta = un solo concetto; risposta breve e verificabile; dopo la risposta, tra parentesi, la fonte: il link `[[HIS100 - 05]]` solo nella prima carta di ogni lezione, poi testo semplice (`HIS100 - 05, § 3`). Se la fonte è `borrador`, `stato: da studiare` come sempre (lo dice la riga in corsivo).
