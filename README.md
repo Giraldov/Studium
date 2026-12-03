@@ -53,7 +53,7 @@ Obsidian es la fuente única; Notion es la publicación (un solo sentido) y es *
   claude plugin install studium@giraldov
   ```
 
-  o, dentro de una sesión: `/plugin marketplace add Giraldov/Studium` y después `/plugin install studium@giraldov`. Mientras el repositorio sea privado, hace falta tener acceso con la cuenta de GitHub que usa `git` en el ordenador (sesión iniciada con `gh auth login` o credenciales guardadas en git). Para actualizar: `claude plugin marketplace update giraldov` y `claude plugin update studium@giraldov`.
+  o, dentro de una sesión: `/plugin marketplace add Giraldov/Studium` y después `/plugin install studium@giraldov`. Para actualizar: `claude plugin marketplace update giraldov` y `claude plugin update studium@giraldov`.
 - **claude.ai / app de escritorio**: Personalizar → Plugins → Subir plugin → `studium.zip` (se genera con `python scripts/pacchetto.py`).
 - **Claude Code, en local**: `claude --plugin-dir <carpeta del plugin>` para probarlo, o añadir la carpeta como marketplace local (`claude plugin marketplace add <carpeta>`) e instalarlo.
 - **No tengas a la vez** la copia subida a claude.ai y la del marketplace de Claude Code: las skills se duplicarían (`ariel`, `sofia`, `configura`). Quédate con una de las dos y desinstala la otra.

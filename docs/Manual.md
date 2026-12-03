@@ -7,7 +7,7 @@ Versión del plugin: **1.3.3** · Fecha del manual: 03/12/2026
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
 - **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.3. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
-- **Estado de distribución**: Studium se distribuye **por invitación**. El repositorio `Giraldov/Studium` de GitHub es privado y solo pueden instalarlo las personas invitadas como colaboradoras. No publiques el enlace al repositorio como descarga abierta ni digas que es de libre descarga. Donde la web deba explicar cómo conseguirlo, usa el marcador **[CÓMO CONSEGUIR STUDIUM]** y pregunta al autor el texto definitivo.
+- **Estado de distribución**: Studium es software libre (GNU AGPL 3.0 o posterior) y gratuito. El repositorio `Giraldov/Studium` de GitHub es público: se puede enlazar como página de descarga (<https://github.com/Giraldov/Studium>) y la última versión está en sus *releases*. Las aportaciones para el mantenimiento son voluntarias (PayPal, enlace en el README).
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
 - **Eco**: la página de Eco ya enlaza a `giraldov.org/studium`. La sección «Studium y Eco» de este manual sirve para esa relación; el formato técnico del archivo que comparten está en `docs/Eco.md` (para desarrolladores, no hace falta publicarlo).
@@ -48,7 +48,7 @@ Herramientas del ordenador (las instala «configura Studium» si le dices que s�
 
 ## 3. Instalación
 
-Studium se instala desde su repositorio de GitHub, que es privado: necesitas que te hayan dado acceso y tener la sesión de GitHub iniciada en el ordenador (por ejemplo con `gh auth login`).
+Studium se instala desde su repositorio público de GitHub ([Giraldov/Studium](https://github.com/Giraldov/Studium)); no necesitas cuenta de GitHub.
 
 En una terminal:
 
