@@ -1,12 +1,12 @@
 # Studium — Manual de instalación, configuración y uso
 
-Versión del plugin: **1.3.3** · Fecha del manual: 03/12/2026
+Versión del plugin: **1.4.0** · Fecha del manual: 14/12/2026
 
 ---
 
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
-- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.3.3. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
+- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.4.0. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
 - **Estado de distribución**: Studium es software libre (GNU AGPL 3.0 o posterior) y gratuito. El repositorio `Giraldov/Studium` de GitHub es público: se puede enlazar como página de descarga (<https://github.com/Giraldov/Studium>) y la última versión está en sus *releases*. Las aportaciones para el mantenimiento son voluntarias (PayPal, enlace en el README).
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
@@ -44,7 +44,7 @@ Principios de trabajo:
 
 Herramientas del ordenador (las instala «configura Studium» si le dices que sí): Python 3 con MarkItDown (de Microsoft, para convertir PDF, Word y PowerPoint), ffmpeg (audio), poppler (PDF) y tesseract (reconocimiento de texto en documentos escaneados). Opcionales: qpdf, pandoc y LibreOffice.
 
-> En el chat web de claude.ai Studium no puede trabajar: necesita una sesión de Claude Code en el ordenador donde está la bóveda. Allí solo avisa y se detiene.
+> En el chat web de claude.ai Studium no puede trabajar: necesita una sesión de Claude Code en el ordenador donde está la bóveda. Allí solo avisa y se detiene. Tampoco funciona en un thread en la nube de un Proyecto de Claude Code (ver la sección 9).
 
 ## 3. Instalación
 
@@ -204,7 +204,37 @@ Se eligen en «configura Studium» y se cambian con «cambia el idioma de Studiu
 
 Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grabación al apunte sin mover archivos a mano.
 
-## 9. Privacidad y reglas
+## 9. Proyectos de Claude Code y Cowork
+
+Los **Proyectos de Claude Code** (claude.ai/code y pestaña Code de la app de escritorio) están en beta pública, según el plan (Pro, Max, Ultra, Team y Enterprise) y con despliegue gradual. Un Proyecto es una conversación coordinadora que lanza threads en paralelo.
+
+**Studium solo funciona en un thread que se ejecute en tu ordenador.** Los threads en la nube no ven tu ordenador: ni la bóveda, ni los plugins locales, ni el conector de Notion de `.mcp.json`, ni las credenciales del sistema. Studium no está disponible en un thread en la nube aunque lo actives en claude.ai/customize/plugins, porque necesita la bóveda local: en ese caso lo dice y se detiene.
+
+Para lanzar un thread en tu ordenador:
+
+1. En el ordenador con la bóveda, abre una terminal en la carpeta de la bóveda y ejecuta `claude remote-control` (Claude Code 2.1.302 o posterior). Déjalo abierto. En la app de escritorio: Ajustes → Code → permitir que claude.ai inicie sesiones aquí.
+2. En el Proyecto, pide que ejecute el thread en tu ordenador. Dentro, di «Ariel», «Sofía» o «configura Studium» como siempre.
+
+**Qué poner en las instrucciones del Proyecto**: solo comportamiento («para procesar clases usa Ariel», «para estudiar usa Sofía»), nunca valores. Idiomas, calendario, Notion y rutas viven en `3 - Estructura/Parametri.md`, que es lo que lee Studium; el plugin no lee las instrucciones del Proyecto. La memoria del Proyecto no se carga en los threads locales: no cuentes con ella.
+
+**`CLAUDE.md` de la bóveda (opcional)**: «configura Studium» te ofrece crear un `CLAUDE.md` en la bóveda, en el idioma de conversación que elegiste, con reglas estables y sin valores personales. Nunca sobrescribe uno existente. Solo se carga si la sesión se abre dentro de la bóveda.
+
+**Cowork**: sus proyectos reúnen carpetas locales, instrucciones y memoria propias, y los plugins son de la cuenta, no de cada proyecto. Pon como carpeta del proyecto tu bóveda. No está comprobado que Cowork use esa carpeta como carpeta de la sesión; si no la usa, Studium busca la bóveda guardada en `~/.studium/vault`.
+
+**Instalar Studium solo para una carpeta**: los plugins no se activan por Proyecto, pero sí por carpeta:
+
+```bash
+claude plugin install studium@giraldov --scope local
+```
+
+Eso lo deja en `.claude/settings.local.json` (no se sube a git). Con `--scope project` se escribe `.claude/settings.json` (se sube a git, pero solo activa el plugin: cada clon debe instalarlo). Si ya lo tienes instalado para todo tu usuario y no quieres que se aplique en todas partes: `claude plugin disable studium@giraldov --scope user` (o `claude plugin uninstall studium@giraldov --scope user`).
+
+**Varias bóvedas**:
+- Studium busca la bóveda en este orden: variable `STUDIUM_VAULT`, la carpeta de la sesión y sus superiores, y `~/.studium/vault`. Si `STUDIUM_VAULT` apunta a una bóveda distinta de la de la carpeta, avisa y usa `STUDIUM_VAULT`: quítala o abre la sesión en la bóveda correcta.
+- Si abres sesiones desde fuera de la bóveda, «configura Studium» puede fijar la bóveda para esa carpeta en `.claude/settings.local.json` (`env.STUDIUM_VAULT`; vale para las sesiones nuevas).
+- La ejecución de Ariel y sus pendientes de Notion van separados por bóveda. Si hay una ejecución abierta de otra bóveda, Ariel te lo dice y se detiene sin borrarla: retómala desde esa bóveda o usa otra carpeta de trabajo (`LAVORO`) en `Parametri.md`. Las configuraciones nuevas proponen una carpeta de trabajo propia por bóveda.
+
+## 10. Privacidad y reglas
 
 - Studium **no instala ni descarga nada sin tu permiso**.
 - **No borra** archivos sin una copia verificada y no sobrescribe tus notas. El material de estudio se archiva, nunca se borra.
@@ -214,10 +244,11 @@ Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grab
 - Tus datos personales están en un solo archivo de tu bóveda (`3 - Estructura/Parametri.md`); el plugin no contiene ninguno.
 - **Licencia**: Studium es software libre con licencia GNU AGPL 3.0 o posterior: puedes usarlo, modificarlo y compartirlo, siempre que lo que distribuyas (o ofrezcas por red) siga con la misma licencia y con su código fuente. Se entrega sin garantía. Los apuntes generados con inteligencia artificial pueden contener errores: revísalos y respeta las normas de tu centro y de cada docente sobre el uso de IA.
 
-## 10. Problemas frecuentes
+## 11. Problemas frecuentes
 
 | Síntoma | Qué hacer |
 |---|---|
+| «STUDIUM: questa sessione gira nel cloud…» | Es un thread en la nube: ejecuta el thread en tu ordenador (sección 9) |
 | «vault non trovato» / Studium no encuentra la bóveda | Abre la sesión de Claude Code dentro de la carpeta de la bóveda, o ejecuta «configura Studium» y elígela |
 | Google Calendar ✘ | Activa el conector Google Calendar en claude.ai (Configuración → Conectores) con la misma cuenta de Claude Code y repite «configura Studium». Comprueba también el ID del calendario en `Parametri.md` |
 | Una clase grabada no se procesa | Le falta la transcripción en el Inbox: el audio espera ahí hasta que llegue |
@@ -226,14 +257,14 @@ Eco y Studium funcionan cada uno por su cuenta; juntos, la clase pasa de la grab
 | Después de instalar herramientas en Windows siguen saliendo como «faltan» | Cierra y abre una sesión nueva de Claude Code y repite «configura Studium» |
 | Studium aparece dos veces o se comporta como una versión antigua | Quita la copia subida a claude.ai y deja solo `studium@giraldov` |
 
-## 11. Para usuarios avanzados
+## 12. Para usuarios avanzados
 
 - **Google Calendar sin el conector de claude.ai**: el servidor oficial de Google (en fase de prueba) necesita un cliente OAuth propio creado en Google Cloud; los pasos están en el README del repositorio.
 - **Desactivar pasos**: «configura Studium notion» escribe en `Parametri.md` `PASSI_DISATTIVATI` = `A6, A7` (sin Notion) o lo vacía (con Notion).
 - **Materias privadas**: `MATERIE_PRIVATE` lista las materias que nunca se publican.
 - **Biblioteca personal**: si tienes un catálogo de Calibre, indícalo en `BIBLIOTECA` y Ariel y Sofía consultarán tus libros como fuente.
 
-## 12. Limitaciones conocidas
+## 13. Limitaciones conocidas
 
 - Probado a fondo en Windows; la parte de macOS está escrita pero aún no se ha probado en un Mac real.
 - Los nombres de carpetas y de algunos archivos de la estructura son fijos (en italiano y en español), sea cual sea el idioma elegido.

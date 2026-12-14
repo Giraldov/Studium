@@ -2,6 +2,21 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.4.0 — 2026-12-14
+
+Preparada para los Proyectos de Claude Code (beta) y para varias bóvedas en el mismo ordenador.
+
+- **Detección del cloud**: `env.sh` exporta `STUDIUM_NUVOLA` (1 si la sesión es un thread en la nube: `CLAUDE_CODE_REMOTE_SESSION_ID` definida y `CLAUDE_CODE_BRIDGE_SESSION_ID` vacía). Si además no hay bóveda, muestra un mensaje que explica cómo ejecutar el thread en el ordenador (`claude remote-control` en la carpeta de la bóveda). Ariel, Sofía y «configura Studium» lo dicen al usuario y se detienen en lugar de reconstruir el flujo de memoria; `verifica_ambiente.sh` añade la fila «Ambiente» (✔ computer / ✘ cloud).
+- **`STUDIUM_VAULT` distinta de la carpeta de la sesión**: `env.sh` sigue el mismo orden de búsqueda (`STUDIUM_VAULT`, carpeta de la sesión y superiores, `~/.studium/vault`) y avisa si `STUDIUM_VAULT` apunta a una bóveda diferente de la de la carpeta. «configura Studium» ofrece, solo si la sesión no está dentro de la bóveda, fijarla para esa carpeta en `.claude/settings.local.json` (`env.STUDIUM_VAULT`, sin tocar el resto del archivo) y avisa si `~/.studium/vault` es otra.
+- **Ejecución de Ariel por bóveda**: `LAVORO/ariel/.esecuzione` guarda en la línea 2 la bóveda de la ejecución. Si hay una ejecución abierta de otra bóveda, Ariel lo dice y se detiene sin borrarla (`STUDIUM_ESECUZIONE_ALTRUI`). Los marcadores de la 1.3.x siguen valiendo.
+- **`in_sospeso.json` por bóveda**: cada pendiente lleva `vault`; A6 y `stato_note.py` solo tratan los de la bóveda actual (o sin campo `vault`) y dejan intactos los demás.
+- **Registro para Eco**: `registra_installazione.py` añade `vaults` (lista de bóvedas usadas: `percorso`, `nome`, `parametri`, `ultimo_uso`, con alta o actualización por ruta). `vault` sigue siendo la última usada y los lectores antiguos funcionan igual. Documentado en `docs/Eco.md`.
+- **`LAVORO` por bóveda** en las configuraciones nuevas: «configura Studium» propone `<home>/_studium/<carpeta de la bóveda>`; las bóvedas existentes conservan su valor.
+- **`CLAUDE.md` de la bóveda (opcional)**: nueva plantilla `modelli/CLAUDE.vault.md` con reglas estables y sin valores personales; «configura Studium» ofrece crearla en el idioma de conversación configurado (`LINGUA_UTENTE`), sin sobrescribir una existente. Fila informativa «CLAUDE.md del vault» en la comprobación.
+- **Conectores**: si el nombre `MCP_*` guardado falla pero `ToolSearch` encuentra la misma herramienta con otro prefijo, Ariel la usa y deja una nota en `problemi` («repite configura Studium»). Si hay más de un servidor de Notion que lee `NOTION_DS`, se usa el primero y se avisa de desactivar el que sobra.
+- **Documentación**: nueva sección «Proyectos de Claude Code y Cowork» en el README y en el Manual (Studium solo funciona en un thread en el ordenador; qué poner y qué no en las instrucciones del proyecto; instalación por carpeta; varias bóvedas).
+- **Manifiesto**: `plugin.json` añade `repository`, `homepage` e `icon`; versión 1.4.0 en `plugin.json`, `marketplace.json` y README.
+
 ## 1.3.3 — 2026-12-03
 
 - **Studium pasa a ser software libre**: licencia GNU Affero General Public License 3.0 o posterior (`AGPL-3.0-or-later`). `LICENSE` contiene el texto oficial de la AGPL; `plugin.json` declara la licencia SPDX; README, Manual y `THIRD_PARTY_NOTICES.md` actualizados. Sustituye la licencia de uso personal de la 1.3.2.

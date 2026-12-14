@@ -137,7 +137,37 @@ def leggi(p):
 
 
 def senza_ora(d):
-    return {k: v for k, v in (d or {}).items() if k != "aggiornato"}
+    """Il contenuto senza le ore («aggiornato» e `ultimo_uso` di ogni vault): serve a --se-serve."""
+    d = {k: v for k, v in (d or {}).items() if k != "aggiornato"}
+    if isinstance(d.get("vaults"), list):
+        d["vaults"] = [{k: x for k, x in v.items() if k != "ultimo_uso"} if isinstance(v, dict) else v for v in d["vaults"]]
+    return d
+
+
+def _chiave(p):
+    return fwd(p or "").rstrip("/").lower()
+
+
+def unisci_vaults(dati, esistente):
+    """`vaults`: i vault già nel registro più quello di questa sessione, aggiornato per `percorso` (normalizzato).
+    `vault` (ultimo usato) non cambia di forma: i lettori vecchi continuano a funzionare."""
+    ora = dati["aggiornato"]
+    v = dati["vault"]
+    mio = {"percorso": v["percorso"], "nome": v["nome"], "parametri": v["parametri"], "ultimo_uso": ora}
+    vecchi = (esistente or {}).get("vaults")
+    out = [x for x in vecchi if isinstance(x, dict) and x.get("percorso")] if isinstance(vecchi, list) else []
+    ev = (esistente or {}).get("vault")
+    if not out and isinstance(ev, dict) and ev.get("percorso"):   # registro della 1.3.x: il suo vault entra nell'elenco
+        out.append({"percorso": ev["percorso"], "nome": ev.get("nome", ""), "parametri": ev.get("parametri", ""),
+                    "ultimo_uso": (esistente or {}).get("aggiornato", "")})
+    for i, x in enumerate(out):
+        if _chiave(x["percorso"]) == _chiave(mio["percorso"]):
+            out[i] = mio
+            break
+    else:
+        out.append(mio)
+    dati["vaults"] = out
+    return dati
 
 
 def scrivi(p, dati):
@@ -184,7 +214,9 @@ def main():
     if dati is None:
         print("STUDIUM: vault non trovato: registro non scritto (carica env.sh dentro il vault).", file=sys.stderr)
         return 2
-    if a.se_serve and senza_ora(leggi(p)) == senza_ora(dati):
+    esistente = leggi(p)
+    dati = unisci_vaults(dati, esistente)
+    if a.se_serve and senza_ora(esistente) == senza_ora(dati):
         print("invariato " + p)
         return 0
     scrivi(p, dati)

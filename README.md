@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.3-informational.svg" alt="Versión 1.3.3">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.4.0-informational.svg" alt="Versión 1.4.0">
   <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
 </p>
 
@@ -29,6 +29,7 @@ Obsidian es la fuente única; Notion es la publicación (un solo sentido) y es *
 - [Cómo se usa](#cómo-se-usa)
 - [Idioma de trabajo](#idioma-de-trabajo)
 - [Conectores](#conectores)
+- [Proyectos de Claude Code y Cowork](#proyectos-de-claude-code-y-cowork)
 - [Herramientas en el ordenador](#herramientas-en-el-ordenador)
 - [Privacidad y reglas](#privacidad-y-reglas)
 - [Para desarrolladores](#para-desarrolladores)
@@ -132,6 +133,19 @@ claude mcp add --transport http --client-id TU_CLIENT_ID --client-secret --callb
 
 El token nunca se escribe en un archivo ni pasa por la conversación. Sin él, los apuntes se publican igual, pero los audios quedan pendientes y se reintentan en la siguiente ejecución.
 
+## Proyectos de Claude Code y Cowork
+
+Los **Proyectos de Claude Code** (claude.ai/code y pestaña Code de la app de escritorio; beta pública, según el plan: Pro, Max, Ultra, Team y Enterprise, con despliegue gradual) son una conversación coordinadora que lanza threads en paralelo. [Documentación de Anthropic](https://code.claude.com/docs/en/claude-projects.md).
+
+- **Studium solo funciona en un thread que se ejecute en tu ordenador**, porque necesita el vault. Los threads en la nube no ven tu ordenador: ni el vault, ni los plugins locales, ni `.mcp.json`, ni los hooks, ni el llavero del sistema. Tampoco sirve activar Studium en claude.ai/customize/plugins: en la nube no hay vault, y Studium lo dice y se detiene (detecta la nube con `STUDIUM_NUVOLA`).
+- **Cómo lanzar el thread en el ordenador**: en la carpeta del vault, ejecuta `claude remote-control` (Claude Code 2.1.302 o posterior) y déjalo abierto (o, en la app de escritorio: Ajustes → Code → permitir que claude.ai inicie sesiones aquí). Después pide al Proyecto que ejecute el thread en tu ordenador.
+- **Instrucciones del Proyecto** (hasta 16.000 caracteres): pon solo comportamiento («para estudiar usa Sofía», «para procesar clases usa Ariel»), nunca valores: idiomas, calendario, Notion y rutas viven en `3 - Estructura/Parametri.md`, que es lo que lee el plugin. El plugin no lee las instrucciones del Proyecto.
+- **Memoria del Proyecto** (`MEMORY.md`): los threads locales no la cargan; no cuentes con ella.
+- **`CLAUDE.md` del vault (opcional)**: «configura Studium» puede crear `CLAUDE.md` en el vault a partir de `modelli/CLAUDE.vault.md`, con reglas estables y sin valores. Solo se carga si la sesión se abre dentro del vault.
+- **Cowork**: sus proyectos usan carpetas locales, instrucciones y memoria propias, y los plugins son de la cuenta, no del proyecto. Pon como carpeta del proyecto el vault; no está verificado que Cowork use esa carpeta como carpeta de la sesión, y si no la usa Studium recurre a `~/.studium/vault`.
+- **Instalación por carpeta**: los plugins no se activan por Proyecto. `claude plugin install studium@giraldov --scope local` lo deja solo para esa carpeta (`.claude/settings.local.json`, no se sube a git); `--scope project` escribe `.claude/settings.json` (se sube a git, pero solo activa: cada clon debe instalarlo). Para que una instalación de usuario no se aplique en todas partes: `claude plugin disable studium@giraldov --scope user` (o `uninstall --scope user`). [Documentación](https://code.claude.com/docs/en/plugins/install.md).
+- **Varios vaults**: si `STUDIUM_VAULT` apunta a un vault distinto del de la carpeta, Studium avisa y usa `STUDIUM_VAULT`. «configura Studium» puede fijar el vault de una carpeta en `.claude/settings.local.json` (`env.STUDIUM_VAULT`, para las sesiones nuevas). La ejecución de Ariel y los pendientes (`in_sospeso.json`) se separan por vault; una ejecución abierta de otro vault se respeta y no se borra.
+
 ## Herramientas en el ordenador
 
 Funciona en **Windows** (con Git Bash) y en **macOS**; en Linux, con instalación manual. Hace falta: Python 3 con `markitdown[docx,pptx,xlsx,pdf]`, `pdfplumber`, `pypdf`, `python-docx`, `python-pptx`; ffmpeg; poppler; tesseract (los idiomas de OCR van en `scripts/tessdata`). Opcionales: qpdf, pandoc, LibreOffice.
@@ -203,7 +217,7 @@ Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/
 | `imposta_parametro.py` | Escribe un valor en `Parametri.md` (si falta la fila, la añade) |
 | `anki_export.py` | Mazo `.apkg` para Anki/AnkiDroid a partir de un vocabulario, en el idioma del material; `--verifica` lo comprueba |
 | `lingua.py` | Idioma de trabajo: normaliza códigos y alias (`it`, `es`, `en`), da las etiquetas de `modelli/lingue.json` y copia plantillas traduciendo encabezados y títulos de recuadro |
-| `registra_installazione.py` | Escribe, muestra o borra `studium.json`, el registro que detecta Eco (ruta y formato en [docs/Eco.md](docs/Eco.md)) |
+| `registra_installazione.py` | Escribe, muestra o borra `studium.json`, el registro que detecta Eco, con la lista `vaults` (ruta y formato en [docs/Eco.md](docs/Eco.md)) |
 | `calendario_json.py` | Convierte las respuestas crudas de `list_events` en el `calendario.json` que usa Ariel (sin transcribir eventos a mano) |
 | `pacchetto.py` | Crea `studium.zip` con los archivos versionados y los nuevos no ignorados (`--out` para elegir destino) |
 

@@ -8,7 +8,7 @@ argument-hint: "[lo que quieres estudiar o preparar]"
 
 Radice del plugin: `${CLAUDE_PLUGIN_ROOT}`
 
-1. **Dove funziona**: serve una sessione con accesso ai file del computer dell'utente (Claude Code o Cowork: strumenti `Read`, `Bash`, `Agent`). Se non li hai (chat di claude.ai senza computer), di' all'utente, nella sua lingua, che Sofia lavora solo sul suo computer, e fermati.
+1. **Dove funziona**: serve una sessione con accesso ai file del computer dell'utente (Claude Code o Cowork: strumenti `Read`, `Bash`, `Agent`). Se non li hai (chat di claude.ai senza computer), di' all'utente, nella sua lingua, che Sofia lavora solo sul suo computer, e fermati. Se `env.sh` stampa il messaggio «questa sessione gira nel cloud» (o c'è `STUDIUM_NUVOLA=1` e il vault non si trova), riferisci all'utente quel messaggio, nella sua lingua, e fermati: non ricostruire il flusso a memoria.
 2. Leggi con Read `${CLAUDE_PLUGIN_ROOT}/istruzioni/sofia/Sofia.md` (orchestratore: instradamento, regole comuni, struttura di `4 - Studio/`, controllo, resoconto, routine dopo Ariel) e seguilo alla lettera, con i subagenti del plugin `studium:s1-tutor` … `studium:s5-lingue`. In ogni prompt per un subagente metti la riga `Radice del plugin: ${CLAUDE_PLUGIN_ROOT}`.
 3. Per i comandi Bash carica prima `. "${CLAUDE_PLUGIN_ROOT}/scripts/env.sh"`. Se dice che il vault non si trova: proponi all'utente «configura Studium» e fermati.
 4. Sofia scrive solo in `4 - Studio/`; non pubblica mai in Notion e non tocca gli appunti.

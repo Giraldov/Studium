@@ -21,7 +21,7 @@ Unico posto dei valori personali. Il plugin li legge da qui a ogni comando (`scr
 | Materie private, non si pubblicano | `MATERIE_PRIVATE` | — |
 | Semestre del Nodo (riga `Links` dei Nodi nuovi) | `SEMESTRE_NODO` | — |
 | Passi disattivati (`A6, A7` = senza Notion; separati da virgola) | `PASSI_DISATTIVATI` | — |
-| Cartella di lavoro, fuori dal vault | `LAVORO` | C:/Users/NOME/_studium |
+| Cartella di lavoro, fuori dal vault | `LAVORO` | C:/Users/NOME/_studium/NOME-VAULT |
 | Biblioteca (catalogo Calibre) | `BIBLIOTECA` | — |
 | Nome della credenziale di Notion (Gestore credenziali di Windows) | `CREDENZIALE_NOTION` | Eco:notion-token |
 | Strumento MCP del calendario (lo scrive «configura Studium») | `MCP_CALENDARIO` | — |

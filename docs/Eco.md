@@ -31,7 +31,8 @@ Escritura atómica (archivo temporal + reemplazo), UTF-8, indentado 2. Las rutas
 | `studium.radice_plugin` | carpeta del plugin instalado |
 | `studium.comandi` | `ariel`, `sofia`, `configura`: los comandos de Claude Code |
 | `sistema` | `windows`, `macos` o `linux` |
-| `vault.percorso` / `nome` / `parametri` | bóveda de Obsidian, su nombre y su `Parametri.md` |
+| `vault.percorso` / `nome` / `parametri` | bóveda de Obsidian, su nombre y su `Parametri.md`: la última usada |
+| `vaults` | todas las bóvedas con las que se ha usado Studium en este ordenador (lista de objetos, ver abajo) |
 | `inbox.percorso` | carpeta donde Eco debe dejar los audios (`0 - Inbox`) |
 | `inbox.nome_audio`, `esempio` | patrón del nombre del audio y un ejemplo |
 | `inbox.estensioni_audio` | extensiones de audio aceptadas |
@@ -42,6 +43,19 @@ Escritura atómica (archivo temporal + reemplazo), UTF-8, indentado 2. Las rutas
 | `calendario` | `configurato` (hay `CALENDARIO_ID` en `Parametri.md`; no garantiza que el conector funcione: ver `ultima_verifica`), `nome` e `id` del calendario de Google de las clases; `nome` e `id` pueden ser cadena vacía |
 | `notion` | `attivo`: el usuario publica en Notion (Notion es opcional; `false` = trabaja sin Notion). `configurato`: está activo y hay `NOTION_DS` en `Parametri.md` (no garantiza que conector y credencial funcionen: ver `ultima_verifica`; sin IDs) |
 | `ultima_verifica` | resultado de la última «configura Studium»; cadena vacía si nunca se hizo |
+
+### `vaults`
+
+Lista de objetos, uno por bóveda, que se da de alta o se actualiza por `percorso` (comparado sin distinguir `/` de `\`, ni mayúsculas en Windows) cada vez que se escribe el registro; las entradas anteriores se conservan.
+
+| Campo | Significado |
+|---|---|
+| `percorso` | carpeta de la bóveda (con `/`) |
+| `nome` | nombre de la bóveda |
+| `parametri` | su `Parametri.md` |
+| `ultimo_uso` | última vez que Studium se usó en esa bóveda, con el mismo formato que `aggiornato` |
+
+`vault` sigue siendo la última usada, igual que en las versiones anteriores, así que los lectores que solo conocen `vault` siguen funcionando. Eco puede usar `vaults` para elegir entre varias bóvedas.
 
 ## Cómo detectar Studium
 
@@ -70,13 +84,18 @@ Los campos nuevos se añaden sin cambiar `versione_formato`: Eco debe ignorar lo
   "versione_formato": 1,
   "aggiornato": "2026-11-24T10:15:00+01:00",
   "studium": {
-    "versione": "1.3.3",
-    "radice_plugin": "C:/Users/ana/.claude/plugins/cache/giraldov/studium/1.3.3",
+    "versione": "1.4.0",
+    "radice_plugin": "C:/Users/ana/.claude/plugins/cache/giraldov/studium/1.4.0",
     "comandi": {"ariel": "/studium:ariel", "sofia": "/studium:sofia", "configura": "/studium:configura"}
   },
   "sistema": "windows",
   "vault": {"percorso": "C:/Users/ana/Documents/Obsidian/Vault", "nome": "Vault",
             "parametri": "C:/Users/ana/Documents/Obsidian/Vault/3 - Estructura/Parametri.md"},
+  "vaults": [
+    {"percorso": "C:/Users/ana/Documents/Obsidian/Vault", "nome": "Vault",
+     "parametri": "C:/Users/ana/Documents/Obsidian/Vault/3 - Estructura/Parametri.md",
+     "ultimo_uso": "2026-11-24T10:15:00+01:00"}
+  ],
   "inbox": {
     "percorso": "C:/Users/ana/Documents/Obsidian/Vault/0 - Inbox",
     "nome_audio": "CÓDIGO - AAAA-MM-GG - P",

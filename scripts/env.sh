@@ -24,14 +24,30 @@ _studium_trova() {
 }
 _studium_unix() { if command -v cygpath >/dev/null 2>&1; then cygpath -u "$1"; else printf '%s' "$1"; fi; }
 
-V=""
-if [ -n "${STUDIUM_VAULT:-}" ] && [ -d "$STUDIUM_VAULT" ]; then V="$(_studium_unix "$STUDIUM_VAULT")"; fi
-[ -n "$V" ] || V="$(_studium_trova "$PWD")"
+# Sessione nel cloud (thread di un Progetto di Claude Code o Claude Code sul web): il vault sta sul computer dell'utente.
+# Remote Control (thread sul computer) imposta CLAUDE_CODE_BRIDGE_SESSION_ID: lì non è cloud.
+if [ -n "${CLAUDE_CODE_REMOTE_SESSION_ID:-}" ] && [ -z "${CLAUDE_CODE_BRIDGE_SESSION_ID:-}" ]; then STUDIUM_NUVOLA=1; else STUDIUM_NUVOLA=0; fi
+_studium_norm() { printf '%s' "$1" | tr 'A-Z\\' 'a-z/' | sed 's#/*$##'; }
+
+V=""; _studium_da_var=0
+if [ -n "${STUDIUM_VAULT:-}" ] && [ -d "$STUDIUM_VAULT" ]; then V="$(_studium_unix "$STUDIUM_VAULT")"; _studium_da_var=1; fi
+if [ "$_studium_da_var" = 1 ]; then
+  _studium_cwd="$(_studium_trova "$PWD")"
+  if [ -n "$_studium_cwd" ] && [ "$(_studium_norm "$_studium_cwd")" != "$(_studium_norm "$V")" ]; then
+    echo "STUDIUM: STUDIUM_VAULT punta a un vault diverso da quello di questa cartella; uso STUDIUM_VAULT. Togli la variabile o apri la sessione nel vault giusto." >&2
+  fi
+else
+  V="$(_studium_trova "$PWD")"
+fi
 if [ -z "$V" ] && [ -s "$HOME/.studium/vault" ]; then
   V="$(_studium_unix "$(tr -d '\r\n' < "$HOME/.studium/vault")")"
 fi
 if [ -z "$V" ] || [ ! -d "$V" ]; then
-  echo "STUDIUM: vault non trovato (manca «3 - Estructura/Parametri.md»). Apri la sessione dentro il vault o esegui «configura Studium»." >&2
+  if [ "$STUDIUM_NUVOLA" = 1 ]; then
+    echo "STUDIUM: questa sessione gira nel cloud (thread di un Progetto di Claude Code o Claude Code sul web): il vault è sul tuo computer e qui non c'è. Sul computer con il vault esegui «claude remote-control» nella cartella del vault (Claude Code 2.1.302 o successiva) e lascialo aperto, poi chiedi al Progetto di eseguire il thread sul tuo computer." >&2
+  else
+    echo "STUDIUM: vault non trovato (manca «3 - Estructura/Parametri.md»). Apri la sessione dentro il vault o esegui «configura Studium»." >&2
+  fi
   V=""
 fi
 PARAM="$V/3 - Estructura/Parametri.md"
@@ -90,13 +106,22 @@ B="$(_studium_unix "${P_BIBLIOTECA:-$HOME/Biblioteca}")"
 LAVORO="$(_studium_unix "${P_LAVORO:-$HOME/_studium}")"
 LS="$LAVORO/sofia"                       # lavoro temporaneo di Sofia (mai nel vault)
 
-# Cartella di lavoro dell'esecuzione di Ariel: la apre Ariel (passo 0) scrivendo data-ora in
-# $LAVORO/ariel/.esecuzione; tutti i comandi e i subagenti della stessa esecuzione usano la stessa $L.
+# Cartella di lavoro dell'esecuzione di Ariel: la apre Ariel (passo 0) scrivendo in $LAVORO/ariel/.esecuzione
+# riga 1 = data-ora (nome della cartella), riga 2 = vault dell'esecuzione; tutti i comandi e i subagenti della
+# stessa esecuzione usano la stessa $L. Senza riga 2 (marcatori della 1.3.x) vale per qualsiasi vault.
+# Se la riga 2 è un altro vault, l'esecuzione non è di questo: $L resta «_nessuna_esecuzione».
 # Senza esecuzione aperta (Sofia, verifiche) $L non si crea.
+STUDIUM_ESECUZIONE_ALTRUI=""
+L="$LAVORO/ariel/_nessuna_esecuzione"
 if [ -s "$LAVORO/ariel/.esecuzione" ]; then
-  L="$LAVORO/ariel/$(tr -d '\r\n' < "$LAVORO/ariel/.esecuzione")"; mkdir -p "$L"
-else
-  L="$LAVORO/ariel/_nessuna_esecuzione"
+  _studium_e1="$(head -n1 "$LAVORO/ariel/.esecuzione" | tr -d '\r\n')"
+  _studium_e2="$(sed -n '2p' "$LAVORO/ariel/.esecuzione" | tr -d '\r\n')"
+  if [ -n "$_studium_e2" ] && [ -n "$V" ] && [ "$(_studium_norm "$(_studium_unix "$_studium_e2")")" != "$(_studium_norm "$V")" ]; then
+    STUDIUM_ESECUZIONE_ALTRUI="$_studium_e2"
+    echo "STUDIUM: c'è un'esecuzione di Ariel aperta per un altro vault ($_studium_e2): riprendila da quel vault o usa un LAVORO diverso in Parametri.md." >&2
+  elif [ -n "$_studium_e1" ]; then
+    L="$LAVORO/ariel/$_studium_e1"; mkdir -p "$L"
+  fi
 fi
 
 # Forma da usare DENTRO il codice Python (su Windows: C:/…)
@@ -115,4 +140,4 @@ export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1
 export V A B L LS TD M MW RADICE ISTR MODELLI VW AW BW LW LSW PY INBOX INBOXW LAVORO PARAM UTENTE FUSO \
   MATERIE_LINGUA MATERIE_PRIVATE CALENDARIO_ID CALENDARIO_NOME INIZIO_SEMESTRE NOTION_DS NOTION_DA_ELIMINARE \
   LINGUA_MATERIALE LINGUA_UTENTE LINGUA_LEZIONI LINGUA_MATERIALE_NOME LINGUA_UTENTE_NOME LINGUA_LEZIONI_NOME OCR_LEZIONI SEMESTRE_NODO PASSI_DISATTIVATI NOTION_ATTIVO CREDENZIALE_NOTION MCP_CALENDARIO MCP_NOTION ULTIMA_VERIFICA \
-  SISTEMA SISTEMA_RILEVATO
+  SISTEMA SISTEMA_RILEVATO STUDIUM_NUVOLA STUDIUM_ESECUZIONE_ALTRUI

@@ -142,6 +142,15 @@ def ripubblicare(note: list[dict], pagine: list[dict]) -> dict:
     return {"ripubblicare": rip, "da_normalizzare": normalizzare, "avvisi": avvisi}
 
 
+def _norma(p: str) -> str:
+    """Percorso confrontabile: barre `/`, forma Git Bash `/c/…` come `c:/…`, senza barra finale; minuscolo solo su Windows."""
+    p = str(p or "").replace("\\", "/").rstrip("/")
+    m = re.match(r"^/([a-zA-Z])(/.*)?$", p)
+    if m:
+        p = m.group(1) + ":" + (m.group(2) or "")
+    return p.lower() if os.name == "nt" else p
+
+
 def main() -> None:
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -165,7 +174,12 @@ def main() -> None:
     sospesi = Path(os.environ.get("LAVORO", "")) / "ariel" / "in_sospeso.json"
     if os.environ.get("LAVORO") and sospesi.is_file():
         try:
-            ris["in_sospeso"] = json.loads(sospesi.read_text(encoding="utf-8"))
+            voci = json.loads(sospesi.read_text(encoding="utf-8"))
+            if not isinstance(voci, list):
+                voci = [voci]
+            # solo le voci di questo vault (env V) o senza campo «vault» (1.3.x); le altre restano nel file
+            mio = {_norma(os.environ.get("V")), _norma(v)} - {""}   # forma Git Bash (V) e forma Windows (VW)
+            ris["in_sospeso"] = [x for x in voci if not isinstance(x, dict) or not x.get("vault") or _norma(x["vault"]) in mio]
         except ValueError:
             ris["avvisi"].append(f"in_sospeso.json illeggibile: {sospesi.as_posix()}")
     if a.out:

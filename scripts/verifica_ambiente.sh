@@ -13,6 +13,13 @@ ok(){ printf '  ✔ %s\n' "$1"; }
 ko(){ printf '  ✘ %s  → %s\n' "$1" "$2"; manca+=("$1"); }
 op(){ printf '  ○ %s  → %s\n' "$1" "$2"; facoltativi+=("$1"); }
 
+echo "== Ambiente =="
+if [ "${STUDIUM_NUVOLA:-0}" = 1 ]; then
+  ko "ambiente: cloud (thread di un Progetto o Claude Code sul web)" "il vault è sul tuo computer: lì esegui «claude remote-control» nella cartella del vault (Claude Code 2.1.302 o successiva), lascialo aperto e chiedi al Progetto di eseguire il thread sul tuo computer"
+  echo; echo "MANCANO ${#manca[@]}: ${manca[*]}"; exit 1
+fi
+ok "ambiente: computer"
+
 echo "== Vault =="
 if [ -z "$V" ]; then ko "vault" "apri la sessione dentro il vault (dove c'è «3 - Estructura/Parametri.md»)"; echo; echo "MANCANO ${#manca[@]}: ${manca[*]}"; exit 1; fi
 ok "vault: $V"
