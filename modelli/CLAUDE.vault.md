@@ -7,4 +7,4 @@
 - Configurazione e controlli: scrivi «configura Studium».
 - I valori personali (lingue, Notion, calendario) stanno solo in `3 - Estructura/Parametri.md`: non copiarli qui.
 - Non scrivere in `.obsidian/` né in `.claude/`.
-- Studium richiede una sessione su questo computer: in un Progetto di Claude Code usa un thread sul computer, non nel cloud.
+- In un Progetto di Claude Code con Studium il coordinatore delega con prompt che iniziano con «/studium:sofia …» o «/studium:ariel …»: il thread deve seguire quella skill.

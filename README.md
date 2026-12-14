@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.4.0-informational.svg" alt="Versión 1.4.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.5.0-informational.svg" alt="Versión 1.5.0">
   <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
 </p>
 
@@ -73,6 +73,7 @@ La guía completa para usuarios está en [docs/Manual.md](docs/Manual.md).
 |---|---|
 | «Ariel» · «Ariel HIS101 - 06» · `/studium:ariel` | Procesa lo que hay en `0 - Inbox` |
 | «Sofia, explícame …» · «Sofia, flashcards de …» · «Sofia, rutina» · `/studium:sofia` | Material de estudio |
+| «Ariel profilo HIS101» · «Sofia, dossier» · «Sofia, registra la sesión …» | Proyecto tutor: perfil del docente, dossiers y registro de sesiones |
 | «configura Studium» · `/studium:configura` | Verificación inicial y de mantenimiento |
 
 Ariel y Sofía se llaman por su nombre.
@@ -145,6 +146,19 @@ Los **Proyectos de Claude Code** (claude.ai/code y pestaña Code de la app de es
 - **Cowork**: sus proyectos usan carpetas locales, instrucciones y memoria propias, y los plugins son de la cuenta, no del proyecto. Pon como carpeta del proyecto el vault; no está verificado que Cowork use esa carpeta como carpeta de la sesión, y si no la usa Studium recurre a `~/.studium/vault`.
 - **Instalación por carpeta**: los plugins no se activan por Proyecto. `claude plugin install studium@giraldov --scope local` lo deja solo para esa carpeta (`.claude/settings.local.json`, no se sube a git); `--scope project` escribe `.claude/settings.json` (se sube a git, pero solo activa: cada clon debe instalarlo). Para que una instalación de usuario no se aplique en todas partes: `claude plugin disable studium@giraldov --scope user` (o `uninstall --scope user`). [Documentación](https://code.claude.com/docs/en/plugins/install.md).
 - **Varios vaults**: si `STUDIUM_VAULT` apunta a un vault distinto del de la carpeta, Studium avisa y usa `STUDIUM_VAULT`. «configura Studium» puede fijar el vault de una carpeta en `.claude/settings.local.json` (`env.STUDIUM_VAULT`, para las sesiones nuevas). La ejecución de Ariel y los pendientes (`in_sospeso.json`) se separan por vault; una ejecución abierta de otro vault se respeta y no se borra.
+
+### Studium como Proyecto: el tutor de estudio
+
+Puedes crear un Proyecto de Claude Code llamado **Studium** cuya conversación coordinadora sea tu tutor de estudio personal. El tutor no ve la bóveda: aprende de dos fuentes, los threads locales que ejecutan Sofía y Ariel, y los **dossiers** (archivos con fecha) que subes al Contexto del Proyecto. Se adapta a cada materia y a cada profesor.
+
+1. Crea un Proyecto llamado `Studium`. Pega el contenido de `modelli/Istruzioni progetto.md` en Configuración del Proyecto > General (ocupa menos de 12.000 caracteres; el límite es 16.000). No se copia a la bóveda. Activa la memoria del Proyecto.
+2. Lanza el thread local con `claude remote-control` en la carpeta de la bóveda (ver arriba). Para que un thread sin supervisión no se quede esperando una aprobación, preaprueba las herramientas en tu sesión local con tus propios ajustes; Studium nunca escribe en `.claude/`.
+3. **Perfil del docente**: Ariel lo completa en cada clase con observaciones académicas (énfasis, terminología, cómo evalúa, indicios de examen, preguntas en el aula), siempre con cita y referencia. Para rellenarlo con clases ya procesadas: «Ariel profilo SIGLA» (también vale `perfil`; o `/studium:ariel profilo SIGLA`; sin reprocesar clases, sin Inbox y sin Notion).
+4. **Registrar sesiones**: «Sofia, registra la sesión …» (también vale «registra la sessione») guarda en `4 - Studio/_Sofia/Profilo di studio.md` los puntos débiles, el historial de sesiones (resultados autoevaluados en el chat) y tus preferencias del tutor.
+5. **Dossiers**: «Sofia, dossier» (o «Sofia, dossier SIGLA») genera `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` por materia y `Dossier - Studio.md` global, con la línea `Aggiornato: AAAA-MM-GG`. Sube la carpeta `Dossier/` al Contexto del Proyecto con Reemplazar. Los dossiers se guardan en la nube de claude.ai y las materias privadas (`$MATERIE_PRIVATE`) quedan excluidas. Son derivados: la fuente sigue siendo la ficha, el nodo y el perfil de estudio. Si ya existe la carpeta `Dossier/`, «Sofia, rutina» los actualiza al final.
+6. Un solo thread que escriba a la vez.
+
+Tres cosas que probar antes de fiarte: que el coordinador lea el Contexto, que `/studium:sofia` se active en un thread y que los permisos no bloqueen un thread sin supervisión.
 
 ## Herramientas en el ordenador
 

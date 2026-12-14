@@ -20,6 +20,7 @@ Ricevi dall'orchestratore il **modo**: `verifica` (controlli 1–5 e 7: non camb
 - **Conversione di prova**: MarkItDown legge il PDF di `modelli/prova/`.
 - **Notion per API** (solo con `$NOTION_ATTIVO` = 1; con 0 lo script stampa una riga «○ Notion disattivato»): la credenziale esiste nel portachiavi del sistema (Gestore credenziali di Windows · Portachiavi di macOS · `secret-tool` su Linux) e Notion la accetta (lo script non mostra mai il token).
 - **CLAUDE.md del vault** (informativo): riga «CLAUDE.md del vault» ✔ se esiste `<vault>/CLAUDE.md`, ○ se manca (va bene: è facoltativo; rimedio «configura Studium» lo crea dal modello).
+- **Profilo di studio** (informativo): riga «Profilo di studio» ✔ se esiste `4 - Studio/_Sofia/Profilo di studio.md`, ○ se manca (va bene: Sofia lo crea dal modello al primo uso). Nessuna domanda.
 Un file del vault che manca e ha un modello in `$MODELLI` (template, `.base`): il rimedio è «copiare `modelli/<file>` in `3 - Estructura/…`» (`.base`, Glossario, Nodo Materia) oppure, per «Nota Académica» e «Nota Lingua», crearli con `lingua.py modello` nella lingua del materiale, non con copia (lo fa l'utente o l'orchestratore con il suo sì: tu no).
 
 ## 3. Google Calendar
@@ -69,4 +70,4 @@ Se un connettore non ha funzionato, la sua riga resta «—».
  "prova": {"fatta": false, "pagina": "", "confronto": "", "cancellata": false},
  "da_chiedere": [], "problemi": []}
 ```
-Una riga della tabella per: Vault · Parametri · Lingue · Strumenti · Lingue OCR · Conversione MarkItDown · Google Calendar · Notion (connettore) · Schema del data source · Materie e Nodi · Notion per API · Prova di andata e ritorno · Registro per Eco · CLAUDE.md del vault.
+Una riga della tabella per: Vault · Parametri · Lingue · Strumenti · Lingue OCR · Conversione MarkItDown · Google Calendar · Notion (connettore) · Schema del data source · Materie e Nodi · Notion per API · Prova di andata e ritorno · Registro per Eco · CLAUDE.md del vault · Profilo di studio.

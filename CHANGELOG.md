@@ -2,6 +2,21 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.5.0 — 2026-12-14
+
+Studium como Proyecto de Claude Code: tutor de estudio que se adapta a cada materia y a cada profesor. Todo es compatible con versiones anteriores: sin los campos o archivos nuevos, el comportamiento es el de la 1.4.0.
+
+- **Perfil del docente en el Nodo**: «Profilo del corso» añade cinco campos opcionales (**Enfasi e ripetizioni**, **Terminologia propria**, **Come valuta**, **Indizi d'esame**, **Domande in aula**), con citas literales y referencia (`SIGLA - NN`; lo inferido, «non confermato»). Solo observaciones académicas: nada sobre carácter, vida privada o salud, y los compañeros aparecen como «uno studente».
+- **Ariel rellena el perfil en cada clase**: A3 escribe `osservazioni_docente.md` con las observaciones nuevas y A5 las fusiona en el Nodo sin borrar ni reescribir lo existente (añade y elimina duplicados). La respuesta de A5 incluye `osservazioni_docente`.
+- **«Ariel profilo SIGLA»** (también `/studium:ariel profilo SIGLA`): reconstruye el perfil del docente desde las clases ya procesadas, sin reprocesarlas, sin Inbox y sin Notion. Trabaja en su propia subcarpeta y no toca un lote abierto. Las citas son literales (regla de la cita verbatim) y se descartan o deduplican los elementos no académicos.
+- **Perfil de estudio**: nueva plantilla `modelli/Profilo di studio.md` (`4 - Studio/_Sofia/Profilo di studio.md`), con «Punti deboli», «Storico sessioni» y «Preferenze del tutor». Sofía la crea si falta y lo dice.
+- **Sofía F8 · Registra sessione**: «Sofia, registra la sesión …» actualiza puntos débiles, historial y preferencias; resultados «autovalutati in chat»; «superato» tras dos aciertos en días distintos, con columna «Successi (date)»; el historial no se borra, se compacta.
+- **Sofía F7 · Dossier**: «Sofia, dossier [SIGLA]» genera `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` y `Dossier - Studio.md`, con `Aggiornato: AAAA-MM-GG`, autocontenidos y sin enlaces de wiki; excluye las materias de `$MATERIE_PRIVATE` (filtra todo el dossier global, no solo su lista de materias). Paso final opcional de «Routine dopo Ariel» si ya existe la carpeta `Dossier/`.
+- **Ficha de la materia**: el «Profilo d'esame» (F3) incluye «Profilo del docente», sintetizado desde el Nodo y «provvisorio» con pocas clases. Explicaciones (S1) y repasos/quiz (S2) usan el perfil solo para formato, nivel de detalle y criterios de evaluación; los indicios de examen son orientativos. Sofía lee los «Punti deboli» activos para priorizar y el planificador (S4) los usa también.
+- **Instrucciones del Proyecto**: nueva plantilla `modelli/Istruzioni progetto.md` para pegar en Configuración del Proyecto > General (no se copia a la bóveda). `modelli/CLAUDE.vault.md`: en un Proyecto Studium, el coordinador delega con prompts que empiezan por `/studium:sofia …` o `/studium:ariel …`.
+- **Configuración**: fila informativa «Profilo di studio» (✔ presente / ○ ausente: Sofía lo crea al primer uso), sin preguntas nuevas.
+- **Documentación**: nueva sección «Studium como Proyecto: el tutor de estudio» en el README y en el Manual; versión 1.5.0 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
+
 ## 1.4.0 — 2026-12-14
 
 Preparada para los Proyectos de Claude Code (beta) y para varias bóvedas en el mismo ordenador.

@@ -1,12 +1,12 @@
 # Studium — Manual de instalación, configuración y uso
 
-Versión del plugin: **1.4.0** · Fecha del manual: 14/12/2026
+Versión del plugin: **1.5.0** · Fecha del manual: 14/12/2026
 
 ---
 
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
-- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.4.0. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
+- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.5.0. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
 - **Estado de distribución**: Studium es software libre (GNU AGPL 3.0 o posterior) y gratuito. El repositorio `Giraldov/Studium` de GitHub es público: se puede enlazar como página de descarga (<https://github.com/Giraldov/Studium>) y la última versión está en sus *releases*. Las aportaciones para el mantenimiento son voluntarias (PayPal, enlace en el README).
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
@@ -178,6 +178,7 @@ Escribe **«Sofía»** seguido de lo que necesitas. Ejemplos:
 | «Sofía, verifica las dudas de HIS101 - 06» | Revisión de cada punto «Por verificar» con tus materiales y fuentes verificables |
 | «Sofía, plan de estudio hasta el examen del 15/12» | Plan por días según tus clases del calendario |
 | «Sofía, analiza Gn 1,1 palabra por palabra» · «mazo de Anki del vocabulario» | Análisis de textos en latín, griego o hebreo; mazos `.apkg` para Anki |
+| «Sofía, dossier» · «Sofía, registra la sesión …» | Dossiers para el Proyecto y registro de sesiones (ver sección 9) |
 | «Sofía, rutina» | Después de Ariel: pone al día las fichas de las materias, flashcards de las clases nuevas, dudas y plan de la semana |
 
 Sofía escribe solo en `4 - Studio/`, con un índice por materia (`🎓 Studio - SIGLA`) y uno general (`🎓 Studio`). Nunca modifica tus apuntes ni publica en Notion. Todo lo que genera lleva una línea que recuerda que es material por revisar, y las soluciones propuestas se marcan como «propuesta por verificar».
@@ -233,6 +234,19 @@ Eso lo deja en `.claude/settings.local.json` (no se sube a git). Con `--scope pr
 - Studium busca la bóveda en este orden: variable `STUDIUM_VAULT`, la carpeta de la sesión y sus superiores, y `~/.studium/vault`. Si `STUDIUM_VAULT` apunta a una bóveda distinta de la de la carpeta, avisa y usa `STUDIUM_VAULT`: quítala o abre la sesión en la bóveda correcta.
 - Si abres sesiones desde fuera de la bóveda, «configura Studium» puede fijar la bóveda para esa carpeta en `.claude/settings.local.json` (`env.STUDIUM_VAULT`; vale para las sesiones nuevas).
 - La ejecución de Ariel y sus pendientes de Notion van separados por bóveda. Si hay una ejecución abierta de otra bóveda, Ariel te lo dice y se detiene sin borrarla: retómala desde esa bóveda o usa otra carpeta de trabajo (`LAVORO`) en `Parametri.md`. Las configuraciones nuevas proponen una carpeta de trabajo propia por bóveda.
+
+**Studium como Proyecto: el tutor de estudio**
+
+Puedes crear un Proyecto llamado **Studium** cuya conversación coordinadora sea tu tutor personal. El tutor no ve la bóveda: obtiene el conocimiento de los threads locales (Sofía y Ariel) y de los **dossiers** con fecha que subes al Contexto del Proyecto, y se adapta a cada materia y a cada profesor.
+
+1. Crea el Proyecto `Studium` y pega el contenido de `modelli/Istruzioni progetto.md` en Configuración del Proyecto > General (menos de 12.000 caracteres; el límite es 16.000). No se copia a la bóveda. Activa la memoria del Proyecto.
+2. Lanza el thread local con `claude remote-control` en la carpeta de la bóveda. Para que un thread sin supervisión no espere una aprobación, preaprueba las herramientas en tu sesión local con tus propios ajustes: Studium nunca escribe en `.claude/`.
+3. **Perfil del docente**: Ariel lo completa en cada clase (énfasis y repeticiones, terminología propia, cómo evalúa, indicios de examen, preguntas en el aula), con cita literal y referencia (`SIGLA - NN`); lo inferido sin cita se marca «non confermato». Solo observaciones académicas: nada sobre carácter, vida privada o salud, y los compañeros aparecen como «uno studente». Para rellenarlo con clases ya procesadas, di «Ariel profilo SIGLA» (también vale `perfil`; o `/studium:ariel profilo SIGLA`; no reprocesa clases ni usa el Inbox ni Notion; si las transcripciones no se conservaron, trabaja con los apuntes y lo dice).
+4. **Registrar sesiones**: «Sofia, registra la sesión …» (también vale «registra la sessione») actualiza `4 - Studio/_Sofia/Profilo di studio.md` (plantilla `modelli/Profilo di studio.md`): puntos débiles, historial de sesiones y preferencias del tutor. Los resultados son autoevaluados en el chat; un punto débil pasa a «superado» tras dos aciertos en días distintos.
+5. **Dossiers**: «Sofia, dossier» (o «Sofia, dossier SIGLA») crea `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` por materia y `Dossier - Studio.md` global, con `Aggiornato: AAAA-MM-GG` tras el título, en texto plano y autocontenidos. Sube la carpeta `Dossier/` al Contexto del Proyecto con Reemplazar; Sofía te recuerda que va a la nube de claude.ai. Las materias privadas (`$MATERIE_PRIVATE`) se excluyen y ni se mencionan. Son derivados: la fuente sigue siendo la ficha de la materia, el nodo y el perfil de estudio. Si la carpeta `Dossier/` ya existe, «Sofia, rutina» los actualiza como último paso.
+6. Un solo thread que escriba en la bóveda a la vez.
+
+Tres cosas que conviene probar: que el coordinador lea el Contexto, que `/studium:sofia` y `/studium:ariel` se activen en un thread, y que los permisos no bloqueen un thread sin supervisión.
 
 ## 10. Privacidad y reglas
 
