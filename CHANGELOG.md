@@ -2,6 +2,15 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.5.1 — 2026-12-15
+
+Corrección de «configura Studium».
+
+- **`verifica_ambiente.sh`** imprime ahora, en la sección «Vault», las filas informativas «CLAUDE.md del vault» y «Profilo di studio» (✔ presente / ○ ausente). Las instrucciones del agente de configuración ya las atribuían al script, pero el script no las comprobaba, así que el agente tenía que deducirlas.
+- **`skills/configura/SKILL.md`**: eliminado el párrafo «Profilo di studio (informativo)», que estaba duplicado.
+- **«Sponsor this project»**: `.github/FUNDING.yml` añade `github: Giraldov` (botón de GitHub Sponsors) junto al enlace de PayPal.
+- Versión 1.5.1 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
+
 ## 1.5.0 — 2026-12-14
 
 Studium como Proyecto de Claude Code: tutor de estudio que se adapta a cada materia y a cada profesor. Todo es compatible con versiones anteriores: sin los campos o archivos nuevos, el comportamiento es el de la 1.4.0.

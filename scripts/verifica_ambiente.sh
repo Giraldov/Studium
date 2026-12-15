@@ -40,6 +40,9 @@ for m in "$V/1 - Raw Notes/Materias"/*/; do
   if ls "$m"🎲\ Nodo\ -\ *.md >/dev/null 2>&1; then nodi=$((nodi+1)); else senza+=("$(basename "$m")"); fi
 done
 [ ${#senza[@]} -eq 0 ] && ok "Nodo in ogni materia ($nodi)" || op "materie senza Nodo: ${senza[*]}" "lo crea Ariel (A5) alla prima lezione"
+# Informativi (○ va bene): CLAUDE.md del vault e Profilo di studio di Sofia.
+[ -f "$V/CLAUDE.md" ] && ok "CLAUDE.md del vault" || op "CLAUDE.md del vault" "facoltativo: «configura Studium» lo crea dal modello"
+[ -f "$V/4 - Studio/_Sofia/Profilo di studio.md" ] && ok "Profilo di studio" || op "Profilo di studio" "va bene: Sofia lo crea dal modello al primo uso"
 
 echo "== Parametri.md =="
 obbl="UTENTE CALENDARIO_NOME CALENDARIO_ID INIZIO_SEMESTRE"
