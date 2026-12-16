@@ -29,7 +29,7 @@ tags: [studio/profilo]
 - 
 
 ## Punti deboli
-<!-- Li aggiorna Sofia con «Registra sessione». Esiti autovalutati in chat. Stato: attivo | superato (dopo due successi in giorni diversi, registrati in «Successi (date)»; un nuovo fallimento li azzera e lo stato torna attivo). Mai cancellare righe. -->
+<!-- Li aggiorna Sofia con «Registra sessione». Esiti autovalutati in chat. Stato: attivo | superato (dopo tre successi in giorni diversi, registrati in «Successi (date)»; un nuovo fallimento li azzera e lo stato torna attivo). Mai cancellare righe. -->
 | Tema | Materia | Dal | Ultimo esito | Successi (date) | Stato |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |

@@ -2,6 +2,15 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.6.1 — 2026-12-16
+
+Privacidad de los dossiers y del registro de sesiones, y repaso a 7 días. Compatible con la 1.6.0: sin cambios de formato en la bóveda; los puntos débiles ya superados se conservan. Para activarlo, vuelve a pegar `modelli/Istruzioni progetto.md` en Configuración del Proyecto > General (sustituye el texto anterior), regenera los dossiers con «Sofia, dossier» y vuelve a subir la carpeta `Dossier/` con Reemplazar.
+
+- **Sofía F7 · Dossier**: el filtro de `$MATERIE_PRIVATE` vale para cualquier línea de cualquier sección de todos los dossiers (antes, en los dossiers por materia, solo para sesiones y puntos débiles); Sofía relee los archivos antes de terminar y dice cuántas líneas ha omitido. Las «Preferenze del tutor» y las prioridades sin materia ya no se omiten del dossier global. Al copiar sesiones, puntos débiles y preferencias omite el contenido no académico que hubiera en el perfil de estudio y avisa.
+- **Sofía F8 · Registra sesión**: tema, siguiente paso y preferencias se anotan solo en términos académicos; si la sesión menciona motivos personales (salud, ánimo, familia, otras personas), Sofía guarda la parte de estudio, omite el resto y lo dice. Un punto débil pasa a «superato» con el tercer acierto en días distintos (antes, con el segundo).
+- **Instrucciones del Proyecto**: tras dos aciertos, el tutor propone el repaso a los 7 días antes de dar el punto por superado.
+- **Documentación**: Manual §9 y §12 («Materias privadas»); versión 1.6.1 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
+
 ## 1.6.0 — 2026-12-16
 
 Tutor proactivo en el Proyecto Studium. Compatible con la 1.5.1: sin dossier, o con uno anterior, el tutor pregunta lo que no sabe; sin cambios de formato en la bóveda. Para activarlo, vuelve a pegar `modelli/Istruzioni progetto.md` en Configuración del Proyecto > General (sustituye el texto anterior), regenera los dossiers con «Sofia, dossier» y vuelve a subirlos al Contexto del Proyecto.

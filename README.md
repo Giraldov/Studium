@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.0-informational.svg" alt="Versión 1.6.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.1-informational.svg" alt="Versión 1.6.1">
   <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
 </p>
 
