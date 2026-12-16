@@ -2,6 +2,15 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.6.0 — 2026-12-16
+
+Tutor proactivo en el Proyecto Studium. Compatible con la 1.5.1: sin dossier, o con uno anterior, el tutor pregunta lo que no sabe; sin cambios de formato en la bóveda. Para activarlo, vuelve a pegar `modelli/Istruzioni progetto.md` en Configuración del Proyecto > General (sustituye el texto anterior), regenera los dossiers con «Sofia, dossier» y vuelve a subirlos al Contexto del Proyecto.
+
+- **Instrucciones del Proyecto** (`modelli/Istruzioni progetto.md`): si no llegas con una petición concreta, el tutor abre con un radar breve (repasos que vencen, examen más cercano, siguiente paso de la última sesión) y dice de qué fecha es el dossier; si llegas con una petición concreta, al terminar añade como mucho una línea con lo más próximo; cierra con un siguiente paso pequeño y su fecha, que te propone apuntar en tu calendario, porque no puede avisarte. El espaciado sigue el plan de Sofía (1, 3 y 7 días); para cada punto débil activo, el siguiente repaso se cuenta desde la fecha de su último resultado: al día siguiente tras un fallo y a los 3 días tras un acierto. Retoma sin reproches, sin rachas ni puntos, y respeta «sin recordatorios».
+- **Sofía F7 · Dossier**: «Punti deboli» con las fechas del último resultado y de los aciertos, y nueva sección «Ultime sessioni» (las últimas 3 por materia y 5 en el global, con «cosa tocca dopo»). En todos los dossiers se omite también una sesión o un punto débil que nombre una materia privada.
+- **Sofía F8 · Registra sesión**: anota también los aciertos de un punto débil activo (fecha en «Successi (date)»), que el tutor usa para calcular el siguiente repaso.
+- **Documentación**: README y Manual §9; versión 1.6.0 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
+
 ## 1.5.1 — 2026-12-15
 
 Corrección de «configura Studium».
