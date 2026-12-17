@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.1-informational.svg" alt="Versión 1.6.1">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.2-informational.svg" alt="Versión 1.6.2">
   <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
 </p>
 
@@ -154,8 +154,8 @@ Puedes crear un Proyecto de Claude Code llamado **Studium** cuya conversación c
 1. Crea un Proyecto llamado `Studium`. Pega el contenido de `modelli/Istruzioni progetto.md` en Configuración del Proyecto > General (ocupa menos de 12.000 caracteres; el límite es 16.000). No se copia a la bóveda. Activa la memoria del Proyecto.
 2. Lanza el thread local con `claude remote-control` en la carpeta de la bóveda (ver arriba). Para que un thread sin supervisión no se quede esperando una aprobación, preaprueba las herramientas en tu sesión local con tus propios ajustes; Studium nunca escribe en `.claude/`.
 3. **Perfil del docente**: Ariel lo completa en cada clase con observaciones académicas (énfasis, terminología, cómo evalúa, indicios de examen, preguntas en el aula), siempre con cita y referencia. Para rellenarlo con clases ya procesadas: «Ariel profilo SIGLA» (también vale `perfil`; o `/studium:ariel profilo SIGLA`; sin reprocesar clases, sin Inbox y sin Notion).
-4. **Registrar sesiones**: «Sofia, registra la sesión …» (también vale «registra la sessione») guarda en `4 - Studio/_Sofia/Profilo di studio.md` los puntos débiles, el historial de sesiones (resultados autoevaluados en el chat) y tus preferencias del tutor.
-5. **Dossiers**: «Sofia, dossier» (o «Sofia, dossier SIGLA») genera `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` por materia y `Dossier - Studio.md` global, con la línea `Aggiornato: AAAA-MM-GG`. Incluyen las fechas de los puntos débiles y las últimas sesiones, para que el tutor, cuando le escribes, te proponga qué toca repasar. Sube la carpeta `Dossier/` al Contexto del Proyecto con Reemplazar. Los dossiers se guardan en la nube de claude.ai y las materias privadas (`$MATERIE_PRIVATE`) quedan excluidas. Son derivados: la fuente sigue siendo la ficha, el nodo y el perfil de estudio. Si ya existe la carpeta `Dossier/`, «Sofia, rutina» los actualiza al final.
+4. **Registrar sesiones**: «Sofia, registra la sesión …» (también vale «registra la sessione») guarda en `4 - Studio/_Sofia/Profilo di studio.md` los puntos débiles, el historial de sesiones (resultados autoevaluados en el chat) y tus preferencias del tutor. Sofía solo anota lo académico: si mencionas motivos personales (salud, ánimo, familia, otras personas), guarda la parte de estudio, omite el resto y te lo dice, porque estos datos pasan a los dossiers y van a la nube de claude.ai. Un punto débil pasa a «superato» con el tercer acierto en días distintos (un fallo reinicia la cuenta).
+5. **Dossiers**: «Sofia, dossier» (o «Sofia, dossier SIGLA») genera `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` por materia y `Dossier - Studio.md` global, con la línea `Aggiornato: AAAA-MM-GG`. Incluyen las fechas de los puntos débiles y las últimas sesiones, para que el tutor, cuando le escribes, te proponga qué toca repasar. Sube la carpeta `Dossier/` al Contexto del Proyecto con Reemplazar. Los dossiers se guardan en la nube de claude.ai y las materias privadas (`MATERIE_PRIVATE`) quedan excluidas. Son derivados: la fuente sigue siendo la ficha, el nodo y el perfil de estudio. Si ya existe la carpeta `Dossier/`, «Sofia, rutina» los actualiza al final.
 6. Un solo thread que escriba a la vez.
 
 Tres cosas que probar antes de fiarte: que el coordinador lea el Contexto, que `/studium:sofia` se active en un thread y que los permisos no bloqueen un thread sin supervisión.
