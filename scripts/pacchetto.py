@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Crea studium.zip con i file versionati (git ls-files) piu' i nuovi non ignorati
-(git ls-files --others --exclude-standard). Esclude studium.zip. Stampa file e dimensione.
+(git ls-files --others --exclude-standard). Esclude studium.zip e la cartella .codex/ (configurazione locale di Codex). Stampa file e dimensione.
 
 Uso: pacchetto.py [--out PERCORSO.zip]   (default: <radice del repo>/studium.zip)"""
 import argparse, os, subprocess, sys, zipfile
@@ -28,7 +28,7 @@ def main():
         return 2
     visti, file = set(), []
     for p in elenco:
-        if p in visti or os.path.basename(p) == "studium.zip":
+        if p in visti or os.path.basename(p) == "studium.zip" or p.startswith(".codex/"):
             continue
         visti.add(p)
         if os.path.isfile(os.path.join(RADICE, p)):  # salta i cancellati non ancora registrati

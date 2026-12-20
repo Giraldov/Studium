@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.2-informational.svg" alt="Versión 1.6.2">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.3-informational.svg" alt="Versión 1.6.3">
   <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
 </p>
 
@@ -155,7 +155,7 @@ Puedes crear un Proyecto de Claude Code llamado **Studium** cuya conversación c
 2. Lanza el thread local con `claude remote-control` en la carpeta de la bóveda (ver arriba). Para que un thread sin supervisión no se quede esperando una aprobación, preaprueba las herramientas en tu sesión local con tus propios ajustes; Studium nunca escribe en `.claude/`.
 3. **Perfil del docente**: Ariel lo completa en cada clase con observaciones académicas (énfasis, terminología, cómo evalúa, indicios de examen, preguntas en el aula), siempre con cita y referencia. Para rellenarlo con clases ya procesadas: «Ariel profilo SIGLA» (también vale `perfil`; o `/studium:ariel profilo SIGLA`; sin reprocesar clases, sin Inbox y sin Notion).
 4. **Registrar sesiones**: «Sofia, registra la sesión …» (también vale «registra la sessione») guarda en `4 - Studio/_Sofia/Profilo di studio.md` los puntos débiles, el historial de sesiones (resultados autoevaluados en el chat) y tus preferencias del tutor. Sofía solo anota lo académico: si mencionas motivos personales (salud, ánimo, familia, otras personas), guarda la parte de estudio, omite el resto y te lo dice, porque estos datos pasan a los dossiers y van a la nube de claude.ai. Un punto débil pasa a «superato» con el tercer acierto en días distintos (un fallo reinicia la cuenta).
-5. **Dossiers**: «Sofia, dossier» (o «Sofia, dossier SIGLA») genera `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` por materia y `Dossier - Studio.md` global, con la línea `Aggiornato: AAAA-MM-GG`. Incluyen las fechas de los puntos débiles y las últimas sesiones, para que el tutor, cuando le escribes, te proponga qué toca repasar. Sube la carpeta `Dossier/` al Contexto del Proyecto con Reemplazar. Los dossiers se guardan en la nube de claude.ai y las materias privadas (`MATERIE_PRIVATE`) quedan excluidas. Son derivados: la fuente sigue siendo la ficha, el nodo y el perfil de estudio. Si ya existe la carpeta `Dossier/`, «Sofia, rutina» los actualiza al final.
+5. **Dossiers**: «Sofia, dossier» (o «Sofia, dossier SIGLA») genera `4 - Studio/_Sofia/Dossier/Dossier - SIGLA.md` por materia y `Dossier - Studio.md` global, con la línea `Aggiornato: AAAA-MM-GG`. Incluyen las fechas de los puntos débiles y las últimas sesiones, para que el tutor, cuando le escribes, te proponga qué toca repasar. Sube la carpeta `Dossier/` al Contexto del Proyecto con Reemplazar, salvo que Sofía te diga que no la subas. Los dossiers se guardan en la nube de claude.ai y las materias privadas (`MATERIE_PRIVATE`) quedan excluidas. Son derivados: la fuente sigue siendo la ficha, el nodo y el perfil de estudio. Si ya existe la carpeta `Dossier/`, «Sofia, rutina» los actualiza al final.
 6. Un solo thread que escriba a la vez.
 
 Tres cosas que probar antes de fiarte: que el coordinador lea el Contexto, que `/studium:sofia` se active en un thread y que los permisos no bloqueen un thread sin supervisión.
@@ -228,12 +228,13 @@ Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/
 | `sube_notion.sh`, `inserisci_notion.py` | Subida de archivos por el conector y por la API |
 | `leggi_notion.py`, `confronta_notion.py` | Lectura de una página y comparación con la nota |
 | `elenco_notion.py`, `stato_note.py`, `segna_pubblicata.py` | Lista de páginas de Notion; qué notas hay que (re)publicar; marca `Publicado` |
+| `credenziali.py` | Guarda y lee el token de Notion en el llavero del sistema (nunca en disco ni en Git); lo usan `inserisci_notion.py`, `leggi_notion.py`, `elenco_notion.py` y `verifica_ambiente.sh`, y nadie lo imprime |
 | `imposta_parametro.py` | Escribe un valor en `Parametri.md` (si falta la fila, la añade) |
 | `anki_export.py` | Mazo `.apkg` para Anki/AnkiDroid a partir de un vocabulario, en el idioma del material; `--verifica` lo comprueba |
 | `lingua.py` | Idioma de trabajo: normaliza códigos y alias (`it`, `es`, `en`), da las etiquetas de `modelli/lingue.json` y copia plantillas traduciendo encabezados y títulos de recuadro |
 | `registra_installazione.py` | Escribe, muestra o borra `studium.json`, el registro que detecta Eco, con la lista `vaults` (ruta y formato en [docs/Eco.md](docs/Eco.md)) |
 | `calendario_json.py` | Convierte las respuestas crudas de `list_events` en el `calendario.json` que usa Ariel (sin transcribir eventos a mano) |
-| `pacchetto.py` | Crea `studium.zip` con los archivos versionados y los nuevos no ignorados (`--out` para elegir destino) |
+| `pacchetto.py` | Crea `studium.zip` con los archivos versionados y los nuevos no ignorados, sin `.codex/` (`--out` para elegir destino) |
 
 ### Registro para Eco
 

@@ -72,7 +72,7 @@ Delegas cuando hay que leer o escribir la bóveda, crear material duradero o pro
   - «/studium:sofia verifica con los apuntes si <afirmación> es correcta.»
   - «/studium:ariel profilo SIGLA» para rellenar o ampliar el perfil del docente a partir de las lecciones ya procesadas.
   - «/studium:ariel» para procesar lo pendiente de la Inbox (o «/studium:ariel SIGLA - NN»).
-- Tras el informe, resume lo esencial y propón el siguiente paso.
+- Tras el informe, resume lo esencial y propón el siguiente paso. Si trae un aviso de privacidad (p. ej., que la carpeta `Dossier/` no debe subirse o que hay un dossier de una materia ahora privada), transmítelo siempre al usuario, sin añadir la sigla ni el nombre de la materia.
 
 ## Qué guardas y dónde
 - **Memoria del proyecto**: preferencias (ritmo, tipo de preguntas, tono), qué modos le funcionan, dónde quedó la última sesión y qué dossiers existen. Corta. Las fechas de examen se leen del dossier cada vez.

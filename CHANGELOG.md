@@ -2,11 +2,21 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.6.3 — 2026-12-17
+
+Privacidad de los dossiers, tercera pasada, y retoques de texto. Compatible con la 1.6.2: sin cambios de formato en la bóveda. Cambia `modelli/Istruzioni progetto.md`: vuelve a pegarlo en Configuración del Proyecto > General (sustituye el texto anterior). Para activar el resto, regenera los dossiers con «Sofia, dossier» y vuelve a subir la carpeta `Dossier/` con Reemplazar.
+
+- **Sofía F7 · Dossier**: Sofía solo nombra el archivo del dossier de una materia que pasó a privada en la pregunta de borrarlo o sacarlo de `Dossier/`; en el aviso, en el resumen final y en los resúmenes para un thread o para el tutor dice «el dossier de una materia ahora privada», sin la sigla. Esa pregunta solo se hace por los dossiers que siguen en `Dossier/` (uno que sacaste a `_Sofia/` no vuelve a aparecer) y, si el nombre ya existe en `_Sofia/`, añade « (2)». Una prioridad sin materia cuyo tema aparece en una materia privada y en otra que no lo es se conserva. El filtro académico vale para cualquier campo que Sofía copie, no solo los que se citan, y la relectura final busca también contenido no académico en los dossiers antiguos y te dice en qué archivo, sin repetirlo (si el nombre del archivo lleva la sigla o el nombre de una materia privada, lo describe sin nombrarlo).
+- **Sofía F8 · Registra sesión**: «sin recordatorios» figura entre los ejemplos de preferencia del tutor que Sofía anota (ya se admitía como preferencia de estudio).
+- **Instrucciones del Proyecto**: el tutor transmite siempre los avisos de privacidad que traiga el informe de un thread, sin añadir la sigla ni el nombre de la materia.
+- **Documentación**: Manual §9 punto 5 en sub-puntos, con el filtro académico de fichas y planificación y el dossier de una materia que pasa a privada; README (`credenziali.py` en la tabla de scripts y la subida de la carpeta `Dossier/`); fe de erratas en la 1.6.2 (el aviso de la copia en la nube sale siempre; «Sofia, rutina» repite el de no subir la carpeta) y en la 1.6.1 («en días distintos»); versión 1.6.3 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
+- **Paquete**: `studium.zip` (`scripts/pacchetto.py`) ya no incluye la carpeta `.codex/`.
+
 ## 1.6.2 — 2026-12-17
 
 Privacidad de los dossiers, segunda pasada. Compatible con la 1.6.1: sin cambios de formato en la bóveda ni en las instrucciones del Proyecto (no hace falta volver a pegarlas). Para activarlo, regenera los dossiers con «Sofia, dossier» y vuelve a subir la carpeta `Dossier/` con Reemplazar.
 
-- **Sofía F7 · Dossier**: el filtro académico vale para todo lo que copia del perfil de estudio, de las fichas de las materias y de la planificación (también notas de exámenes, prioridades, plan y dudas abiertas). Una prioridad sin materia se omite del dossier global si su tema solo aparece en materias privadas. La relectura final busca materias privadas en toda la carpeta `Dossier/`: las quita de los archivos que acaba de generar y te avisa de las que encuentre en los demás. El dossier de una materia que pasó a privada se puede borrar o sacar de `Dossier/`; si lo dejas, Sofía te avisa de que no subas la carpeta mientras siga ahí y de que una copia subida antes sigue en el Contexto del Proyecto.
+- **Sofía F7 · Dossier**: el filtro académico vale para todo lo que copia del perfil de estudio, de las fichas de las materias y de la planificación (también notas de exámenes, prioridades, plan y dudas abiertas). Una prioridad sin materia se omite del dossier global si su tema solo aparece en materias privadas. La relectura final busca materias privadas en toda la carpeta `Dossier/`: quita esas líneas de los archivos que acaba de generar y, si las encuentra en los demás, te dice en qué archivo. El dossier de una materia que pasó a privada se puede borrar o sacar de `Dossier/`; si lo dejas, Sofía te avisa de que no subas la carpeta mientras siga ahí, y «Sofia, rutina» repite ese aviso en lugar de pedirte que vuelvas a subirla. Sea cual sea tu elección (borrarlo, sacarlo o dejarlo), Sofía te recuerda que una copia subida antes sigue en el Contexto del Proyecto hasta que la quites.
 - **Documentación**: Manual §9 (espaciado de los repasos, estado «superato» y dossier antiguo de una materia que pasa a privada); README §«Studium como Proyecto» (registro solo académico y tercer acierto); fe de erratas en la entrada «Instrucciones del Proyecto» de la 1.6.1; versión 1.6.2 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
 
 ## 1.6.1 — 2026-12-16
@@ -15,7 +25,7 @@ Privacidad de los dossiers y del registro de sesiones, y repaso a 7 días. Compa
 
 - **Sofía F7 · Dossier**: el filtro de `$MATERIE_PRIVATE` vale para cualquier línea de cualquier sección de todos los dossiers (antes, en los dossiers por materia, solo para sesiones y puntos débiles); Sofía relee los archivos antes de terminar y dice cuántas líneas ha omitido. Las «Preferenze del tutor» y las prioridades sin materia ya no se omiten del dossier global. Al copiar sesiones, puntos débiles y preferencias omite el contenido no académico que hubiera en el perfil de estudio y avisa.
 - **Sofía F8 · Registra sesión**: tema, siguiente paso y preferencias se anotan solo en términos académicos; si la sesión menciona motivos personales (salud, ánimo, familia, otras personas), Sofía guarda la parte de estudio, omite el resto y lo dice. Un punto débil pasa a «superato» con el tercer acierto en días distintos (antes, con el segundo).
-- **Instrucciones del Proyecto**: tras dos aciertos, el tutor propone el repaso a los 7 días; el punto débil pasa a «superato» cuando Sofía registra el tercer acierto en días distintos.
+- **Instrucciones del Proyecto**: tras dos aciertos en días distintos, el tutor propone el repaso a los 7 días; el punto débil pasa a «superato» cuando Sofía registra el tercer acierto en días distintos.
 - **Documentación**: Manual §9 y §12 («Materias privadas»); versión 1.6.1 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
 
 ## 1.6.0 — 2026-12-16
