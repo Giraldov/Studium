@@ -84,8 +84,8 @@ Los campos nuevos se añaden sin cambiar `versione_formato`: Eco debe ignorar lo
   "versione_formato": 1,
   "aggiornato": "2026-11-24T10:15:00+01:00",
   "studium": {
-    "versione": "1.6.3",
-    "radice_plugin": "C:/Users/ana/.claude/plugins/cache/giraldov/studium/1.6.3",
+    "versione": "1.7.0",
+    "radice_plugin": "C:/Users/ana/.claude/plugins/cache/giraldov/studium/1.7.0",
     "comandi": {"ariel": "/studium:ariel", "sofia": "/studium:sofia", "configura": "/studium:configura"}
   },
   "sistema": "windows",

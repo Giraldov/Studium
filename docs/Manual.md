@@ -1,12 +1,12 @@
 # Studium — Manual de instalación, configuración y uso
 
-Versión del plugin: **1.6.3** · Fecha del manual: 17/12/2026
+Versión del plugin: **1.7.0** · Fecha del manual: 21/12/2026
 
 ---
 
 ## Notas para el asistente de Giraldov Web (no publicar esta sección)
 
-- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.6.3. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
+- **Fuente**: este archivo vive en el repositorio de Studium (`docs/Manual.md`) y describe la versión 1.7.0. Si la web se actualiza más tarde, compara con `CHANGELOG.md` del mismo repositorio.
 - **Estado de distribución**: Studium es software libre (GNU AGPL 3.0 o posterior) y gratuito. El repositorio `Giraldov/Studium` de GitHub es público: se puede enlazar como página de descarga (<https://github.com/Giraldov/Studium>) y la última versión está en sus *releases*. Las aportaciones para el mantenimiento son voluntarias (PayPal, enlace en el README).
 - **Precio**: el manual no habla de precio. Studium funciona con la cuenta de Claude del usuario y consume su plan; no inventes cifras ni planes concretos.
 - **Datos personales**: los ejemplos de este manual son ficticios (`HIS101`, «Historia de la Iglesia 1»…). No añadas nombres, rutas ni datos personales del autor.
@@ -129,6 +129,7 @@ Otras peticiones útiles:
 - «actualiza las dependencias de Studium»: busca versiones nuevas de las herramientas y actualiza con tu permiso.
 - «cambia el idioma de Studium».
 - «configura Studium notion»: activa o desactiva la publicación en Notion.
+- «configura Studium token»: activa la subida a Notion de los audios y de los archivos de más de 20 MiB (opcional; ver «Notion por API», más abajo).
 
 ### Trabajar sin Notion
 
@@ -136,20 +137,15 @@ Notion es opcional. Si en la configuración eliges «No, trabajar sin Notion», 
 
 ### Notion por API (una vez, opcional)
 
-Los audios originales y los archivos de más de 20 MB se suben a Notion con una integración propia:
+Los audios originales y los archivos de más de 20 MiB se suben a Notion con una integración propia. Es opcional: sin ella, los apuntes se publican igual, los audios quedan pendientes hasta que la actives y la configuración lo marca con ○, no con ✘.
 
-1. En Notion: Ajustes → Integraciones → crear una integración interna y compartir con ella la base de datos de apuntes y la página «Da eliminare».
-2. Guardar su token en el llavero del sistema, sin pasar por el chat.
-   - **Windows**, en una terminal (Git Bash) dentro de la carpeta `scripts` del plugin instalado (`%USERPROFILE%\.claude\plugins\cache\giraldov\studium\<versión>\scripts`):
-     ```bash
-     python -c "import getpass,credenziali as c; c.scrivi(c.NOME_NOTION, getpass.getpass('Token de Notion: '))"
-     ```
-   - **macOS** (lo pide sin mostrarlo):
-     ```bash
-     security add-generic-password -U -a Studium -s "Eco:notion-token" -w
-     ```
+Para activar la subida, di «configura Studium token» (o elige «Sí, guíame» cuando la configuración te lo pregunte). Claude te da un comando para ejecutar en una terminal aparte (en Windows, PowerShell, que encuentras en el menú Inicio, no Git Bash; en macOS, la app Terminal; en Linux, tu terminal). El script:
 
-El token nunca se escribe en un archivo ni se pega en la conversación. Sin él, los apuntes se publican igual y los audios quedan pendientes para la siguiente vez.
+1. Te explica cómo crear la integración: una integración interna en https://www.notion.so/profile/integrations, compartida en Notion con la base de datos de apuntes y con la página «Da eliminare».
+2. Te pide el token sin mostrarlo y lo prueba con Notion antes de guardarlo.
+3. Lo guarda en el llavero del sistema: Administrador de credenciales en Windows, Llavero en macOS y `secret-tool` en Linux (si falta, te dice qué paquete instalar).
+
+Cuando termines, Claude comprueba que funciona. Para cambiar o borrar más adelante el token guardado, di «configura Studium token» y pídeselo a Claude. El token nunca se escribe en un archivo ni se pega en la conversación.
 
 ## 6. Uso diario
 
@@ -272,7 +268,7 @@ Tres cosas que conviene probar: que el coordinador lea el Contexto, que `/studiu
 | Google Calendar ✘ | Activa el conector Google Calendar en claude.ai (Configuración → Conectores) con la misma cuenta de Claude Code y repite «configura Studium». Comprueba también el ID del calendario en `Parametri.md` |
 | Una clase grabada no se procesa | Le falta la transcripción en el Inbox: el audio espera ahí hasta que llegue |
 | Un PDF escaneado no se lee | Ariel te dice cómo pasarle el reconocimiento de texto (por ejemplo con Adobe Acrobat) y lo retoma después |
-| Los audios no aparecen en Notion | Falta el token de Notion por API (sección 5): los audios quedan pendientes y se suben en la siguiente ejecución |
+| Los audios no aparecen en Notion | Falta el token de Notion por API (opcional, sección 5) o Notion lo rechaza: los audios quedan pendientes y se suben en la primera ejecución después de guardarlo. Para activarlo o cambiarlo: «configura Studium token» |
 | Después de instalar herramientas en Windows siguen saliendo como «faltan» | Cierra y abre una sesión nueva de Claude Code y repite «configura Studium» |
 | Studium aparece dos veces o se comporta como una versión antigua | Quita la copia subida a claude.ai y deja solo `studium@giraldov` |
 

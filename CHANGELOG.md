@@ -2,6 +2,15 @@
 
 Formato: una sección por versión, de la más reciente a la más antigua.
 
+## 1.7.0 — 2026-12-21
+
+Token de Notion opcional y asistido. Compatible con la 1.6.3: sin cambios de formato en la bóveda ni en `Parametri.md`; no hace falta volver a pegar las instrucciones del Proyecto.
+
+- **Configuración**: sin token de Notion por API, «configura Studium» lo marca como opcional (○) y ya no como un fallo (✘), así que puede decir «Listo». Con Notion activo, la primera configuración (y «configura Studium notion» al activarlo) pregunta una vez si quieres subir también los audios y los archivos de más de 20 MiB; con «Sí, guíame», o con «configura Studium token», te da el comando para tu terminal y después comprueba que funciona. Claude nunca ve el token.
+- **Script nuevo `token_notion.py`**: explica cómo crear la integración, pide el token sin mostrarlo, lo prueba con Notion antes de guardarlo y lo guarda en el llavero del sistema (Windows, macOS y Linux). Si ya hay uno que funciona, no pide nada; para cambiarlo o borrarlo, pídeselo a Claude con «configura Studium token»: te da el mismo comando con `--sostituisci` o `--rimuovi` al final.
+- **macOS**: el token se guarda en el Llavero sin pasarlo como argumento de un comando.
+- **Documentación**: README y Manual §5 (Notion por API, opcional, con el script; Linux incluido) y la tabla de problemas del Manual (§11); versión 1.7.0 en `plugin.json`, `marketplace.json`, README, Manual y `docs/Eco.md`.
+
 ## 1.6.3 — 2026-12-17
 
 Privacidad de los dossiers, tercera pasada, y retoques de texto. Compatible con la 1.6.2: sin cambios de formato en la bóveda. Cambia `modelli/Istruzioni progetto.md`: vuelve a pegarlo en Configuración del Proyecto > General (sustituye el texto anterior). Para activar el resto, regenera los dossiers con «Sofia, dossier» y vuelve a subir la carpeta `Dossier/` con Reemplazar.

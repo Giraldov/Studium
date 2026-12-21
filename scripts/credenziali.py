@@ -4,16 +4,15 @@
 - Windows: Gestore credenziali (CredWriteW/CredReadW/CredDeleteW, credenziale generica dell'utente, cifrata da Windows);
 - macOS: Portachiavi, con il comando `security` (password generica, account «Studium», servizio = nome);
 - Linux: `secret-tool` (libsecret), attributi `service studium name <nome>`.
-Lo usano solo `inserisci_notion.py`, `leggi_notion.py`, `elenco_notion.py` e `verifica_ambiente.sh`; nessuno lo stampa
-(la prova chiede /v1/users/me e dice solo «funziona» o no).
+Lo usano `token_notion.py`, `inserisci_notion.py`, `leggi_notion.py`, `elenco_notion.py` e `verifica_ambiente.sh`;
+nessuno lo stampa (la prova chiede /v1/users/me e dice solo «funziona» o no).
 Il nome della credenziale è `$CREDENZIALE_NOTION` (riga di `Parametri.md`; di serie `Eco:notion-token`).
 
-Per salvarla la prima volta (lo fa l'utente, a mano, in un terminale; il token non passa mai da Claude):
-    Windows / Linux, dentro scripts/:
-        python -c "import getpass,credenziali as c; c.scrivi(c.NOME_NOTION, getpass.getpass('Token di Notion: '))"
-    macOS (chiede il token senza mostrarlo):
-        security add-generic-password -U -a Studium -s "Eco:notion-token" -w
+Per salvarla la prima volta (lo fa l'utente, a mano, nel suo terminale; il token non passa mai da Claude) la forma
+consigliata è «configura Studium token», che dà all'utente il comando di `scripts/token_notion.py`: chiede il token senza
+mostrarlo, lo prova con Notion e solo allora lo salva con `scrivi`.
 """
+import http.client
 import json
 import os
 import subprocess
@@ -77,9 +76,14 @@ else:
 
     if sys.platform == "darwin":
         def scrivi(nome, segreto):
-            # Il segreto passa come argomento di `security` (visibile un istante agli altri processi dell'utente):
-            # per salvarlo a mano è meglio il comando con «-w» finale, che lo chiede senza mostrarlo.
-            cod, _ = _esegui(["security", "add-generic-password", "-U", "-a", CONTO, "-s", nome, "-w", segreto])
+            # Il segreto non passa come argomento di `security` (lo vedrebbero un istante gli altri processi
+            # dell'utente): si lancia `security -i` e il comando va sull'entrata standard, tra virgolette. Virgolette,
+            # barre inverse e a capo romperebbero quel comando (o ne cambierebbero il senso): si rifiutano, senza
+            # mostrare i valori.
+            if any(c in v for v in (nome, segreto) for c in "\"'\\\n\r\0"):
+                raise ValueError("nome o segreto con caratteri non ammessi")
+            comando = f'add-generic-password -U -a {CONTO} -s "{nome}" -w "{segreto}"\n'
+            cod, _ = _esegui(["security", "-i"], comando)
             if cod != 0:
                 raise OSError(f"security add-generic-password è uscito con {cod}")
 
@@ -108,11 +112,8 @@ def esiste(nome):
     return leggi(nome) is not None
 
 
-def prova_notion(nome=NOME_NOTION, timeout=20):
-    """("ok", nome_del_bot) | ("assente", None) | ("rifiutato", codice) | ("rete", messaggio). Il token non esce."""
-    token = leggi(nome)
-    if not token:
-        return "assente", None
+def prova_token(token, timeout=20):
+    """("ok", nome_del_bot) | ("rifiutato", codice) | ("rete", messaggio). Il token non esce."""
     req = urllib.request.Request("https://api.notion.com/v1/users/me",
                                  headers={"Authorization": f"Bearer {token}", "Notion-Version": "2022-06-28"})
     try:
@@ -123,3 +124,14 @@ def prova_notion(nome=NOME_NOTION, timeout=20):
         return "rifiutato", e.code
     except (urllib.error.URLError, OSError) as e:
         return "rete", str(e)[:120]
+    except (ValueError, http.client.HTTPException) as e:
+        # Il testo di queste eccezioni può citare l'intestazione con il token: si dà solo il nome della classe.
+        return "rete", type(e).__name__
+
+
+def prova_notion(nome=NOME_NOTION, timeout=20):
+    """("ok", nome_del_bot) | ("assente", None) | ("rifiutato", codice) | ("rete", messaggio). Il token non esce."""
+    token = leggi(nome)
+    if not token:
+        return "assente", None
+    return prova_token(token, timeout)

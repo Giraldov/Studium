@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg" alt="Licencia: AGPL-3.0-or-later"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.3-informational.svg" alt="Versión 1.6.3">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.7.0-informational.svg" alt="Versión 1.7.0">
   <a href="https://www.paypal.com/ncp/payment/JYHNP7PJTPDW6"><img src="https://img.shields.io/badge/PayPal-Mantenimiento-FFD140?logo=paypal&logoColor=003087" alt="Apoya el mantenimiento con PayPal"></a>
 </p>
 
@@ -100,7 +100,7 @@ Para cambiarlos más tarde: «cambia el idioma de Studium». Los valores antiguo
 |---|---|---|
 | **Google Calendar** (MCP) | Referencia de fechas, materias y número de cada clase. Solo lectura | El conector de claude.ai (Configuración → Conectores → Google Calendar). El plugin no trae uno propio: el servidor MCP de Google exige un cliente OAuth creado en Google Cloud (ver abajo). El ID del calendario va en `Parametri.md` |
 | **Notion** (MCP, opcional) | Crear y actualizar las páginas de los apuntes; archivos de hasta 20 MiB | El conector de claude.ai o el de `.mcp.json`. El data source va en `Parametri.md` |
-| **Notion por API** (opcional) | Audios originales (sin compresión) y archivos de más de 20 MiB, por partes de 10 MiB | Token de una integración de Notion guardado en el Administrador de credenciales de Windows; solo lo usan los scripts |
+| **Notion por API** (opcional) | Audios originales (sin compresión) y archivos de más de 20 MiB, por partes de 10 MiB | Token de una integración de Notion, guardado en el llavero del sistema (Administrador de credenciales de Windows, Llavero de macOS o `secret-tool` en Linux) con «configura Studium token»; solo lo usan los scripts |
 | **MarkItDown** (Microsoft) | Convertir PDF, Word, PowerPoint, etc. en Markdown | Paquete de Python local (`markitdown`); con poppler y tesseract como respaldo para PDF escaneados |
 
 Las instrucciones nombran las herramientas MCP por su nombre corto (`list_events`, `notion-create-pages`…); «configura Studium» anota en `Parametri.md` el nombre exacto que funciona en esta instalación. Si ya tienes el conector de Notion de claude.ai, no hace falta autorizar el del plugin.
@@ -115,24 +115,17 @@ claude mcp add --transport http --client-id TU_CLIENT_ID --client-secret --callb
 
 «configura Studium» encuentra la herramienta `list_events` y la anota en `Parametri.md`. Guía de Google: [Configure the Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server).
 
-### Notion por API (una vez)
+### Notion por API (una vez, opcional)
 
-1. En Notion: Ajustes → Integraciones → crear una integración interna y compartir con ella el data source de los apuntes y la página «Da eliminare».
-2. Guardar el token en el llavero del sistema con el nombre de `CREDENZIALE_NOTION` (por defecto `Eco:notion-token`).
+Solo hace falta para subir a Notion los audios originales y los archivos de más de 20 MiB. Sin el token, los apuntes se publican igual: los audios quedan pendientes y se suben en la primera ejecución después de guardar el token, y «configura Studium» lo marca como opcional (○), no como un fallo.
 
-   **Windows** (Administrador de credenciales) y **Linux** (`secret-tool`), en un terminal dentro de `scripts/`:
+Para activarlo, di «configura Studium token». Claude te da un comando para ejecutar en una terminal aparte (en Windows, PowerShell, que encuentras en el menú Inicio; no Git Bash) y `scripts/token_notion.py` hace el resto:
 
-   ```bash
-   python -c "import getpass,credenziali as c; c.scrivi(c.NOME_NOTION, getpass.getpass('Token de Notion: '))"
-   ```
+1. Te explica cómo crear la integración: una integración interna en https://www.notion.so/profile/integrations, compartida en Notion con la base de datos de los apuntes y con la página «Da eliminare».
+2. Te pide el token sin mostrarlo y lo prueba con Notion antes de guardarlo.
+3. Lo guarda en el llavero del sistema con el nombre de `CREDENZIALE_NOTION` (por defecto `Eco:notion-token`): Administrador de credenciales en Windows, Llavero en macOS y `secret-tool` en Linux (paquete `libsecret-tools`).
 
-   **macOS** (Llavero; pide el token sin mostrarlo):
-
-   ```bash
-   security add-generic-password -U -a Studium -s "Eco:notion-token" -w
-   ```
-
-El token nunca se escribe en un archivo ni pasa por la conversación. Sin él, los apuntes se publican igual, pero los audios quedan pendientes y se reintentan en la siguiente ejecución.
+Si ya tienes un token que funciona, no te pide nada. Para cambiarlo o borrarlo, di «configura Studium token» y pide a Claude que lo cambie o lo borre: te da el mismo comando con `--sostituisci` o `--rimuovi` al final. El token nunca se escribe en un archivo ni pasa por la conversación.
 
 ## Proyectos de Claude Code y Cowork
 
@@ -228,7 +221,8 @@ Estructura que espera en el vault: `0 - Inbox` (entrada única), `1 - Raw Notes/
 | `sube_notion.sh`, `inserisci_notion.py` | Subida de archivos por el conector y por la API |
 | `leggi_notion.py`, `confronta_notion.py` | Lectura de una página y comparación con la nota |
 | `elenco_notion.py`, `stato_note.py`, `segna_pubblicata.py` | Lista de páginas de Notion; qué notas hay que (re)publicar; marca `Publicado` |
-| `credenziali.py` | Guarda y lee el token de Notion en el llavero del sistema (nunca en disco ni en Git); lo usan `inserisci_notion.py`, `leggi_notion.py`, `elenco_notion.py` y `verifica_ambiente.sh`, y nadie lo imprime |
+| `credenziali.py` | Guarda y lee el token de Notion en el llavero del sistema (nunca en disco ni en Git); lo usan `token_notion.py`, `inserisci_notion.py`, `leggi_notion.py`, `elenco_notion.py` y `verifica_ambiente.sh`, y nadie lo imprime |
+| `token_notion.py` | Guarda el token de Notion (opcional) en el llavero del sistema: lo pide sin mostrarlo y lo prueba antes de guardarlo; lo ejecuta el usuario en su terminal |
 | `imposta_parametro.py` | Escribe un valor en `Parametri.md` (si falta la fila, la añade) |
 | `anki_export.py` | Mazo `.apkg` para Anki/AnkiDroid a partir de un vocabulario, en el idioma del material; `--verifica` lo comprueba |
 | `lingua.py` | Idioma de trabajo: normaliza códigos y alias (`it`, `es`, `en`), da las etiquetas de `modelli/lingue.json` y copia plantillas traduciendo encabezados y títulos de recuadro |

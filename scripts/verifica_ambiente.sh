@@ -104,10 +104,11 @@ elif $PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as 
   ok "credenziale «$CREDENZIALE_NOTION» nel $STUDIUM_PORTACHIAVI (non letta)"
   if [ "$RAPIDA" -eq 0 ]; then
     r="$($PY -B -c "import sys;sys.path.insert(0,sys.argv[1]);import credenziali as c;s,d=c.prova_notion();print(s, d or '')" "$MW" 2>/dev/null)"
-    case "$r" in ok*) ok "token valido (integrazione: ${r#ok })";; rifiutato*) ko "token rifiutato da Notion (${r#rifiutato })" "rigenera il token dell'integrazione e salvalo di nuovo (README.md § Notion per API)";; *) ko "token non verificato ($r)" "controlla la rete e riprova";; esac
+    case "$r" in ok*) ok "token valido (integrazione: ${r#ok })";; rifiutato*) ko "token rifiutato da Notion (${r#rifiutato })" "rigenera il token dell'integrazione e salvalo di nuovo: «configura Studium token»";; *) ko "token non verificato ($r)" "controlla la rete e riprova";; esac
   fi
 else
-  ko "credenziale «$CREDENZIALE_NOTION»" "salvala nel $STUDIUM_PORTACHIAVI (README.md § Notion per API); il token non si scrive mai in un file"
+  # Senza credenziale non è un errore: il token serve solo per gli audio e i file oltre 20 MiB (○, non conta tra i MANCANO)
+  op "credenziale «$CREDENZIALE_NOTION» (facoltativa: serve solo per gli audio e i file oltre 20 MiB)" "per attivarla: «configura Studium token»; il token non si scrive mai in un file"
 fi
 
 if [ "$RAPIDA" -eq 0 ]; then
